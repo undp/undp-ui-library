@@ -1,2 +1,5 @@
 @import "tailwindcss" source("./");
 @import "./styles/tailwind.css";
+
+/* Keep words used in tests from generating utilities in the published CSS */
+@source not "./**/*.test.tsx";

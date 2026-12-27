@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { Arrow1, Arrow2, Download, ExternalLink } from '../icons/animated-icons';
 
 const buttonVariants = cva(
-  'cursor-pointer group/btn m-0! tracking-[0.48px] inline-flex items-center justify-center gap-2 uppercase whitespace-nowrap rounded font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 hover:[&_.button-arrow]:translate-x-[70%] group-hover:[&_.button-arrow]:translate-x-[70%] rtl:hover:[&_.button-arrow]:-translate-x-[70%] rtl:group-hover:[&_.button-arrow]:-translate-x-[70%] disabled:hover:[&_.button-arrow]:translate-x-0 disabled:group-hover:[&_.button-arrow]:translate-x-0',
+  'cursor-pointer group/btn m-0! tracking-[0.48px] inline-flex items-center justify-center gap-2 uppercase whitespace-nowrap rounded font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -143,8 +143,8 @@ const buttonVariants = cva(
         full: 'rounded-full',
       },
       padding: {
-        base: 'py-4 px-6 data-[variant=icon]:py-6 data-[variant=icon-transparent-bg]:py-6',
-        sm: 'px-4 py-2 data-[variant=icon]:py-4 data-[variant=icon-transparent-bg]:py-4',
+        base: 'py-4 px-6 data-[variant=icon]:py-6',
+        sm: 'px-4 py-2 data-[variant=icon]:py-4',
         none: 'py-0 px-0',
       },
     },
@@ -157,6 +157,23 @@ const buttonVariants = cva(
     },
   },
 );
+
+type ButtonVariants = VariantProps<typeof buttonVariants>;
+
+type EndIcon = 'arrow' | 'arrow-2' | 'download' | 'external-link' | 'none';
+
+type ButtonIconProps =
+  | { variant: 'icon'; endIcon?: 'none' }
+  | { variant: 'link' | 'link-reverse'; endIcon?: EndIcon }
+  | { variant?: 'primary' | 'outline' | 'text' | null; endIcon?: Exclude<EndIcon, 'arrow-2'> };
+
+export type ButtonProps = React.ComponentProps<'button'> &
+  Omit<ButtonVariants, 'variant'> &
+  ButtonIconProps & { asChild?: boolean };
+
+const hasDefaultArrow = (variant: ButtonVariants['variant']) =>
+  variant === 'primary' || variant === 'link' || variant === 'link-reverse';
+
 function Button({
   className,
   variant = 'primary',
@@ -166,25 +183,16 @@ function Button({
   rounded,
   padding,
   asChild = false,
+  type,
   children,
   ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    endIcon?: 'arrow' | 'download' | 'external-link' | 'arrow-2' | 'none';
-  }) {
+}: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button';
-  const icon = variant?.startsWith('icon')
-    ? 'none'
-    : (variant === 'primary' || variant?.startsWith('link')) && !endIcon
-      ? 'arrow'
-      : !variant?.startsWith('link') && endIcon === 'arrow-2'
-        ? 'arrow'
-        : !endIcon
-          ? 'none'
-          : endIcon;
+  const icon =
+    variant === 'icon' ? 'none' : (endIcon ?? (hasDefaultArrow(variant) ? 'arrow' : 'none'));
   return (
     <Comp
+      type={type ?? (asChild ? undefined : 'button')}
       data-slot='button'
       data-variant={variant}
       data-size={size}
@@ -194,37 +202,33 @@ function Button({
           size,
           rounded,
           padding,
-          color: variant?.startsWith('link')
-            ? color || 'primary'
-            : variant?.startsWith('icon')
-              ? color || 'surface-md'
-              : color,
+          color: color ?? (variant === 'icon' ? 'surface-md' : 'primary'),
         }),
         className,
       )}
       {...props}
     >
-      {children}
-      {icon === 'arrow' ? (
+      <Slot.Slottable>{children}</Slot.Slottable>
+      {icon === 'arrow' && (
         <div className='button-end-icon ml-1 h-6 w-3.25 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
           <Arrow1 />
         </div>
-      ) : null}
-      {icon === 'arrow-2' ? (
+      )}
+      {icon === 'arrow-2' && (
         <div className='button-end-icon ml-1 h-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
           <Arrow2 />
         </div>
-      ) : null}
-      {icon === 'download' ? (
+      )}
+      {icon === 'download' && (
         <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0'>
           <Download className='-mt-3' />
         </div>
-      ) : null}
-      {icon === 'external-link' ? (
+      )}
+      {icon === 'external-link' && (
         <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
           <ExternalLink className='-mt-4.5' />
         </div>
-      ) : null}
+      )}
     </Comp>
   );
 }

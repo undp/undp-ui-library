@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
@@ -72,9 +72,6 @@ export function DateTimePicker({
   const [date, setDate] = useState<Date>();
   const [hour, setHour] = useState(0);
   const [minute, setMinute] = useState(0);
-  useEffect(() => {
-    onValueChange?.(date);
-  }, [date, onValueChange]);
   const displayDate = selected ?? date;
   return (
     <Popover>
@@ -110,6 +107,7 @@ export function DateTimePicker({
               setMinute(currentMinute);
               setDate(newDate);
               onSelect?.(selectedDate, triggerDate, modifiers, event);
+              onValueChange?.(newDate);
             }}
             disabled={disabled}
             {...props}
@@ -137,11 +135,10 @@ export function DateTimePicker({
                       )}
                       onClick={() => {
                         setHour(i);
-                        setDate((prev) => {
-                          const updated = new Date(prev ?? new Date());
-                          updated.setHours(i);
-                          return updated;
-                        });
+                        const updated = new Date(date ?? new Date());
+                        updated.setHours(i);
+                        setDate(updated);
+                        onValueChange?.(updated);
                       }}
                       disabled={disabledHours.includes(i)}
                     >
@@ -165,11 +162,10 @@ export function DateTimePicker({
                       )}
                       onClick={() => {
                         setMinute(i);
-                        setDate((prev) => {
-                          const updated = new Date(prev ?? new Date());
-                          updated.setMinutes(i);
-                          return updated;
-                        });
+                        const updated = new Date(date ?? new Date());
+                        updated.setMinutes(i);
+                        setDate(updated);
+                        onValueChange?.(updated);
                       }}
                       disabled={disabledMinutes.includes(i)}
                     >

@@ -1,0 +1,89 @@
+import { render, screen, within } from '@testing-library/react';
+import { expect, test } from 'vitest';
+import { DropdownSelect } from './select';
+
+const options = [
+  { value: 'a', label: 'Apple' },
+  { value: 'b', label: 'Banana' },
+  { value: 'c', label: 'Cherry' },
+];
+
+const getOption = (name: string) => screen.getByRole('option', { name });
+const getIndicator = (container: HTMLElement) =>
+  container.querySelector('svg.lucide-chevron-up') as SVGElement;
+
+test('keeps the option and indicator DOM nodes when the parent rerenders', () => {
+  const { container, rerender } = render(<DropdownSelect menuIsOpen options={options} />);
+  const option = getOption('Banana');
+  const indicator = getIndicator(container);
+  expect(indicator).toBeTruthy();
+
+  rerender(<DropdownSelect menuIsOpen options={options} />);
+  expect(getOption('Banana')).toBe(option);
+  expect(getIndicator(container)).toBe(indicator);
+});
+
+test('a changed color updates the existing indicator and check icon', () => {
+  const props = { menuIsOpen: true, options, value: options[0] };
+  const { container, rerender } = render(<DropdownSelect {...props} color='red' />);
+  const option = getOption('Apple');
+  const indicator = getIndicator(container);
+  const check = option.querySelector('svg.lucide-check') as SVGElement;
+  expect(indicator.classList.contains('stroke-accent-red')).toBe(true);
+  expect(check.classList.contains('stroke-accent-red')).toBe(true);
+
+  rerender(<DropdownSelect {...props} color='blue' />);
+  expect(getOption('Apple')).toBe(option);
+  expect(getIndicator(container)).toBe(indicator);
+  expect(indicator.classList.contains('stroke-accent-blue')).toBe(true);
+  expect(check.classList.contains('stroke-accent-blue')).toBe(true);
+  expect(check.classList.contains('stroke-accent-red')).toBe(false);
+});
+
+test('isMulti shows a checkbox per option by default and none with showCheck={false}', () => {
+  const props = { isMulti: true, menuIsOpen: true, options, value: [options[0]] };
+  const { rerender } = render(<DropdownSelect {...props} />);
+  const isChecked = (name: string) =>
+    within(getOption(name)).getByRole('checkbox').getAttribute('aria-checked');
+  expect(isChecked('Apple')).toBe('true');
+  expect(isChecked('Banana')).toBe('false');
+
+  rerender(<DropdownSelect {...props} showCheck={false} />);
+  expect(screen.queryByRole('checkbox')).toBeNull();
+  expect(getOption('Apple').querySelector('svg.lucide-check')).toBeTruthy();
+  expect(getOption('Banana').querySelector('svg.lucide-check')).toBeNull();
+});
+
+test('a single select shows no checkbox', () => {
+  render(<DropdownSelect menuIsOpen options={options} value={options[0]} />);
+  expect(screen.queryByRole('checkbox')).toBeNull();
+});
+
+test('maxTagCount collapses the remaining values into a "+N" tag', () => {
+  const { rerender } = render(
+    <DropdownSelect isMulti options={options} value={options} maxTagCount={1} />,
+  );
+  expect(screen.getByText('Apple')).toBeTruthy();
+  expect(screen.queryByText('Banana')).toBeNull();
+  expect(screen.getByText('+2')).toBeTruthy();
+
+  rerender(<DropdownSelect isMulti options={options} value={options} maxTagCount={2} />);
+  expect(screen.getByText('Banana')).toBeTruthy();
+  expect(screen.getByText('+1')).toBeTruthy();
+
+  rerender(<DropdownSelect isMulti options={options} value={options} />);
+  expect(screen.getByText('Cherry')).toBeTruthy();
+  expect(screen.queryByText(/^\+/)).toBeNull();
+});
+
+test('the components override wins over the defaults', () => {
+  render(
+    <DropdownSelect
+      menuIsOpen
+      options={options}
+      components={{ DropdownIndicator: () => <span>custom indicator</span> }}
+    />,
+  );
+  expect(screen.getByText('custom indicator')).toBeTruthy();
+  expect(getOption('Apple')).toBeTruthy();
+});

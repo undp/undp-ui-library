@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, type ButtonProps } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const attachmentVariants = cva(
@@ -132,16 +132,9 @@ function AttachmentActions({ className, ...props }: React.ComponentProps<'div'>)
   );
 }
 
-function AttachmentAction({ variant, size = 'xs', ...props }: React.ComponentProps<typeof Button>) {
-  return (
-    <Button
-      data-slot='attachment-action'
-      variant={variant ?? 'icon'}
-      size={size}
-      padding='none'
-      {...props}
-    />
-  );
+function AttachmentAction({ variant, size = 'xs', ...props }: ButtonProps) {
+  const buttonProps = { ...props, variant: variant ?? 'icon' } as ButtonProps;
+  return <Button data-slot='attachment-action' size={size} padding='none' {...buttonProps} />;
 }
 
 function AttachmentTrigger({

@@ -14,8 +14,9 @@ import Select, { components, createFilter, type Props } from 'react-select';
 import { cn } from '@/lib/utils';
 import { Checkbox } from './checkbox';
 
-const MultiValue = (props: any, maxTagCount: number) => {
-  const { index, getValue } = props;
+const MultiValue = (props: any) => {
+  const { index, getValue, selectProps } = props;
+  const maxTagCount = selectProps.maxTagCount ?? Infinity;
   const selectedValues = getValue();
 
   if (index < maxTagCount) {
@@ -128,8 +129,16 @@ interface SelectPropsDataType<
   color?: VariantProps<typeof iconVariants>['color'];
   showCheck?: boolean;
 }
-function CustomDropdownIndicator(props: any, color?: VariantProps<typeof iconVariants>['color']) {
+
+interface CustomSelectProps {
+  color?: VariantProps<typeof iconVariants>['color'];
+  showCheck?: boolean;
+  maxTagCount?: number;
+}
+
+function DropdownIndicator(props: any) {
   const { selectProps } = props;
+  const color = selectProps.color;
   return (
     <components.DropdownIndicator {...props}>
       {selectProps.menuIsOpen ? (
@@ -141,48 +150,35 @@ function CustomDropdownIndicator(props: any, color?: VariantProps<typeof iconVar
   );
 }
 
-function createOption<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
-  color?: VariantProps<typeof iconVariants>['color'],
-  showCheck?: boolean,
-  isMulti?: boolean,
+function SelectOption<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
+  props: OptionProps<Option, IsMulti, Group>,
 ) {
-  return function SelectOption(props: OptionProps<Option, IsMulti, Group>) {
-    return (
-      <components.Option {...props}>
-        <div className='flex items-center justify-between gap-2'>
-          {props.label}
-          {showCheck && isMulti ? (
-            <Checkbox checked={props.isSelected} color={color ?? undefined} />
-          ) : (
-            props.isSelected && (
-              <Check strokeWidth={2} className={cn(iconVariants({ color }), 'h-6 w-6 shrink-0')} />
-            )
-          )}
-        </div>
-      </components.Option>
-    );
-  };
+  const { color, showCheck, isMulti } = props.selectProps as typeof props.selectProps &
+    CustomSelectProps;
+  return (
+    <components.Option {...props}>
+      <div className='flex items-center justify-between gap-2'>
+        {props.label}
+        {showCheck && isMulti ? (
+          <Checkbox checked={props.isSelected} color={color ?? undefined} />
+        ) : (
+          props.isSelected && (
+            <Check strokeWidth={2} className={cn(iconVariants({ color }), 'h-6 w-6 shrink-0')} />
+          )
+        )}
+      </div>
+    </components.Option>
+  );
 }
 
-const customComponents = (
-  maxTagCount?: number,
-  color?: VariantProps<typeof iconVariants>['color'],
-) => ({
-  DropdownIndicator: (props: any) => CustomDropdownIndicator(props, color),
-  MultiValue: (props: any) => MultiValue(props, maxTagCount || Infinity),
-  MultiValueRemove: (props: any) => {
-    const { innerRef, innerProps } = props;
-    return (
-      <div
-        {...innerRef}
-        {...innerProps}
-        className='rounded p-1.5 text-content-secondary hover:text-error'
-      >
-        <X size={14} />
-      </div>
-    );
-  },
-});
+function MultiValueRemove(props: any) {
+  const { innerProps } = props;
+  return (
+    <div {...innerProps} className='rounded p-1.5 text-content-secondary hover:text-error'>
+      <X size={14} />
+    </div>
+  );
+}
 
 function DropdownSelect<
   Option extends BaseOption = BaseOption,
@@ -203,9 +199,15 @@ function DropdownSelect<
   showCheck = true,
   ...props
 }: SelectPropsDataType<Option, IsMulti, Group>): JSX.Element {
+  const customProps: CustomSelectProps = {
+    color,
+    showCheck,
+    maxTagCount,
+  };
   return (
     <Select
       {...props}
+      {...customProps}
       isSearchable={isSearchable}
       isDisabled={isDisabled}
       hideSelectedOptions={false}
@@ -243,8 +245,10 @@ function DropdownSelect<
         ...(classNames || {}),
       }}
       components={{
-        ...customComponents(maxTagCount, color),
-        Option: createOption<Option, IsMulti, Group>(color, showCheck, props.isMulti),
+        DropdownIndicator,
+        MultiValue,
+        MultiValueRemove,
+        Option: SelectOption,
         ...(components || {}),
       }}
     />

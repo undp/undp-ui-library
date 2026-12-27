@@ -141,7 +141,7 @@ export {
 export { Search } from '@/components/ui/input-search';
 export { Label } from '@/components/ui/label';
 export { LanguageSwitcher } from '@/components/ui/language-switcher';
-export type { LazyMount } from '@/components/ui/lazyMount';
+export { LazyMount } from '@/components/ui/lazyMount';
 export { Li, Ol, Ul } from '@/components/ui/list';
 export { UNDPLogo } from '@/components/ui/logo.tsx';
 export { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker.tsx';

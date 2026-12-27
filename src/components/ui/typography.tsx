@@ -189,7 +189,7 @@ const Metric = React.forwardRef<
   </h2>
 ));
 
-const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-sm lg:text-h2', {
+const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 text-h2-xs md:text-h2-sm lg:text-h2', {
   variants: {
     marginBottom: {
       none: 'mb-0',
@@ -200,6 +200,10 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
+    },
+    font: {
+      heading: 'font-heading',
+      body: 'font-body',
     },
     weight: {
       light: 'font-light',
@@ -215,17 +219,22 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'bold', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'bold',
+    alignment: 'left',
+    font: 'body',
+  },
 });
 
 const H2 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading2Variant>
->(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
+>(({ children, className, marginBottom, weight, font, alignment, ...props }, ref) => (
   <h2
     ref={ref}
     {...props}
-    className={cn(heading2Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading2Variant({ marginBottom, weight, alignment, font }), className)}
   >
     {children}
   </h2>

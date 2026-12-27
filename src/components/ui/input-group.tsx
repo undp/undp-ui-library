@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, type ButtonProps } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -141,23 +141,21 @@ const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-non
     size: 'xs',
   },
 });
-
 function InputGroupButton({
   className,
   type = 'button',
   variant = 'icon',
   size = 'xs',
   ...props
-}: Omit<React.ComponentProps<typeof Button>, 'size' | 'color'> &
-  VariantProps<typeof inputGroupButtonVariants>) {
+}: Omit<ButtonProps, 'size' | 'color'> & VariantProps<typeof inputGroupButtonVariants>) {
+  const buttonProps = { ...props, variant } as ButtonProps;
   return (
     <Button
       type={type}
       data-size={size}
-      variant={variant}
       color='surface-xs'
       className={cn(inputGroupButtonVariants({ size }), className)}
-      {...props}
+      {...buttonProps}
     />
   );
 }

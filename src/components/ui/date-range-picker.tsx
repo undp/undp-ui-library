@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { format, subDays } from 'date-fns';
 import { ArrowRight, CalendarIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
@@ -81,22 +81,21 @@ export function DateRangePicker({
   const handleSelect = (date: Date | undefined) => {
     if (!date) return;
 
+    let nextRange: typeof range;
     if (selectingStart) {
-      setRange({ from: date, to: undefined });
+      nextRange = { from: date, to: undefined };
       setSelectingStart(false);
     } else {
-      if (range.from && date < range.from) {
-        setRange({ from: date, to: range.from });
-      } else {
-        setRange((prev) => ({ ...prev, to: date }));
-      }
+      nextRange =
+        range.from && date < range.from
+          ? { from: date, to: range.from }
+          : { from: range.from, to: date };
       setSelectingStart(true);
       setOpen(false);
     }
+    setRange(nextRange);
+    onValueChange?.(nextRange);
   };
-  useEffect(() => {
-    onValueChange?.({ from: range.from, to: range.to });
-  }, [range.from, range.to, onValueChange]);
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger

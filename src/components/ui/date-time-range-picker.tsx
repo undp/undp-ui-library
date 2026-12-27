@@ -1,6 +1,6 @@
 import { isAfter, isBefore, isSameDay } from 'date-fns';
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { Matcher } from 'react-day-picker';
 import { DateTimePicker } from './date-time-picker';
 
@@ -32,12 +32,6 @@ export function DateTimeRangePicker({
 }) {
   const [startDate, setStartDate] = useState<Date | undefined>(defaultValue?.startDate);
   const [endDate, setEndDate] = useState<Date | undefined>(defaultValue?.endDate);
-  useEffect(() => {
-    onValueChange?.({
-      startDate: startDate ?? defaultValue?.startDate,
-      endDate: endDate ?? defaultValue?.endDate,
-    });
-  }, [startDate, endDate, defaultValue?.startDate, defaultValue?.endDate, onValueChange]);
 
   const startDateValue = startDate ?? defaultValue?.startDate;
   const endDateValue = endDate ?? defaultValue?.endDate;
@@ -47,6 +41,7 @@ export function DateTimeRangePicker({
       <DateTimePicker
         onValueChange={(value: Date | undefined) => {
           setStartDate(value);
+          onValueChange?.({ startDate: value ?? defaultValue?.startDate, endDate: endDateValue });
         }}
         placeHolder='Start date and time'
         rounded={rounded}
@@ -92,6 +87,7 @@ export function DateTimeRangePicker({
       <DateTimePicker
         onValueChange={(value: Date | undefined) => {
           setEndDate(value);
+          onValueChange?.({ startDate: startDateValue, endDate: value ?? defaultValue?.endDate });
         }}
         placeHolder='End date and time'
         rounded={rounded}

@@ -74,6 +74,7 @@ const Search = React.forwardRef<
         </div>
         {showSearchButton === false ? null : (
           <Button
+            type='submit'
             variant='icon'
             className={cn(
               'px-4',
