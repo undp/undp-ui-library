@@ -18,7 +18,7 @@ const datePickerVariants = cva(
         normal: 'border-2 border-foreground',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -41,11 +41,13 @@ const datePickerVariants = cva(
 
 export function DateRangePicker({
   onValueChange,
+  value,
   defaultValue,
   disablePopover,
   classNames,
   variant,
   inputSize,
+  rounded,
   numberOfMonths = 2,
   ...props
 }: SingleCalendarProps &
@@ -56,9 +58,9 @@ export function DateRangePicker({
       popOverTrigger?: string;
       popOverContent?: string;
       popOverTriggerIcon?: string;
-      popOverTriggerButton?: string;
     };
     onValueChange?: (range: { from: Date | undefined; to: Date | undefined }) => void;
+    /** Controlled range. Pass `{ from: undefined, to: undefined }` to clear it. */
     value?: {
       from: Date | undefined;
       to: Date | undefined;
@@ -68,16 +70,24 @@ export function DateRangePicker({
       to: Date | undefined;
     };
   }) {
-  const [range, setRange] = useState<{
+  const [internalRange, setInternalRange] = useState<{
     from: Date | undefined;
     to: Date | undefined;
   }>({
     from: defaultValue?.from || undefined,
     to: defaultValue?.to || undefined,
   });
+  const range = value ?? internalRange;
 
   const [selectingStart, setSelectingStart] = useState(true);
   const [open, setOpen] = useState(false);
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) {
+      setInternalRange(range);
+      setSelectingStart(!range.from || Boolean(range.to));
+    }
+  };
   const handleSelect = (date: Date | undefined) => {
     if (!date) return;
 
@@ -86,20 +96,22 @@ export function DateRangePicker({
       nextRange = { from: date, to: undefined };
       setSelectingStart(false);
     } else {
-      nextRange =
-        range.from && date < range.from
-          ? { from: date, to: range.from }
-          : { from: range.from, to: date };
+      const start = internalRange.from;
+      nextRange = start && date < start ? { from: date, to: start } : { from: start, to: date };
       setSelectingStart(true);
       setOpen(false);
     }
-    setRange(nextRange);
+    setInternalRange(nextRange);
     onValueChange?.(nextRange);
   };
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger
-        className={cn(datePickerVariants({ inputSize, variant }), classNames?.popOverTrigger)}
+        disabled={disablePopover}
+        className={cn(
+          datePickerVariants({ inputSize, variant, rounded }),
+          classNames?.popOverTrigger,
+        )}
       >
         <CalendarIcon
           className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}

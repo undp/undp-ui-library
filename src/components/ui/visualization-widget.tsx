@@ -138,10 +138,19 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
 );
 VisualizationWidgetHeader.displayName = 'VisualizationWidgetHeader';
 
+const getHoverClass = (hoverItemClass?: string) => {
+  if (!hoverItemClass) return 'hover:bg-background';
+  return hoverItemClass
+    .trim()
+    .split(/\s+/)
+    .map((name) => (name.includes('hover:') ? name : `hover:${name}`))
+    .join(' ');
+};
+
 const VisualizationWidgetHeaderItem = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }
->(({ className, children, value, ...props }, ref) => {
+>(({ className, children, value, onClick, ...props }, ref) => {
   const { selectedValue, activeItemClass, hoverItemClass, onValueChange, color } = React.useContext(
     VisualizationWidgetHeaderContext,
   );
@@ -150,11 +159,14 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
       ref={ref}
       type='button'
       {...props}
-      onClick={() => onValueChange(value)}
+      onClick={(event) => {
+        onClick?.(event);
+        onValueChange(value);
+      }}
       className={cn(
         'flex grow cursor-pointer flex-col items-center justify-center gap-1 border-0 border-r border-r-stroke bg-surface-2xs p-3 font-medium text-content-secondary text-sm last:border-r-0',
         selectedValue === value ? cn(buttonSelectedVariants({ color }), activeItemClass) : '',
-        hoverItemClass ? `hover:${hoverItemClass}` : 'hover:bg-background',
+        getHoverClass(hoverItemClass),
         className,
       )}
     >

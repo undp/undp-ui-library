@@ -10,7 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from './popover';
 type SingleCalendarProps = Omit<PropsSingle, 'mode'>;
 
 const datePickerVariants = cva(
-  'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
+  'w-full flex items-center gap-2 h-auto bg-background text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const datePickerVariants = cva(
         normal: 'border-2 border-foreground',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -46,6 +46,7 @@ export function DatePicker({
   classNames,
   variant,
   inputSize,
+  rounded,
   placeHolder = 'Pick a date',
   ...props
 }: SingleCalendarProps &
@@ -55,7 +56,6 @@ export function DatePicker({
       popOverTrigger?: string;
       popOverContent?: string;
       popOverTriggerIcon?: string;
-      popOverTriggerButton?: string;
     };
     placeHolder?: string;
   }) {
@@ -65,7 +65,11 @@ export function DatePicker({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className={cn(datePickerVariants({ inputSize, variant }), classNames?.popOverTrigger)}
+        disabled={disablePopover}
+        className={cn(
+          datePickerVariants({ inputSize, variant, rounded }),
+          classNames?.popOverTrigger,
+        )}
       >
         <CalendarIcon
           className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}

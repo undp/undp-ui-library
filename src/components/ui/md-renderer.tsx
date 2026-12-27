@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 import { cn } from '@/lib/utils';
 import { Li, Ol, Ul } from './list';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';
-import { A, Blockquote, Code, H1, H2, H3, H4, H5, H6, P } from './typography';
+import { A, Blockquote, Cite, Code, H1, H2, H3, H4, H5, H6, P } from './typography';
 
 type ClassNamesType = {
   h1?: string;
@@ -65,6 +65,7 @@ const defaultComponents: MarkdownComponents = {
   ),
 
   a: ({ className, ...props }) => <A {...props} className={useClass('a', className)} />,
+  cite: ({ className, ...props }) => <Cite {...props} className={useClass('cite', className)} />,
   code: ({ className, ...props }) => <Code {...props} className={useClass('code', className)} />,
   blockquote: ({ className, ...props }) => (
     <Blockquote {...props} className={useClass('blockquote', className)} />

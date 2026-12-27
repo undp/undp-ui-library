@@ -14,7 +14,7 @@ const inputGroupVariants = cva(
         normal: 'border-2 border-foreground',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',

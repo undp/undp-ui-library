@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import React, { useEffect, useEffectEvent } from 'react';
+import React, { useEffect, useEffectEvent, useMemo } from 'react';
 
 import { cn } from '@/lib/utils';
 
@@ -23,8 +23,6 @@ interface SidebarProps
     controls?: string;
     hover?: string;
   };
-  activeItemClass?: string;
-  hoverItemClass?: string;
   onValueChange?: (value: string) => void;
 }
 
@@ -34,6 +32,7 @@ const SidebarContext = React.createContext<{
   classNames?: {
     active?: string;
     controls?: string;
+    hover?: string;
   };
   onValueChange: (value: string) => void;
 }>({
@@ -51,8 +50,7 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
       variant,
       defaultValue,
       activeValue,
-      activeItemClass,
-      hoverItemClass,
+      classNames,
       onValueChange,
       ...props
     },
@@ -77,15 +75,14 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
       setSelectedValueEffect(activeValue);
     }, [activeValue]);
 
-    const contextValue = React.useMemo(
+    const contextValue = useMemo(
       () => ({
-        activeItemClass,
         activeValue,
+        classNames,
         selectedValue,
-        hoverItemClass,
         onValueChange: handleValueChange,
       }),
-      [activeItemClass, activeValue, selectedValue, hoverItemClass, handleValueChange],
+      [activeValue, classNames, selectedValue, handleValueChange],
     );
 
     return (
@@ -101,24 +98,36 @@ const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
 );
 Sidebar.displayName = 'Sidebar';
 
+const getHoverClass = (hoverItemClass?: string) => {
+  if (!hoverItemClass) return 'hover:bg-surface-hover';
+  return hoverItemClass
+    .trim()
+    .split(/\s+/)
+    .map((name) => (name.includes('hover:') ? name : `hover:${name}`))
+    .join(' ');
+};
+
 const SidebarItem = React.forwardRef<
   HTMLButtonElement,
   React.HTMLAttributes<HTMLButtonElement> & {
     value?: string;
   }
->(({ className, children, value, ...props }, ref) => {
+>(({ className, children, value, onClick, ...props }, ref) => {
   const { selectedValue, classNames, onValueChange } = React.useContext(SidebarContext);
   return (
     <button
+      type='button'
       {...props}
       ref={ref}
       className={cn(
-        'flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-4 text-base text-content-primary hover:bg-surface-hover',
+        'flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent p-4 text-base text-content-primary',
+        getHoverClass(classNames?.hover),
         className,
         classNames?.controls,
-        selectedValue === value && classNames?.active,
+        selectedValue === value && cn(classNames?.active),
       )}
-      onClick={() => {
+      onClick={(event) => {
+        onClick?.(event);
         if (value) {
           onValueChange(value);
         }

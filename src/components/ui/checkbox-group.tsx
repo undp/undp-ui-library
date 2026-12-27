@@ -62,10 +62,11 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
       () => ({
         selectedValues,
         color,
+        rounded,
         variant,
         onValueChange: handleValueChange,
       }),
-      [selectedValues, handleValueChange, color, variant],
+      [selectedValues, handleValueChange, color, rounded, variant],
     );
 
     return (

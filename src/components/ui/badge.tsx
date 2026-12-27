@@ -124,7 +124,7 @@ const badgeVariants = cva(
           '[--badge:var(--color-categorical-older-adult-light)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-categorical-older-adult)]',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',

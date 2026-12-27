@@ -45,7 +45,8 @@ function ErrorState({
   return (
     <div role='alert' {...props} className={cn(errorStateVariants({ backgroundColor }), className)}>
       <AlertCircle size={18} strokeWidth={1} />
-      <P size='sm'> {description}</P>
+      <P size='sm'>{description}</P>
+      {children}
       {actionButton}
     </div>
   );

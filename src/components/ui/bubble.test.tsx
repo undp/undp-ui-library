@@ -1,0 +1,25 @@
+import { render, screen } from '@testing-library/react';
+import { expect, test } from 'vitest';
+import { Bubble, BubbleContent } from './bubble';
+
+const CONTENT = '*:data-[slot=bubble-content]:';
+
+test('rounded targets the content and not the wrapper', () => {
+  render(
+    <Bubble rounded='lg' data-testid='bubble'>
+      <BubbleContent>Hi</BubbleContent>
+    </Bubble>,
+  );
+  const bubble = screen.getByTestId('bubble');
+  expect(bubble.classList.contains(`${CONTENT}rounded-lg`)).toBe(true);
+  expect(bubble.classList.contains('rounded-lg')).toBe(false);
+});
+
+test('without rounded the content defaults to rounded-3xl', () => {
+  render(
+    <Bubble data-testid='bubble'>
+      <BubbleContent>Hi</BubbleContent>
+    </Bubble>,
+  );
+  expect(screen.getByTestId('bubble').classList.contains(`${CONTENT}rounded-3xl`)).toBe(true);
+});

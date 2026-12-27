@@ -82,3 +82,74 @@ test('shows defaultValue and starts a new range on the next click', async () => 
   await clickDay(march(10));
   expect(onChange.mock.calls).toEqual([[{ from: march(10), to: undefined }]]);
 });
+
+test('shows a controlled value, follows it and lets it be cleared', () => {
+  const { rerender } = render(<DateRangePicker value={{ from: march(3), to: march(5) }} />);
+  expect(screen.getByText('Mar 3, 2026')).toBeTruthy();
+  expect(screen.getByText('Mar 5, 2026')).toBeTruthy();
+
+  rerender(<DateRangePicker value={{ from: march(7), to: march(9) }} />);
+  expect(screen.getByText('Mar 7, 2026')).toBeTruthy();
+  expect(screen.getByText('Mar 9, 2026')).toBeTruthy();
+
+  rerender(<DateRangePicker value={{ from: undefined, to: undefined }} />);
+  expect(screen.getByText('Start date')).toBeTruthy();
+  expect(screen.getByText('End date')).toBeTruthy();
+});
+
+test('a controlled value that the parent does not update stays on screen', async () => {
+  const onChange = vi.fn();
+  render(<DateRangePicker value={{ from: march(3), to: march(5) }} onValueChange={onChange} />);
+  await userEvent.click(screen.getByRole('button'));
+  await clickDay(march(10));
+  expect(screen.getByText('Mar 3, 2026')).toBeTruthy();
+  expect(onChange.mock.calls).toEqual([[{ from: march(10), to: undefined }]]);
+});
+
+test('a parent that updates value gets one call per click', async () => {
+  const onChange = vi.fn();
+  function Parent() {
+    const [range, setRange] = useState<Range>({ from: march(3), to: march(5) });
+    return (
+      <DateRangePicker
+        value={range}
+        onValueChange={(next) => {
+          onChange(next);
+          setRange(next);
+        }}
+      />
+    );
+  }
+  render(<Parent />);
+  await userEvent.click(screen.getByRole('button'));
+  await clickDay(march(20));
+  await clickDay(march(10));
+  expect(onChange.mock.calls).toEqual([
+    [{ from: march(20), to: undefined }],
+    [{ from: march(10), to: march(20) }],
+  ]);
+  expect(screen.getByText('Mar 10, 2026')).toBeTruthy();
+  expect(screen.getByText('Mar 20, 2026')).toBeTruthy();
+});
+
+test('a parent that only stores complete ranges still gets the right start date', async () => {
+  const onChange = vi.fn();
+  function Parent() {
+    const [range, setRange] = useState<Range>({ from: march(3), to: march(5) });
+    return (
+      <DateRangePicker
+        value={range}
+        onValueChange={(next) => {
+          onChange(next);
+          if (next.from && next.to) setRange(next);
+        }}
+      />
+    );
+  }
+  render(<Parent />);
+  await userEvent.click(screen.getByRole('button'));
+  await clickDay(march(10));
+  await clickDay(march(20));
+  expect(onChange).toHaveBeenLastCalledWith({ from: march(10), to: march(20) });
+  expect(screen.getByText('Mar 10, 2026')).toBeTruthy();
+});

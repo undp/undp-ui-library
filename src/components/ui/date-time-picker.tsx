@@ -19,7 +19,7 @@ const dateTimePickerVariants = cva(
         normal: 'border-2 border-foreground',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -61,7 +61,6 @@ export function DateTimePicker({
       popOverTrigger?: string;
       popOverContent?: string;
       popOverTriggerIcon?: string;
-      popOverTriggerButton?: string;
     };
     onValueChange?: (date?: Date) => void;
     disabledHours?: number[];
@@ -76,6 +75,7 @@ export function DateTimePicker({
   return (
     <Popover>
       <PopoverTrigger
+        disabled={disablePopover}
         className={cn(
           dateTimePickerVariants({ inputSize, variant, rounded }),
           classNames?.popOverTrigger,

@@ -33,22 +33,34 @@ const Search = React.forwardRef<
       inputSize,
       rounded,
       placeholder,
+      value,
+      defaultValue,
+      onChange,
+      onFocus,
+      onBlur,
+      onKeyDown,
       ...props
     },
     ref,
   ) => {
-    const [query, setQuery] = React.useState<string | undefined>(undefined);
+    const [typedValue, setTypedValue] = React.useState(defaultValue);
+    const currentValue = value ?? typedValue;
+    const query = currentValue === undefined ? undefined : String(currentValue);
     const [isFocused, setIsFocused] = React.useState(false);
     return (
-      <div className={cn('flex items-stretch gap-0', className)} ref={ref}>
+      <div className={cn('flex items-stretch gap-0', className)}>
         <div className='relative w-full'>
           <Input
             {...props}
+            ref={ref}
+            value={value}
+            defaultValue={defaultValue}
             variant={inputVariant}
             type='text'
             className={inputClassName}
             onChange={(d) => {
-              setQuery(d.target.value);
+              setTypedValue(d.target.value);
+              onChange?.(d);
               if (!searchOnlyOnClick) {
                 onSearch?.(d.target.value);
               }
@@ -56,12 +68,20 @@ const Search = React.forwardRef<
             inputSize={inputSize}
             rounded={rounded}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') {
+              onKeyDown?.(event);
+              const buttonWillSearch = showSearchButton !== false && event.currentTarget.form;
+              if (event.key === 'Enter' && !buttonWillSearch) {
                 onSearch?.(query);
               }
             }}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
+            onFocus={(event) => {
+              setIsFocused(true);
+              onFocus?.(event);
+            }}
+            onBlur={(event) => {
+              setIsFocused(false);
+              onBlur?.(event);
+            }}
           />
           {!isFocused && (query === '' || !query) && (
             <div className='pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3'>
@@ -78,7 +98,7 @@ const Search = React.forwardRef<
             variant='icon'
             className={cn(
               'px-4',
-              buttonColor ?? 'bg-transparent text-content-primary hover:bg-foreground/5',
+              !buttonColor && 'bg-transparent text-content-primary hover:bg-foreground/5',
               buttonClassName,
             )}
             padding='none'

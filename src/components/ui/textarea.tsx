@@ -12,7 +12,7 @@ const inputVariants = cva(
         normal: 'border-2 border-foreground',
       },
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -27,12 +27,12 @@ const inputVariants = cva(
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & VariantProps<typeof inputVariants>
->(({ className, variant, placeholder, ...props }, ref) => {
+>(({ className, variant, rounded, placeholder, ...props }, ref) => {
   return (
     <textarea
       {...props}
       placeholder={placeholder || 'Text here...'}
-      className={cn(inputVariants({ variant }), className)}
+      className={cn(inputVariants({ variant, rounded }), className)}
       ref={ref}
     />
   );

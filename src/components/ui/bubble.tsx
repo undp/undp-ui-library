@@ -129,19 +129,20 @@ const bubbleVariants = cva(
           '[--bubble:var(--color-categorical-older-adult)] [--buble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-older-adult-hover)]',
       },
       rounded: {
-        base: 'rounded',
-        sm: 'rounded-sm',
-        md: 'rounded-md',
-        lg: 'rounded-lg',
-        xl: 'rounded-xl',
-        '2xl': 'rounded-2xl',
-        full: 'rounded-full',
+        base: '*:data-[slot=bubble-content]:rounded-base',
+        sm: '*:data-[slot=bubble-content]:rounded-sm',
+        md: '*:data-[slot=bubble-content]:rounded-md',
+        lg: '*:data-[slot=bubble-content]:rounded-lg',
+        xl: '*:data-[slot=bubble-content]:rounded-xl',
+        '2xl': '*:data-[slot=bubble-content]:rounded-2xl',
+        '3xl': '*:data-[slot=bubble-content]:rounded-3xl',
+        full: '*:data-[slot=bubble-content]:rounded-full',
       },
     },
     defaultVariants: {
       variant: 'primary',
       color: 'primary',
-      rounded: 'full',
+      rounded: '3xl',
     },
   },
 );
@@ -178,7 +179,7 @@ function BubbleContent({
     <Comp
       data-slot='bubble-content'
       className={cn(
-        'wrap-break-word w-fit min-w-0 max-w-full overflow-hidden rounded-3xl border border-transparent px-3 py-2.5 text-sm leading-lg group-data-[align=end]/bubble:self-end [button,a]:outline-none [button,a]:transition-colors [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/30 [button]:text-left',
+        'wrap-break-word w-fit min-w-0 max-w-full overflow-hidden border border-transparent px-3 py-2.5 text-sm leading-lg group-data-[align=end]/bubble:self-end [button,a]:outline-none [button,a]:transition-colors [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-3 [button,a]:focus-visible:ring-ring/30 [button]:text-left',
         className,
       )}
       {...props}
