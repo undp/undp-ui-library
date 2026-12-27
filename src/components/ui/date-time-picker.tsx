@@ -135,7 +135,7 @@ export function DateTimePicker({
                       )}
                       onClick={() => {
                         setHour(i);
-                        const updated = new Date(date ?? new Date());
+                        const updated = new Date(displayDate ?? new Date());
                         updated.setHours(i);
                         setDate(updated);
                         onValueChange?.(updated);
@@ -162,7 +162,7 @@ export function DateTimePicker({
                       )}
                       onClick={() => {
                         setMinute(i);
-                        const updated = new Date(date ?? new Date());
+                        const updated = new Date(displayDate ?? new Date());
                         updated.setMinutes(i);
                         setDate(updated);
                         onValueChange?.(updated);
