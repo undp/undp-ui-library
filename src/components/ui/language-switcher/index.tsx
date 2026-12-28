@@ -16,7 +16,7 @@ function LanguageSwitcher(props: {
   onValueChange?: (_d: string) => void;
   inPortal?: boolean;
 }) {
-  const { options, value, onValueChange, defaultValue, inPortal = false } = props;
+  const { options, value, onValueChange, defaultValue, inPortal = true } = props;
   return (
     <LanguageSelect onValueChange={onValueChange} value={value} defaultValue={defaultValue}>
       <LanguageSelectTrigger>

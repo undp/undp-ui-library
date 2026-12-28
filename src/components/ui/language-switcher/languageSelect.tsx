@@ -37,7 +37,7 @@ const LanguageSelectContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
     inPortal?: boolean;
   }
->(({ className, children, position = 'popper', inPortal = false, ...props }, ref) => {
+>(({ className, children, position = 'popper', inPortal = true, ...props }, ref) => {
   const content = (
     <SelectPrimitive.Content
       ref={ref}

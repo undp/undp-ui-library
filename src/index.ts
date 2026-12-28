@@ -40,8 +40,13 @@ export {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 export { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/components/ui/bubble';
-export { Button } from '@/components/ui/button';
-export { Calendar } from '@/components/ui/calendar-card';
+export {
+  Button,
+  type ButtonColor,
+  type ButtonProps,
+  buttonVariants,
+} from '@/components/ui/button';
+export { Calendar, CalendarDayButton } from '@/components/ui/calendar-card';
 export {
   Card,
   CardDescription,
@@ -63,7 +68,7 @@ export {
   PageWideCardTitle,
 } from '@/components/ui/card-page-wide';
 export { Carousel, CarouselItem } from '@/components/ui/carousel';
-export { Checkbox } from '@/components/ui/checkbox';
+export { type CheckBoxVariantProps, Checkbox } from '@/components/ui/checkbox';
 export { CheckboxGroup, CheckboxGroupItem } from '@/components/ui/checkbox-group';
 export { Container } from '@/components/ui/container';
 export { DatePicker } from '@/components/ui/date-picker';
@@ -78,6 +83,8 @@ export {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerOverlay,
+  DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
@@ -144,7 +151,7 @@ export { LanguageSwitcher } from '@/components/ui/language-switcher';
 export { LazyMount } from '@/components/ui/lazyMount';
 export { Li, Ol, Ul } from '@/components/ui/list';
 export { UNDPLogo } from '@/components/ui/logo.tsx';
-export { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker.tsx';
+export { Marker, MarkerContent, MarkerIcon, markerVariants } from '@/components/ui/marker.tsx';
 export { MarkdownRenderer } from '@/components/ui/md-renderer';
 export {
   Message,
@@ -193,7 +200,15 @@ export { SdgBorder } from '@/components/ui/sdg-border';
 export { SDGCardButton } from '@/components/ui/sdg-card-button';
 export { SDGIcons } from '@/components/ui/sdg-icons';
 export { SegmentedControl } from '@/components/ui/segmented-control';
-export { components, createFilter, DropdownSelect } from '@/components/ui/select';
+export {
+  components,
+  createFilter,
+  DropdownSelect,
+  type MultiValueOption,
+  type OnChangeValue,
+  type OptionType,
+  type SingleValueOption,
+} from '@/components/ui/select';
 export { Separator } from '@/components/ui/separator';
 export { Sidebar, SidebarItem } from '@/components/ui/sidebar-nav';
 export { Skeleton } from '@/components/ui/skeleton';
@@ -220,12 +235,14 @@ export {
   TableBody,
   TableCaption,
   TableCell,
+  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export { Textarea } from '@/components/ui/textarea';
+export { ToastAction, type ToastActionElement, type ToastProps } from '@/components/ui/toast';
 export { Toaster } from '@/components/ui/toaster';
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 export {

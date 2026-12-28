@@ -15,7 +15,7 @@ type TooltipContentProps = React.ComponentProps<typeof TooltipPrimitive.Content>
 const TooltipContent = React.forwardRef<
   React.ComponentRef<typeof TooltipPrimitive.Content>,
   TooltipContentProps
->(({ className, inPortal = false, sideOffset = 4, ...props }, ref) => {
+>(({ className, inPortal = true, sideOffset = 4, ...props }, ref) => {
   const content = (
     <TooltipPrimitive.Content
       {...props}

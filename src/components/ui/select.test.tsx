@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { DropdownSelect } from './select';
 
@@ -121,4 +122,11 @@ test('closeMenuOnSelect can be overridden', async () => {
   await user.click(screen.getByRole('combobox'));
   await user.click(getOption('Apple'));
   expect(getOption('Banana')).toBeTruthy();
+});
+
+test('the server gives the same ids on every render, unless instanceId is passed', () => {
+  const getHtml = (instanceId?: string) =>
+    renderToString(<DropdownSelect instanceId={instanceId} options={[]} />);
+  expect(getHtml()).toBe(getHtml());
+  expect(getHtml('country')).toContain('react-select-country-input');
 });

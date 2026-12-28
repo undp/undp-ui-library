@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import type * as React from 'react';
+import { useSyncExternalStore } from 'react';
 import { Drawer as DrawerPrimitive } from 'vaul';
-
 import { cn } from '@/lib/utils';
 
 function Drawer({ direction, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
@@ -45,6 +45,8 @@ function DrawerOverlay({
   );
 }
 
+const subscribe = () => () => {};
+
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> & {
   inPortal?: boolean;
   overlayClassName?: string;
@@ -54,11 +56,16 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> &
 function DrawerContent({
   className,
   children,
-  inPortal = false,
+  inPortal = true,
   overlayClassName,
   closeButtonClassName,
   ...props
 }: DrawerContentProps) {
+  const isServer = useSyncExternalStore(
+    subscribe,
+    () => false,
+    () => true,
+  );
   const content = (
     <>
       <DrawerOverlay className={overlayClassName} />
@@ -102,7 +109,7 @@ function DrawerContent({
       </DrawerPrimitive.Content>
     </>
   );
-  if (inPortal) {
+  if (inPortal || isServer) {
     return <DrawerPortal data-slot='drawer-portal'>{content}</DrawerPortal>;
   }
   return content;

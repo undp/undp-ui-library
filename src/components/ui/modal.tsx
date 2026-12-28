@@ -41,7 +41,7 @@ function Modal(props: {
     overlayClassName,
     closeButtonClassName,
     showCloseButton = true,
-    inPortal = false,
+    inPortal = true,
   } = props;
   return (
     <Dialog

@@ -1,6 +1,7 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: Any for some of the type tht does not exist */
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { useId } from 'react';
 import type { JSX } from 'react/jsx-runtime';
 import type {
   GroupBase,
@@ -10,7 +11,6 @@ import type {
   SingleValue as SingleValueOption,
 } from 'react-select';
 import Select, { components, createFilter, type Props } from 'react-select';
-
 import { cn } from '@/lib/utils';
 import { Checkbox } from './checkbox';
 
@@ -199,6 +199,7 @@ function DropdownSelect<
   showCheck = true,
   hideSelectedOptions = false,
   closeMenuOnSelect,
+  instanceId,
   ...props
 }: SelectPropsDataType<Option, IsMulti, Group>): JSX.Element {
   const customProps: CustomSelectProps = {
@@ -206,10 +207,12 @@ function DropdownSelect<
     showCheck,
     maxTagCount,
   };
+  const generatedId = useId();
   return (
     <Select
       {...props}
       {...customProps}
+      instanceId={instanceId ?? generatedId}
       isSearchable={isSearchable}
       isDisabled={isDisabled}
       hideSelectedOptions={hideSelectedOptions}

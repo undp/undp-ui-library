@@ -129,7 +129,7 @@ export default defineConfig(() => {
       emptyOutDir: true,
       rollupOptions: {
         input: entries,
-        external: ['react', 'react-dom', 'react-markdown', 'react/jsx-runtime'],
+        external: ['react', 'react-dom', 'react/jsx-runtime'],
         output: {
           manualChunks: undefined,
           externalLiveBindings: false,
@@ -153,6 +153,9 @@ export default defineConfig(() => {
         optionsSuccessStatus: 204,
       },
     },
-    resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
+    resolve: {
+      alias: { '@': path.resolve(import.meta.dirname, './src') },
+      conditions: ['module', 'development|production'],
+    },
   };
 });
