@@ -7,13 +7,13 @@ import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode'>;
+type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
 
 const datePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -26,26 +26,27 @@ const datePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
 );
 
 export function DatePicker({
-  selected,
-  onSelect,
+  value,
+  defaultValue,
+  onValueChange,
   disablePopover,
   classNames,
-  variant,
-  inputSize,
+  borderWeight,
+  size,
   rounded,
   placeholder = 'Pick a date',
   ...props
@@ -58,22 +59,25 @@ export function DatePicker({
       popoverTriggerIcon?: string;
     };
     placeholder?: string;
+    value?: Date;
+    defaultValue?: Date;
+    onValueChange?: (date: Date | undefined) => void;
   }) {
-  const [date, setDate] = React.useState(selected);
-  const [prevSelected, setPrevSelected] = React.useState(selected);
-  // When the parent changes `selected`, follow it. This is what makes clearing work.
-  if (selected !== prevSelected) {
-    setPrevSelected(selected);
-    setDate(selected);
+  const [date, setDate] = React.useState(value ?? defaultValue);
+  const [prevValue, setPrevValue] = React.useState(value);
+  // When the parent changes `value`, follow it. This is what makes clearing work.
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setDate(value);
   }
   const [open, setOpen] = React.useState(false);
-  const displayDate = selected ?? date;
+  const displayDate = value ?? date;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         disabled={disablePopover}
         className={cn(
-          datePickerVariants({ inputSize, variant, rounded }),
+          datePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
         )}
       >
@@ -88,14 +92,15 @@ export function DatePicker({
       </PopoverTrigger>
       <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <Calendar
+          defaultMonth={displayDate}
+          {...props}
           mode='single'
           selected={displayDate}
-          onSelect={(date, triggerDate, modifiers, event) => {
+          onSelect={(date) => {
             setDate(date);
-            onSelect?.(date, triggerDate, modifiers, event);
+            onValueChange?.(date);
             setOpen(false);
           }}
-          {...props}
         />
       </PopoverContent>
     </Popover>

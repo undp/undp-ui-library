@@ -12,8 +12,8 @@ const meta: Meta<AvatarPropsAndCustomArgs> = {
   argTypes: {
     size: {
       control: { type: 'select' },
-      options: ['sm', 'default', 'lg'],
-      defaultValue: { summary: 'default' },
+      options: ['sm', 'base', 'lg'],
+      defaultValue: { summary: 'base' },
     },
     color: {
       control: { type: 'select' },
@@ -82,7 +82,7 @@ const meta: Meta<AvatarPropsAndCustomArgs> = {
     },
   },
   args: {
-    size: 'default',
+    size: 'base',
     color: 'primary',
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {

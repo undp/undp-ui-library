@@ -8,13 +8,13 @@ import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 import { Separator } from './separator';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode'>;
+type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
 
 const dateTimePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -27,28 +27,28 @@ const dateTimePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
 );
 
 export function DateTimePicker({
-  selected,
-  onSelect,
+  value,
+  defaultValue,
   disablePopover,
   rounded,
   disabled,
   classNames,
-  variant,
-  inputSize,
+  borderWeight,
+  size,
   onValueChange,
   disabledHours = [],
   disabledMinutes = [],
@@ -62,19 +62,21 @@ export function DateTimePicker({
       popoverContent?: string;
       popoverTriggerIcon?: string;
     };
+    value?: Date;
+    defaultValue?: Date;
     onValueChange?: (date?: Date) => void;
     disabledHours?: number[];
     disabledMinutes?: number[];
     disabled?: Matcher | Matcher[];
     placeholder?: string;
   }) {
-  const [date, setDate] = useState(selected);
-  const [prevSelected, setPrevSelected] = useState(selected);
-  if (selected !== prevSelected) {
-    setPrevSelected(selected);
-    setDate(selected);
+  const [date, setDate] = useState(value ?? defaultValue);
+  const [prevValue, setPrevValue] = useState(value);
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setDate(value);
   }
-  const displayDate = selected ?? date;
+  const displayDate = value ?? date;
   const hour = displayDate?.getHours() ?? 0;
   const minute = displayDate?.getMinutes() ?? 0;
   const updateDate = (day: Date, nextHour: number, nextMinute: number) => {
@@ -88,7 +90,7 @@ export function DateTimePicker({
       <PopoverTrigger
         disabled={disablePopover}
         className={cn(
-          dateTimePickerVariants({ inputSize, variant, rounded }),
+          dateTimePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
         )}
       >
@@ -106,16 +108,15 @@ export function DateTimePicker({
       <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <div className='flex items-stretch gap-0'>
           <Calendar
-            mode='single'
             defaultMonth={displayDate}
-            selected={displayDate}
-            onSelect={(selectedDate, triggerDate, modifiers, event) => {
-              if (!selectedDate) return;
-              onSelect?.(selectedDate, triggerDate, modifiers, event);
-              updateDate(selectedDate, hour, minute);
-            }}
             disabled={disabled}
             {...props}
+            mode='single'
+            selected={displayDate}
+            onSelect={(selectedDate) => {
+              if (!selectedDate) return;
+              updateDate(selectedDate, hour, minute);
+            }}
           />
           <Separator orientation='vertical' color='surface-lg' />
           <div className='flex min-h-0 flex-1 flex-col items-stretch gap-4 bg-surface-2xs px-2 pt-2'>

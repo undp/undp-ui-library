@@ -69,14 +69,14 @@ const radioVariants = cva(
         >,
         string
       >,
-      variant: {
+      borderWeight: {
         light: 'border',
         normal: 'border-2',
       },
     },
     defaultVariants: {
       color: 'primary',
-      variant: 'normal',
+      borderWeight: 'normal',
     },
   },
 );
@@ -140,33 +140,33 @@ const radioCheckVariants = cva('stroke-0', {
       >,
       string
     >,
-    variant: {
+    borderWeight: {
       light: 'h-1.5 w-1.5',
       normal: 'h-2.5 w-2.5',
     },
   },
   defaultVariants: {
     color: 'primary',
-    variant: 'normal',
+    borderWeight: 'normal',
   },
 });
 
 const RadioGroupContext = React.createContext<VariantProps<typeof radioVariants>>({
   color: undefined,
-  variant: undefined,
+  borderWeight: undefined,
 });
 
 const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root> &
     VariantProps<typeof radioVariants>
->(({ className, color, variant, ...props }, ref) => {
+>(({ className, color, borderWeight, ...props }, ref) => {
   const contextValue = React.useMemo(
     () => ({
       color,
-      variant,
+      borderWeight,
     }),
-    [color, variant],
+    [color, borderWeight],
   );
   return (
     <RadioGroupContext.Provider value={contextValue}>
@@ -190,17 +190,17 @@ const RadioGroupItem = React.forwardRef<
 >(({ className, radioClassName, labelClassName, label, ...props }, ref) => {
   const generatedId = useId();
   const id = props.id || generatedId;
-  const { color, variant } = React.useContext(RadioGroupContext);
+  const { color, borderWeight } = React.useContext(RadioGroupContext);
   return (
     <div className={cn('group flex flex-row items-center gap-2', className)}>
       <RadioGroupPrimitive.Item
         {...props}
         ref={ref}
-        className={cn(radioVariants({ color, variant }), radioClassName)}
+        className={cn(radioVariants({ color, borderWeight }), radioClassName)}
         id={id}
       >
         <RadioGroupPrimitive.Indicator className='flex items-center justify-center'>
-          <Circle className={radioCheckVariants({ color, variant })} />
+          <Circle className={radioCheckVariants({ color, borderWeight })} />
         </RadioGroupPrimitive.Indicator>
       </RadioGroupPrimitive.Item>
       <Label className={cn('mt-0.5 text-base!', labelClassName)} htmlFor={id}>

@@ -11,12 +11,12 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   tags: ['autodocs'],
   argTypes: {
     className: { control: { type: 'text' } },
-    inputSize: {
+    size: {
       control: { type: 'inline-radio' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
     },
-    variant: {
+    borderWeight: {
       control: { type: 'inline-radio' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
@@ -28,8 +28,8 @@ const meta: Meta<PagePropsAndCustomArgs> = {
     },
   },
   args: {
-    inputSize: 'base',
-    variant: 'normal',
+    size: 'base',
+    borderWeight: 'normal',
     rounded: 'base',
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {

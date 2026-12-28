@@ -9,7 +9,7 @@ const inputGroupVariants = cva(
   'group/input-group relative flex w-full min-w-0 items-stretch outline-none transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-start]]:h-auto has-[>textarea]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col  has-[[data-slot][aria-invalid=true]]:border-error has-disabled:bg-background/50 has-disabled:opacity-disabled has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-error/20 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-start]]:[&>input]:pl-1.5',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -24,7 +24,7 @@ const inputGroupVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'normal',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
@@ -32,7 +32,7 @@ const inputGroupVariants = cva(
 
 function InputGroup({
   className,
-  variant,
+  borderWeight,
   rounded,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof inputGroupVariants>) {
@@ -41,7 +41,7 @@ function InputGroup({
     <div
       data-slot='input-group'
       role='group'
-      className={cn(inputGroupVariants({ variant, rounded }), className)}
+      className={cn(inputGroupVariants({ borderWeight, rounded }), className)}
       {...props}
     />
   );
@@ -190,7 +190,7 @@ function InputGroupText({
   return <span className={cn(inputGroupTextVariants({ variant }), className)} {...props} />;
 }
 
-function InputGroupInput({ className, ...props }: React.ComponentProps<'input'>) {
+function InputGroupInput({ className, ...props }: Omit<React.ComponentProps<'input'>, 'size'>) {
   return (
     <Input
       data-slot='input-group-control'

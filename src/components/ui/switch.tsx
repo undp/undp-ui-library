@@ -67,13 +67,13 @@ const switchVariants = cva(
         string
       >,
       size: {
-        small: 'h-[20px] w-[40px]',
-        normal: 'h-[30px] w-[60px]',
+        sm: 'h-[20px] w-[40px]',
+        base: 'h-[30px] w-[60px]',
       },
     },
     defaultVariants: {
       color: 'primary',
-      size: 'normal',
+      size: 'base',
     },
   },
 );
@@ -83,21 +83,21 @@ const thumbVariant = cva(
   {
     variants: {
       size: {
-        small: 'h-[14px] w-[14px] ',
-        normal: 'h-[22px] w-[22px] ',
+        sm: 'h-[14px] w-[14px] ',
+        base: 'h-[22px] w-[22px] ',
       },
       showIconWithSize: {
-        yes_with_small:
+        yes_with_sm:
           'data-[state=checked]:translate-x-[8px] data-[state=checked]:rtl:translate-x-[-8px]',
-        no_with_small:
+        no_with_sm:
           'data-[state=checked]:translate-x-[22px] data-[state=checked]:rtl:translate-x-[-22px]',
-        yes_with_normal:
+        yes_with_base:
           'data-[state=checked]:translate-x-[12px] data-[state=checked]:rtl:translate-x-[-12px]',
-        no_with_normal:
+        no_with_base:
           'data-[state=checked]:translate-x-[32px] data-[state=checked]:rtl:translate-x-[-32px]',
       },
     },
-    defaultVariants: { size: 'normal', showIconWithSize: 'no_with_normal' },
+    defaultVariants: { size: 'base', showIconWithSize: 'no_with_base' },
   },
 );
 
@@ -118,7 +118,7 @@ const Switch = React.forwardRef<
       values = ['On', 'Off'],
       onCheckedChange,
       color,
-      size = 'normal',
+      size = 'base',
       defaultChecked = false,
       checked,
       ...props
@@ -141,9 +141,9 @@ const Switch = React.forwardRef<
         >
           {showIcon && value ? (
             <Check
-              size={size === 'normal' ? 14 : 10}
+              size={size === 'base' ? 14 : 10}
               className={
-                size === 'normal'
+                size === 'base'
                   ? 'ml-2 text-content-reverse rtl:mr-2 rtl:ml-0'
                   : 'ml-1 text-content-reverse rtl:mr-1 rtl:ml-0'
               }
@@ -154,15 +154,15 @@ const Switch = React.forwardRef<
               thumbVariant({
                 size,
                 showIconWithSize: showIcon
-                  ? `yes_with_${size as 'small' | 'normal'}`
-                  : `no_with_${size as 'small' | 'normal'}`,
+                  ? `yes_with_${size as 'sm' | 'base'}`
+                  : `no_with_${size as 'sm' | 'base'}`,
               }),
             )}
           />
           {showIcon && !value ? (
             <X
-              size={size === 'normal' ? 14 : 10}
-              className={size === 'normal' ? 'ml-3 rtl:mr-3 rtl:ml-0' : 'ml-2 rtl:mr-2 rtl:ml-0'}
+              size={size === 'base' ? 14 : 10}
+              className={size === 'base' ? 'ml-3 rtl:mr-3 rtl:ml-0' : 'ml-2 rtl:mr-2 rtl:ml-0'}
             />
           ) : null}
         </SwitchPrimitives.Root>

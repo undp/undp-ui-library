@@ -7,7 +7,7 @@ const inputVariants = cva(
   'w-full h-auto bg-background rounded-base text-content-primary text-base transition-colors file:border-0 file:bg-transparent file:font-normal file:text-content-primary focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -20,14 +20,14 @@ const inputVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
@@ -35,13 +35,13 @@ const inputVariants = cva(
 
 const Input = React.forwardRef<
   HTMLInputElement,
-  React.InputHTMLAttributes<HTMLInputElement> & VariantProps<typeof inputVariants>
->(({ className, inputSize, variant, rounded, ...props }, ref) => {
+  Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> & VariantProps<typeof inputVariants>
+>(({ className, size, borderWeight, rounded, ...props }, ref) => {
   return (
     <input
       {...props}
       ref={ref}
-      className={cn(inputVariants({ inputSize, variant, rounded }), className)}
+      className={cn(inputVariants({ size, borderWeight, rounded }), className)}
     />
   );
 });

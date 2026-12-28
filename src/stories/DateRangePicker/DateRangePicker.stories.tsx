@@ -10,12 +10,12 @@ const meta: Meta<DateRangePickerPropsAndCustomArgs> = {
   component: DateRangePicker,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'select' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
     },
-    inputSize: {
+    size: {
       control: { type: 'select' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
@@ -31,8 +31,8 @@ const meta: Meta<DateRangePickerPropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
-    inputSize: 'base',
+    borderWeight: 'normal',
+    size: 'base',
     rounded: 'base',
     numberOfMonths: 2,
   },

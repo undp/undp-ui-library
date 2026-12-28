@@ -62,7 +62,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       ],
       defaultValue: { summary: 'primary' },
     },
-    variant: {
+    borderWeight: {
       control: { type: 'inline-radio' },
       type: 'string',
       options: ['light', 'normal'],
@@ -80,7 +80,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   args: {
     label: 'Checkbox',
     color: 'primary',
-    variant: 'normal',
+    borderWeight: 'normal',
     rounded: 'base',
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {

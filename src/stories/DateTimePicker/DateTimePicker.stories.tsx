@@ -10,12 +10,12 @@ const meta: Meta<DateTimePickerPropsAndCustomArgs> = {
   component: DateTimePicker,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'select' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
     },
-    inputSize: {
+    size: {
       control: { type: 'select' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
@@ -39,8 +39,8 @@ const meta: Meta<DateTimePickerPropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
-    inputSize: 'base',
+    borderWeight: 'normal',
+    size: 'base',
     rounded: 'base',
     placeholder: 'Pick a date and time',
     disabledHours: [],

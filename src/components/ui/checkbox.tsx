@@ -69,7 +69,7 @@ const checkBoxVariants = cva(
         >,
         string
       >,
-      variant: {
+      borderWeight: {
         light: 'border',
         normal: 'border-2',
       },
@@ -85,7 +85,7 @@ const checkBoxVariants = cva(
     },
     defaultVariants: {
       color: 'primary',
-      variant: 'normal',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
@@ -150,14 +150,14 @@ const checkVariants = cva('h-4 w-4', {
       >,
       string
     >,
-    variant: {
+    borderWeight: {
       light: '-mt-px',
       normal: '-mt-0.5',
     },
   },
   defaultVariants: {
     color: 'primary',
-    variant: 'normal',
+    borderWeight: 'normal',
   },
 });
 const Checkbox = React.forwardRef<
@@ -179,7 +179,7 @@ const Checkbox = React.forwardRef<
       label,
       color,
       rounded,
-      variant,
+      borderWeight,
       ...props
     },
     ref,
@@ -191,15 +191,15 @@ const Checkbox = React.forwardRef<
         <CheckboxPrimitive.Root
           {...props}
           ref={ref}
-          className={cn(checkBoxVariants({ color, variant, rounded }), checkBoxClassName)}
+          className={cn(checkBoxVariants({ color, borderWeight, rounded }), checkBoxClassName)}
           id={id}
         >
           <CheckboxPrimitive.Indicator
             className={cn('flex items-center justify-center text-current')}
           >
             <Check
-              className={cn(checkVariants({ color, variant }), checkIconClassName)}
-              strokeWidth={variant === 'light' ? 2 : 4}
+              className={cn(checkVariants({ color, borderWeight }), checkIconClassName)}
+              strokeWidth={borderWeight === 'light' ? 2 : 4}
             />
           </CheckboxPrimitive.Indicator>
         </CheckboxPrimitive.Root>

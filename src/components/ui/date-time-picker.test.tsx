@@ -70,20 +70,19 @@ test('picking a time first uses the current date', async () => {
   expect(screen.getByText('14:00')).toBeTruthy();
 });
 
-test('the panel shows the time and month of selected and follows it', async () => {
-  const { rerender } = render(<DateTimePicker selected={new Date(2026, 6, 8, 16, 45)} />);
+test('the panel shows the time and month of value and follows it', async () => {
+  const { rerender } = render(<DateTimePicker value={new Date(2026, 6, 8, 16, 45)} />);
   await userEvent.click(screen.getByRole('button'));
   expect(screen.getByText('16:45')).toBeTruthy();
   expect(screen.getByText('July 2026')).toBeTruthy();
-  rerender(<DateTimePicker selected={new Date(2026, 6, 8, 7, 5)} />);
+  rerender(<DateTimePicker value={new Date(2026, 6, 8, 7, 5)} />);
   expect(screen.getByText('07:05')).toBeTruthy();
 });
 
-test('each click keeps the other parts of selected and calls onSelect for a day', async () => {
+test('each click keeps the other parts of value', async () => {
   const onChange = vi.fn();
-  const onSelect = vi.fn();
-  const selected = new Date(2026, 6, 8, 16, 45, 30, 500);
-  render(<DateTimePicker selected={selected} onSelect={onSelect} onValueChange={onChange} />);
+  const value = new Date(2026, 6, 8, 16, 45, 30, 500);
+  render(<DateTimePicker value={value} onValueChange={onChange} />);
   await userEvent.click(screen.getByRole('button'));
   await clickDay(new Date(2026, 6, 20));
   await clickTime('HH', '03');
@@ -93,6 +92,4 @@ test('each click keeps the other parts of selected and calls onSelect for a day'
     [new Date(2026, 6, 8, 3, 45)],
     [new Date(2026, 6, 8, 16, 10)],
   ]);
-  expect(onSelect).toHaveBeenCalledTimes(1);
-  expect(onSelect.mock.calls[0][0]).toEqual(new Date(2026, 6, 20));
 });

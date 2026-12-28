@@ -69,14 +69,14 @@ const meta: Meta<PagePropsAndCustomArgs> = {
     size: {
       control: { type: 'inline-radio' },
       type: 'string',
-      options: ['small', 'normal'],
-      defaultValue: { summary: 'normal' },
+      options: ['sm', 'base'],
+      defaultValue: { summary: 'base' },
     },
     className: { control: { type: 'text' } },
   },
   args: {
     color: 'primary',
-    size: 'normal',
+    size: 'base',
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {
     return (

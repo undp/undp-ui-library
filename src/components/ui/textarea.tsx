@@ -7,7 +7,7 @@ const inputVariants = cva(
   'flex w-full min-h-[60px] text-base bg-background text-content-primary p-2.5 text-base transition-colors file:border-0 file:bg-transparent file:font-medium file:text-content-primary focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -21,18 +21,18 @@ const inputVariants = cva(
         full: 'rounded-full',
       },
     },
-    defaultVariants: { variant: 'normal', rounded: 'base' },
+    defaultVariants: { borderWeight: 'normal', rounded: 'base' },
   },
 );
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement> & VariantProps<typeof inputVariants>
->(({ className, variant, rounded, placeholder, ...props }, ref) => {
+>(({ className, borderWeight, rounded, placeholder, ...props }, ref) => {
   return (
     <textarea
       {...props}
       placeholder={placeholder || 'Text here...'}
-      className={cn(inputVariants({ variant, rounded }), className)}
+      className={cn(inputVariants({ borderWeight, rounded }), className)}
       ref={ref}
     />
   );

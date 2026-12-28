@@ -12,7 +12,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   argTypes: {
     inputClassName: { control: { type: 'text' } },
     buttonClassName: { control: { type: 'text' } },
-    inputSize: {
+    size: {
       control: { type: 'inline-radio' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
@@ -22,7 +22,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
       defaultValue: 'base',
     },
-    inputVariant: {
+    borderWeight: {
       control: { type: 'inline-radio' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'base' },
@@ -98,8 +98,8 @@ const meta: Meta<PagePropsAndCustomArgs> = {
     },
   },
   args: {
-    inputVariant: 'normal',
-    inputSize: 'base',
+    borderWeight: 'normal',
+    size: 'base',
     searchOnlyOnClick: false,
     showSearchButton: true,
     rounded: 'base',

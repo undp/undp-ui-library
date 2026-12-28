@@ -10,12 +10,12 @@ const meta: Meta<DatePickerPropsAndCustomArgs> = {
   component: DatePicker,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'select' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
     },
-    inputSize: {
+    size: {
       control: { type: 'select' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
@@ -35,8 +35,8 @@ const meta: Meta<DatePickerPropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
-    inputSize: 'base',
+    borderWeight: 'normal',
+    size: 'base',
     rounded: 'base',
     placeholder: 'Pick a date',
     disablePopover: false,

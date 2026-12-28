@@ -13,7 +13,7 @@ const datePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
@@ -26,14 +26,14 @@ const datePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
@@ -45,8 +45,8 @@ export function DateRangePicker({
   defaultValue,
   disablePopover,
   classNames,
-  variant,
-  inputSize,
+  borderWeight,
+  size,
   rounded,
   numberOfMonths = 2,
   ...props
@@ -109,7 +109,7 @@ export function DateRangePicker({
       <PopoverTrigger
         disabled={disablePopover}
         className={cn(
-          datePickerVariants({ inputSize, variant, rounded }),
+          datePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
         )}
       >
@@ -142,6 +142,7 @@ export function DateRangePicker({
       </PopoverTrigger>
       <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <Calendar
+          defaultMonth={range.from}
           mode='single'
           numberOfMonths={numberOfMonths}
           selected={selectingStart ? range.from : range.to}

@@ -6,8 +6,8 @@ import { Input } from './input';
 
 const Search = React.forwardRef<
   HTMLInputElement,
-  React.ComponentProps<'input'> & {
-    inputVariant?: 'light' | 'normal';
+  Omit<React.ComponentProps<'input'>, 'size'> & {
+    borderWeight?: 'light' | 'normal';
     inputClassName?: string;
     buttonClassName?: string;
     buttonColor?: ButtonColor;
@@ -15,7 +15,7 @@ const Search = React.forwardRef<
     showSearchButton?: boolean;
     searchOnlyOnClick?: boolean;
     buttonChildren?: React.ReactNode;
-    inputSize?: 'sm' | 'base';
+    size?: 'sm' | 'base';
     onSearch?: (d?: string) => void;
   }
 >(
@@ -29,8 +29,8 @@ const Search = React.forwardRef<
       buttonColor,
       buttonChildren,
       showSearchButton,
-      inputVariant,
-      inputSize,
+      borderWeight,
+      size,
       rounded,
       placeholder,
       value,
@@ -55,7 +55,7 @@ const Search = React.forwardRef<
             ref={ref}
             value={value}
             defaultValue={defaultValue}
-            variant={inputVariant}
+            borderWeight={borderWeight}
             type='text'
             className={inputClassName}
             onChange={(d) => {
@@ -65,7 +65,7 @@ const Search = React.forwardRef<
                 onSearch?.(d.target.value);
               }
             }}
-            inputSize={inputSize}
+            size={size}
             rounded={rounded}
             onKeyDown={(event) => {
               onKeyDown?.(event);

@@ -10,7 +10,7 @@ interface CheckboxGroupProps
   onValueChange?: (value: string[]) => void;
   color?: CheckboxVariantProps['color'];
   rounded?: CheckboxVariantProps['rounded'];
-  variant?: CheckboxVariantProps['variant'];
+  borderWeight?: CheckboxVariantProps['borderWeight'];
 }
 
 // Context for sharing state between CheckboxGroup and CheckboxGroupItem
@@ -19,18 +19,28 @@ const CheckboxGroupContext = React.createContext<{
   onValueChange: (value: string, checked: boolean) => void;
   color?: CheckboxVariantProps['color'];
   rounded?: CheckboxVariantProps['rounded'];
-  variant?: CheckboxVariantProps['variant'];
+  borderWeight?: CheckboxVariantProps['borderWeight'];
 }>({
   selectedValues: [],
   onValueChange: () => {},
   color: undefined,
   rounded: undefined,
-  variant: undefined,
+  borderWeight: undefined,
 });
 
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (
-    { className, children, value, rounded, variant, color, onValueChange, defaultValue, ...props },
+    {
+      className,
+      children,
+      value,
+      rounded,
+      borderWeight,
+      color,
+      onValueChange,
+      defaultValue,
+      ...props
+    },
     ref,
   ) => {
     // Internal state for uncontrolled usage
@@ -63,10 +73,10 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
         selectedValues,
         color,
         rounded,
-        variant,
+        borderWeight,
         onValueChange: handleValueChange,
       }),
-      [selectedValues, handleValueChange, color, rounded, variant],
+      [selectedValues, handleValueChange, color, rounded, borderWeight],
     );
 
     return (
@@ -97,7 +107,7 @@ const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   CheckboxGroupItemProps
 >(({ value, ...props }, ref) => {
-  const { selectedValues, onValueChange, color, rounded, variant } =
+  const { selectedValues, onValueChange, color, rounded, borderWeight } =
     React.useContext(CheckboxGroupContext);
 
   return (
@@ -107,7 +117,7 @@ const CheckboxGroupItem = React.forwardRef<
       value={value}
       color={color === null ? undefined : color}
       rounded={rounded}
-      variant={variant}
+      borderWeight={borderWeight}
       checked={selectedValues.includes(value)}
       onCheckedChange={(checked) => onValueChange(value, checked === true)}
     />

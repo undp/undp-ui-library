@@ -7,15 +7,15 @@ import { DateTimePicker } from './date-time-picker';
 export function DateTimeRangePicker({
   disablePopover,
   classNames,
-  variant,
-  inputSize,
+  borderWeight,
+  size,
   rounded,
   onValueChange,
   defaultValue,
   disabled,
 }: {
-  variant?: 'light' | 'normal';
-  inputSize?: 'sm' | 'base';
+  borderWeight?: 'light' | 'normal';
+  size?: 'sm' | 'base';
   rounded?: 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   classNames?: {
     popoverTrigger?: string;
@@ -48,10 +48,10 @@ export function DateTimeRangePicker({
         placeholder='Start date and time'
         rounded={rounded}
         disablePopover={disablePopover}
-        variant={variant}
-        inputSize={inputSize}
+        borderWeight={borderWeight}
+        size={size}
         classNames={classNames}
-        selected={startDateValue}
+        value={startDateValue}
         disabled={[
           ...disabledDays,
           (date: Date) => (endDateValue ? isAfter(date, endDateValue) : false),
@@ -86,10 +86,10 @@ export function DateTimeRangePicker({
         placeholder='End date and time'
         rounded={rounded}
         disablePopover={disablePopover}
-        variant={variant}
-        inputSize={inputSize}
+        borderWeight={borderWeight}
+        size={size}
         classNames={classNames}
-        selected={endDateValue}
+        value={endDateValue}
         disabled={[
           ...disabledDays,
           (date: Date) =>

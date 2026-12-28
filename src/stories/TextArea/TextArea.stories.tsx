@@ -11,7 +11,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   tags: ['autodocs'],
   argTypes: {
     className: { control: { type: 'text' } },
-    variant: {
+    borderWeight: {
       control: { type: 'inline-radio' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
@@ -22,7 +22,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       defaultValue: 'base',
     },
   },
-  args: { variant: 'normal', rounded: 'base' },
+  args: { borderWeight: 'normal', rounded: 'base' },
   render: ({ ...args }, { globals: { theme, direction, language } }) => (
     <div
       dir={direction}

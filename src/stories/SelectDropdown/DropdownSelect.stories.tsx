@@ -10,7 +10,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   component: DropdownSelect,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'inline-radio' },
       type: 'string',
       options: ['light', 'normal'],
@@ -107,7 +107,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
+    borderWeight: 'normal',
     size: 'base',
     color: 'primary',
     truncateLabel: false,

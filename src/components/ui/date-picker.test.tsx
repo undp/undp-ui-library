@@ -42,12 +42,12 @@ const clickDay = async (date: Date) => {
 };
 const thisMonth = (day: number) => new Date(new Date().getFullYear(), new Date().getMonth(), day);
 
-test('DatePicker clears when a controlled selected goes back to undefined', async () => {
+test('DatePicker clears when a controlled value goes back to undefined', async () => {
   function Parent() {
     const [date, setDate] = useState<Date>();
     return (
       <>
-        <DatePicker selected={date} onSelect={setDate} />
+        <DatePicker value={date} onValueChange={setDate} />
         <button type='button' data-testid='clear' onClick={() => setDate(undefined)} />
       </>
     );
@@ -59,29 +59,29 @@ test('DatePicker clears when a controlled selected goes back to undefined', asyn
   expect(screen.getByText('Pick a date')).toBeTruthy();
 });
 
-test('DatePicker keeps its own state when selected is not passed', async () => {
-  const onSelect = vi.fn();
-  render(<DatePicker onSelect={onSelect} />);
+test('DatePicker keeps its own state when value is not passed', async () => {
+  const onValueChange = vi.fn();
+  render(<DatePicker onValueChange={onValueChange} />);
   await clickDay(thisMonth(10));
-  expect(onSelect).toHaveBeenCalledTimes(1);
+  expect(onValueChange.mock.calls).toEqual([[thisMonth(10)]]);
   expect(screen.getByText(format(thisMonth(10), 'MMM d, yyyy'))).toBeTruthy();
 });
 
 test.each([
   ['DatePicker', DatePicker, 'MMM d, yyyy'],
   ['DateTimePicker', DateTimePicker, 'MMM d, yyyy HH:mm'],
-])('%s shows the picked date when selected is undefined', async (_name, Picker, dateFormat) => {
-  render(<Picker selected={undefined} />);
+])('%s shows the picked date when value is undefined', async (_name, Picker, dateFormat) => {
+  render(<Picker value={undefined} />);
   await clickDay(thisMonth(10));
   expect(screen.getByText(format(thisMonth(10), dateFormat))).toBeTruthy();
 });
 
-test('DateTimePicker clears when selected goes back to undefined', async () => {
+test('DateTimePicker clears when value goes back to undefined', async () => {
   function Parent() {
     const [date, setDate] = useState<Date>();
     return (
       <>
-        <DateTimePicker selected={date} onValueChange={setDate} />
+        <DateTimePicker value={date} onValueChange={setDate} />
         <button type='button' data-testid='clear' onClick={() => setDate(undefined)} />
       </>
     );
@@ -90,4 +90,28 @@ test('DateTimePicker clears when selected goes back to undefined', async () => {
   await clickDay(thisMonth(10));
   await userEvent.click(screen.getByTestId('clear'));
   expect(screen.getByText('Pick a date and time')).toBeTruthy();
+});
+
+test.each([
+  ['DatePicker', DatePicker, 'MMM d, yyyy'],
+  ['DateTimePicker', DateTimePicker, 'MMM d, yyyy HH:mm'],
+])('%s starts with defaultValue and replaces it', async (_name, Picker, dateFormat) => {
+  render(<Picker defaultValue={thisMonth(5)} />);
+  expect(screen.getByText(format(thisMonth(5), dateFormat))).toBeTruthy();
+  await clickDay(thisMonth(10));
+  expect(screen.getByText(format(thisMonth(10), dateFormat))).toBeTruthy();
+  expect(screen.queryByText(format(thisMonth(5), dateFormat))).toBeNull();
+});
+
+test.each([
+  ['DatePicker', DatePicker, 'MMM d, yyyy'],
+  ['DateTimePicker', DateTimePicker, 'MMM d, yyyy HH:mm'],
+])('%s ignores an old onSelect', async (_name, Picker, dateFormat) => {
+  const onValueChange = vi.fn();
+  const oldProps = { onSelect: vi.fn() };
+  render(<Picker {...oldProps} onValueChange={onValueChange} />);
+  await clickDay(thisMonth(10));
+  expect(onValueChange.mock.calls).toEqual([[thisMonth(10)]]);
+  expect(oldProps.onSelect).not.toHaveBeenCalled();
+  expect(screen.getByText(format(thisMonth(10), dateFormat))).toBeTruthy();
 });

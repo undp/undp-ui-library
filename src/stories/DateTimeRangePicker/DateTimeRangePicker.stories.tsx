@@ -10,12 +10,12 @@ const meta: Meta<DateTimeRangePickerPropsAndCustomArgs> = {
   component: DateTimeRangePicker,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'select' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
     },
-    inputSize: {
+    size: {
       control: { type: 'select' },
       options: ['sm', 'base'],
       defaultValue: { summary: 'base' },
@@ -35,8 +35,8 @@ const meta: Meta<DateTimeRangePickerPropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
-    inputSize: 'base',
+    borderWeight: 'normal',
+    size: 'base',
     rounded: 'base',
     disablePopover: false,
   },
@@ -76,7 +76,7 @@ export const Small: Story = {
   // Placeholder text contrast is 3.19:1, below 4.5:1.
   parameters: { a11y: { test: 'todo' } },
   args: {
-    inputSize: 'sm',
+    size: 'sm',
   },
 };
 
@@ -84,7 +84,7 @@ export const Light: Story = {
   // Placeholder text contrast is 3.19:1, below 4.5:1.
   parameters: { a11y: { test: 'todo' } },
   args: {
-    variant: 'light',
+    borderWeight: 'light',
   },
 };
 

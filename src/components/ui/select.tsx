@@ -39,7 +39,7 @@ interface BaseOption {
 
 const selectVariants = cva('text-sm! rounded-none!', {
   variants: {
-    variant: {
+    borderWeight: {
       light: 'border! border-stroke!',
       normal: 'border-2! border-foreground!',
     },
@@ -53,7 +53,7 @@ const selectVariants = cva('text-sm! rounded-none!', {
     },
   },
   defaultVariants: {
-    variant: 'normal',
+    borderWeight: 'normal',
     size: 'base',
     isDisabled: false,
   },
@@ -130,7 +130,7 @@ interface SelectPropsDataType<
   Group extends GroupBase<Option> = GroupBase<Option>,
 > extends Props<Option, IsMulti, Group> {
   truncateLabel?: boolean;
-  variant?: 'light' | 'normal';
+  borderWeight?: 'light' | 'normal';
   size?: 'sm' | 'base';
   maxTagCount?: number;
   color?: VariantProps<typeof iconVariants>['color'];
@@ -194,7 +194,7 @@ function DropdownSelect<
 >({
   className,
   classNames,
-  variant,
+  borderWeight,
   size,
   truncateLabel,
   placeholder,
@@ -227,7 +227,7 @@ function DropdownSelect<
       placeholder={placeholder || 'Select...'}
       classNames={{
         control: () =>
-          cn(selectVariants({ variant, size, isDisabled: isDisabled || false }), className),
+          cn(selectVariants({ borderWeight, size, isDisabled: isDisabled || false }), className),
         singleValue: (state) =>
           cn(
             'text-base',

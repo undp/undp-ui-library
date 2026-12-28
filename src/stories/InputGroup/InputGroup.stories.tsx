@@ -17,7 +17,7 @@ const meta: Meta<InputGroupPropsAndCustomArgs> = {
   component: InputGroup,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
+    borderWeight: {
       control: { type: 'select' },
       options: ['light', 'normal'],
       defaultValue: { summary: 'normal' },
@@ -29,7 +29,7 @@ const meta: Meta<InputGroupPropsAndCustomArgs> = {
     },
   },
   args: {
-    variant: 'normal',
+    borderWeight: 'normal',
     rounded: 'base',
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {
