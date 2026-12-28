@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
 
@@ -23,6 +24,10 @@ const buttonSelectedVariants = cva('bg-background', {
       tertiary: 'text-tertiary',
       quaternary: 'text-quaternary',
       foreground: 'text-foreground',
+      error: 'text-error',
+      warning: 'text-warning',
+      info: 'text-info',
+      success: 'text-success',
 
       red: 'text-accent-red',
       orange: 'text-accent-orange',
@@ -62,7 +67,13 @@ const buttonSelectedVariants = cva('bg-background', {
       'young-adult': 'text-categorical-young-adult',
       adult: 'text-categorical-adult',
       'older-adult': 'text-categorical-older-adult',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });

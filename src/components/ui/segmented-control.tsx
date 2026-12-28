@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { useEffect, useEffectEvent, useState } from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const segmentedButtonVariants = cva('inline-flex rounded-base bg-surface', {
@@ -48,6 +49,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       tertiary: '',
       quaternary: '',
       foreground: '',
+      error: '',
+      warning: '',
+      info: '',
+      success: '',
 
       red: '',
       orange: '',
@@ -87,7 +92,13 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       'young-adult': '',
       adult: '',
       'older-adult': '',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
     rounded: {
       base: 'rounded-base',
       sm: 'rounded-sm',
@@ -109,6 +120,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       color: 'foreground',
       class: 'font-bold bg-foreground text-content-reverse',
     },
+    { variant: 'normal', color: 'error', class: 'bg-error text-content-reverse' },
+    { variant: 'normal', color: 'warning', class: 'bg-warning text-content-primary' },
+    { variant: 'normal', color: 'info', class: 'bg-info text-content-reverse' },
+    { variant: 'normal', color: 'success', class: 'bg-success text-content-reverse' },
 
     { variant: 'normal', color: 'red', class: 'bg-accent-red text-content-reverse' },
     { variant: 'normal', color: 'orange', class: 'bg-accent-orange text-content-reverse' },
@@ -170,6 +185,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       color: 'foreground',
       class: 'font-bold bg-background text-foreground',
     },
+    { variant: 'light', color: 'error', class: 'font-bold bg-background text-error' },
+    { variant: 'light', color: 'warning', class: 'font-bold bg-background text-warning' },
+    { variant: 'light', color: 'info', class: 'font-bold bg-background text-info' },
+    { variant: 'light', color: 'success', class: 'font-bold bg-background text-success' },
 
     { variant: 'light', color: 'red', class: 'font-bold bg-background text-accent-red' },
     { variant: 'light', color: 'orange', class: 'font-bold bg-background text-accent-orange' },
@@ -239,6 +258,10 @@ const buttonUnselectedVariants = cva(
         tertiary: '',
         quaternary: '',
         foreground: '',
+        error: '',
+        warning: '',
+        info: '',
+        success: '',
 
         red: '',
         orange: '',
@@ -278,7 +301,13 @@ const buttonUnselectedVariants = cva(
         'young-adult': '',
         adult: '',
         'older-adult': '',
-      },
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'surface' | 'background'
+        >,
+        string
+      >,
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -300,6 +329,10 @@ const buttonUnselectedVariants = cva(
       { variant: 'normal', color: 'tertiary', class: 'hover:bg-tertiary-light' },
       { variant: 'normal', color: 'quaternary', class: 'hover:bg-quaternary-hover' },
       { variant: 'normal', color: 'foreground', class: 'hover:bg-surface-hover' },
+      { variant: 'normal', color: 'error', class: 'hover:bg-error-light' },
+      { variant: 'normal', color: 'warning', class: 'hover:bg-warning-light' },
+      { variant: 'normal', color: 'info', class: 'hover:bg-info-light' },
+      { variant: 'normal', color: 'success', class: 'hover:bg-success-light' },
 
       { variant: 'normal', color: 'red', class: 'hover:bg-accent-red-light' },
       { variant: 'normal', color: 'orange', class: 'hover:bg-accent-orange-light' },
@@ -376,6 +409,18 @@ const buttonUnselectedVariants = cva(
         variant: 'light',
         color: 'foreground',
         class: 'hover:text-foreground disabled:hover:text-inherit',
+      },
+      { variant: 'light', color: 'error', class: 'hover:text-error disabled:hover:text-inherit' },
+      {
+        variant: 'light',
+        color: 'warning',
+        class: 'hover:text-warning disabled:hover:text-inherit',
+      },
+      { variant: 'light', color: 'info', class: 'hover:text-info disabled:hover:text-inherit' },
+      {
+        variant: 'light',
+        color: 'success',
+        class: 'hover:text-success disabled:hover:text-inherit',
       },
 
       {

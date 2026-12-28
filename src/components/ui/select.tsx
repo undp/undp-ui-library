@@ -11,6 +11,7 @@ import type {
   SingleValue as SingleValueOption,
 } from 'react-select';
 import Select, { components, createFilter, type Props } from 'react-select';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Checkbox } from './checkbox';
 
@@ -110,7 +111,13 @@ const iconVariants = cva('h-6 w-6', {
       'sdg-15': 'stroke-sdg-15',
       'sdg-16': 'stroke-sdg-16',
       'sdg-17': 'stroke-sdg-17',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'background'
+      >,
+      string
+    >,
   },
   defaultVariants: {
     color: 'primary',

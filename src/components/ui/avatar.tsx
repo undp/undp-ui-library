@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Avatar as AvatarPrimitive } from 'radix-ui';
 import type * as React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 function Avatar({
@@ -103,7 +104,7 @@ const avatarColorVariants = cva(
         'young-adult': 'bg-categorical-young-adult text-content-reverse',
         adult: 'bg-categorical-adult text-content-reverse',
         'older-adult': 'bg-categorical-older-adult text-content-reverse',
-      },
+      } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
       border: {
         true: 'border border-stroke',
         false: '',

@@ -1,5 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { forwardRef, type HTMLAttributes } from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const pageSectionVariants = cva(
@@ -26,7 +27,13 @@ const pageSectionVariants = cva(
         secondary: 'bg-secondary text-content-reverse',
         tertiary: 'bg-tertiary text-content-reverse',
         quaternary: 'bg-quaternary text-content-reverse',
-      },
+      } satisfies Record<
+        | 'transparent'
+        | 'background-soft'
+        | 'foreground-soft'
+        | ColorName<'brand' | 'surface' | 'surfaceShades'>,
+        string
+      >,
     },
     defaultVariants: {
       backgroundColor: 'background',

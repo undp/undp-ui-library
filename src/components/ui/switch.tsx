@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, X } from 'lucide-react';
 import { Switch as SwitchPrimitives } from 'radix-ui';
 import React, { useState } from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { P } from './typography';
 
@@ -58,7 +59,13 @@ const switchVariants = cva(
         'sdg-15': 'data-[state=checked]:bg-sdg-15',
         'sdg-16': 'data-[state=checked]:bg-sdg-16',
         'sdg-17': 'data-[state=checked]:bg-sdg-17',
-      },
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'surface' | 'background'
+        >,
+        string
+      >,
       size: {
         small: 'h-[20px] w-[40px]',
         normal: 'h-[30px] w-[60px]',

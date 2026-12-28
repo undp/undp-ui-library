@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { H4, Metric, P } from '@/components/ui/typography';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
@@ -62,7 +63,15 @@ const cardVariants = cva(
         'sdg-17': 'hover:bg-sdg-17',
 
         none: '',
-      },
+      } satisfies Record<
+        | 'default'
+        | 'none'
+        | Exclude<
+            ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+            'surface'
+          >,
+        string
+      >,
       size: {
         sm: 'w-1/4',
         base: 'w-1/3',

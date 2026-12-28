@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Separator as SeparatorPrimitive } from 'radix-ui';
 import React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const separatorVariants = cva('', {
@@ -82,7 +83,7 @@ const separatorVariants = cva('', {
       'sdg-15': 'bg-sdg-15',
       'sdg-16': 'bg-sdg-16',
       'sdg-17': 'bg-sdg-17',
-    },
+    } satisfies Record<'background-soft' | 'foreground-soft' | ColorName, string>,
   },
   compoundVariants: [
     {

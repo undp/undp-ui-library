@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 type ContainerSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | 'full';
@@ -136,7 +137,7 @@ const containerVariants = cva('box-border', {
       blue: 'bg-accent-blue text-content-reverse',
       violet: 'bg-accent-violet text-content-reverse',
       pink: 'bg-accent-pink text-content-reverse',
-    },
+    } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
     layout: {
       flex: 'flex flex-row items-stretch flex-wrap',
       default: '',

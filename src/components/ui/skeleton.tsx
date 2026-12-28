@@ -1,4 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const skeletonVariants = cva(
@@ -20,7 +21,10 @@ const skeletonVariants = cva(
         'surface-4xl': 'bg-surface-4xl',
         'foreground-soft': 'bg-foreground-soft',
         foreground: 'bg-foreground',
-      },
+      } satisfies Record<
+        'background-soft' | 'foreground-soft' | ColorName<'surfaceShades' | 'surface'>,
+        string
+      >,
     },
     defaultVariants: {
       backgroundColor: 'surface',

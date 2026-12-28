@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block box-border', {
@@ -11,6 +12,10 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
       tertiary: 'border-tertiary !border-b-stroke',
       quaternary: 'border-stroke !border-b-quaternary',
       foreground: 'border-foreground !border-b-stroke',
+      error: 'border-error !border-b-stroke',
+      warning: 'border-warning !border-b-stroke',
+      info: 'border-info !border-b-stroke',
+      success: 'border-success !border-b-stroke',
 
       red: 'border-accent-red !border-b-stroke',
       orange: 'border-accent-orange !border-b-stroke',
@@ -50,7 +55,13 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
       'young-adult': 'border-categorical-young-adult !border-b-stroke',
       adult: 'border-categorical-adult !border-b-stroke',
       'older-adult': 'border-categorical-older-adult !border-b-stroke',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
     size: {
       sm: 'border-[2px] h-6 w-6',
       base: 'border-[4px] h-8 w-8',

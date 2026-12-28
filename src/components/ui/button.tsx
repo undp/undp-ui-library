@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Arrow1, Arrow2, Download, ExternalLink } from '../icons/animated-icons';
 
@@ -126,7 +127,7 @@ const buttonVariants = cva(
           '[--btn:var(--color-categorical-adult)] [--btn-hover:var(--color-categorical-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
         'older-adult':
           '[--btn:var(--color-categorical-older-adult)] [--btn-hover:var(--color-categorical-older-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
-      },
+      } satisfies Record<ColorName, string>,
       size: {
         base: 'text-base leading-xs',
         xs: 'text-xs leading-xs',

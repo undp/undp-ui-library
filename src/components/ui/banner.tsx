@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const bannerVariants = cva('', {
@@ -9,6 +10,7 @@ const bannerVariants = cva('', {
       transparent: 'bg-transparent text-content-primary',
       background: 'bg-background text-content-primary',
       'background-soft': 'bg-background-soft text-content-primary',
+      surface: 'bg-surface text-content-primary',
       foreground: 'bg-foreground text-content-reverse',
       'foreground-soft': 'bg-foreground-soft text-content-reverse',
 
@@ -60,7 +62,13 @@ const bannerVariants = cva('', {
       'young-adult': 'bg-categorical-young-adult text-content-reverse',
       adult: 'bg-categorical-adult text-content-reverse',
       'older-adult': 'bg-categorical-older-adult text-content-reverse',
-    },
+    } satisfies Record<
+      | 'transparent'
+      | 'background-soft'
+      | 'foreground-soft'
+      | ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+      string
+    >,
     padding: {
       none: 'py-24 px-0',
       '2xs': 'py-24 px-1',

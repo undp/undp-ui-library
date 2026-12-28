@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
 import React from 'react';
-
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const accordionVariants = cva('', {
@@ -103,7 +103,10 @@ const chevronVariants = cva('h-6 w-6 shrink-0 transition-transform duration-200'
       'sdg-15': 'text-sdg-15',
       'sdg-16': 'text-sdg-16',
       'sdg-17': 'text-sdg-17',
-    },
+    } satisfies Record<
+      ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+      string
+    >,
   },
   defaultVariants: {
     color: 'primary',

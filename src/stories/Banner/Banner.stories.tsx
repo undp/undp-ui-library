@@ -16,6 +16,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
         'transparent',
         'background',
         'background-soft',
+        'surface',
         'foreground',
         'foreground-soft',
         'primary',

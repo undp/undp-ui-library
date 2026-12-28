@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot as SlotPrimitive } from 'radix-ui';
 import type * as React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 function BubbleGroup({ className, ...props }: React.ComponentProps<'div'>) {
@@ -60,6 +61,9 @@ const bubbleVariants = cva(
           '[--bubble:var(--color-surface-3xl)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-surface-4xl)]',
         'surface-4xl':
           '[--bubble:var(--color-surface-4xl)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-surface-4xl)]',
+
+        foreground:
+          '[--bubble:var(--color-foreground)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-foreground-soft)]',
 
         red: '[--bubble:var(--color-accent-red)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-accent-red-hover)]',
         orange:
@@ -129,7 +133,7 @@ const bubbleVariants = cva(
           '[--bubble:var(--color-categorical-adult)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-adult-hover)]',
         'older-adult':
           '[--bubble:var(--color-categorical-older-adult)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-older-adult-hover)]',
-      },
+      } satisfies Record<Exclude<ColorName, 'background'>, string>,
       rounded: {
         base: '*:data-[slot=bubble-content]:rounded-base',
         sm: '*:data-[slot=bubble-content]:rounded-sm',

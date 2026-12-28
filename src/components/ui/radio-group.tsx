@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Circle } from 'lucide-react';
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
 import React, { useId } from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Label } from './label';
 
@@ -16,6 +17,10 @@ const radioVariants = cva(
         quaternary: 'border-quaternary group-hover:border-quaternary-light',
         foreground: 'border-foreground group-hover:border-foreground-soft',
         surface: 'border-stroke group-hover:border-stroke-hover',
+        error: 'border-error group-hover:border-error-light',
+        warning: 'border-warning group-hover:border-warning-light',
+        info: 'border-info group-hover:border-info-light',
+        success: 'border-success group-hover:border-success-light',
 
         red: 'border-accent-red group-hover:border-accent-red-light',
         orange: 'border-accent-orange group-hover:border-accent-orange-light',
@@ -57,7 +62,13 @@ const radioVariants = cva(
         adult: 'border-categorical-adult group-hover:border-categorical-adult-light',
         'older-adult':
           'border-categorical-older-adult group-hover:border-categorical-older-adult-light',
-      },
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'background'
+        >,
+        string
+      >,
       variant: {
         light: 'border',
         normal: 'border-2',
@@ -79,6 +90,10 @@ const radioCheckVariants = cva('stroke-0', {
       quaternary: 'fill-quaternary',
       foreground: 'fill-foreground',
       surface: 'fill-surface',
+      error: 'fill-error',
+      warning: 'fill-warning',
+      info: 'fill-info',
+      success: 'fill-success',
 
       red: 'fill-accent-red',
       orange: 'fill-accent-orange',
@@ -118,7 +133,13 @@ const radioCheckVariants = cva('stroke-0', {
       'young-adult': 'fill-categorical-young-adult',
       adult: 'fill-categorical-adult',
       'older-adult': 'fill-categorical-older-adult',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'background'
+      >,
+      string
+    >,
     variant: {
       light: 'h-1.5 w-1.5',
       normal: 'h-2.5 w-2.5',

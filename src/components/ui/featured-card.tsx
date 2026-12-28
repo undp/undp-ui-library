@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const featuredCardVariants = cva(
@@ -67,7 +68,23 @@ const featuredCardVariants = cva(
         blue: 'bg-accent-blue hover:bg-accent-blue-hover text-content-reverse',
         violet: 'bg-accent-violet hover:bg-accent-violet-hover text-content-reverse',
         pink: 'bg-accent-pink hover:bg-accent-pink-hover text-content-reverse',
-      },
+      } satisfies Record<
+        | 'transparent'
+        | 'background-soft'
+        | 'foreground-soft'
+        | Exclude<
+            ColorName<
+              'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface' | 'surfaceShades'
+            >,
+            | 'surface-2xs'
+            | 'surface-xs'
+            | 'surface-sm'
+            | 'surface-md'
+            | 'surface-lg'
+            | 'surface-4xl'
+          >,
+        string
+      >,
       size: {
         xs: 'w-1/4',
         sm: 'w-1/3',

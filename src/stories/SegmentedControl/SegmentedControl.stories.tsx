@@ -32,6 +32,10 @@ const meta: Meta<PagePropsAndCustomArgs> = {
         'quaternary',
         'foreground',
         'surface',
+        'error',
+        'warning',
+        'info',
+        'success',
 
         'red',
         'orange',

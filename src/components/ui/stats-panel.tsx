@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { H4, Metric, P } from '@/components/ui/typography';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const StatsPanel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -113,7 +114,14 @@ const hoverBGVariant = cva(
           'bg-[linear-gradient(0deg,_color-mix(in_srgb,_var(--sdg-16)_80%,_transparent),_transparent_140%)]',
         'sdg-17':
           'bg-[linear-gradient(0deg,_color-mix(in_srgb,_var(--sdg-17)_80%,_transparent),_transparent_140%)]',
-      },
+      } satisfies Record<
+        | 'default'
+        | Exclude<
+            ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+            'surface'
+          >,
+        string
+      >,
     },
     defaultVariants: {
       hoverColor: 'default',

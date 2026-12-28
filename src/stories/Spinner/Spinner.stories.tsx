@@ -19,6 +19,10 @@ const meta: Meta<PagePropsAndCustomArgs> = {
         'tertiary',
         'quaternary',
         'foreground',
+        'error',
+        'warning',
+        'info',
+        'success',
 
         'male',
         'female',

@@ -6,6 +6,7 @@ test.each([
   [undefined, 'var(--primary-hover)'],
   ['quaternary', 'var(--quaternary-hover)'],
   ['foreground', 'var(--foreground-soft)'],
+  ['error', 'var(--error-hover)'],
   ['sdg-1', 'var(--color-sdg-1-hover)'],
   ['young-adult', 'var(--color-categorical-young-adult-hover)'],
   ['red', 'var(--accent-red-hover, var(--primary-hover))'],

@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Check } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import React, { useId } from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Label } from './label';
 
@@ -61,7 +62,13 @@ const checkBoxVariants = cva(
         blue: 'border-accent-blue group-hover:border-accent-blue-light',
         violet: 'border-accent-violet group-hover:border-accent-violet-light',
         pink: 'border-accent-pink group-hover:border-accent-pink-light',
-      },
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'background'
+        >,
+        string
+      >,
       variant: {
         light: 'border',
         normal: 'border-2',
@@ -136,7 +143,13 @@ const checkVariants = cva('h-4 w-4', {
       blue: 'stroke-accent-blue',
       violet: 'stroke-accent-violet',
       pink: 'stroke-accent-pink',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'background'
+      >,
+      string
+    >,
     variant: {
       light: '-mt-px',
       normal: '-mt-0.5',

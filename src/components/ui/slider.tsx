@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import Slider from 'rc-slider';
 import type React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const trackVariants = cva('h-1', {
@@ -12,6 +13,10 @@ const trackVariants = cva('h-1', {
       tertiary: 'bg-tertiary!',
       quaternary: 'bg-quaternary!',
       foreground: 'bg-foreground!',
+      error: 'bg-error!',
+      warning: 'bg-warning!',
+      info: 'bg-info!',
+      success: 'bg-success!',
 
       red: 'bg-accent-red!',
       orange: 'bg-accent-orange!',
@@ -51,7 +56,13 @@ const trackVariants = cva('h-1', {
       'young-adult': 'bg-categorical-young-adult!',
       adult: 'bg-categorical-adult!',
       'older-adult': 'bg-categorical-older-adult!',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });
@@ -64,6 +75,10 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
       tertiary: 'border-tertiary! bg-tertiary!',
       quaternary: 'border-quaternary! bg-quaternary!',
       foreground: 'border-foreground! bg-foreground!',
+      error: 'border-error! bg-error!',
+      warning: 'border-warning! bg-warning!',
+      info: 'border-info! bg-info!',
+      success: 'border-success! bg-success!',
 
       red: 'border-accent-red! bg-accent-red!',
       orange: 'border-accent-orange! bg-accent-orange!',
@@ -103,7 +118,13 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
       'young-adult': 'border-categorical-young-adult! bg-categorical-young-adult!',
       adult: 'border-categorical-adult! bg-categorical-adult!',
       'older-adult': 'border-categorical-older-adult! bg-categorical-older-adult!',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });
@@ -118,7 +139,16 @@ interface SliderProps extends React.ComponentPropsWithoutRef<typeof Slider> {
   color?: VariantProps<typeof trackVariants>['color'];
 }
 
-const mainColors = ['primary', 'secondary', 'tertiary', 'quaternary'];
+const mainColors = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'quaternary',
+  'error',
+  'warning',
+  'info',
+  'success',
+];
 const categoricalColors = [
   'male',
   'female',
