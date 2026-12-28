@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Circle } from 'lucide-react';
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
-import React, { useMemo } from 'react';
-import { cn, generateRandomId } from '@/lib/utils';
+import React, { useId } from 'react';
+import { cn } from '@/lib/utils';
 import { Label } from './label';
 
 const radioVariants = cva(
@@ -169,7 +169,8 @@ const RadioGroupItem = React.forwardRef<
     labelClassName?: string;
   }
 >(({ className, radioClassName, labelClassName, label, ...props }, ref) => {
-  const id = useMemo(() => props.id || generateRandomId(), [props.id]);
+  const generatedId = useId();
+  const id = props.id || generatedId;
   const { color, variant } = React.useContext(RadioGroupContext);
   return (
     <div className={cn('group flex flex-row items-center gap-2', className)}>

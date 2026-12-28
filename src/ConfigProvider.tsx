@@ -73,6 +73,7 @@ type GrayScale = {
   530?: string;
   560?: string;
   600?: string;
+  650?: string;
   700?: string;
 };
 
@@ -200,173 +201,191 @@ interface ConfigProviderProps {
   rtl?: boolean;
 }
 
-const setVar = (root: HTMLElement, name: string, value?: string) => {
-  if (value !== undefined) root.style.setProperty(name, value);
+type ThemeVariableTypes = Map<string, string>;
+
+const setVar = (themeVariables: ThemeVariableTypes, name: string, value?: string) => {
+  if (value !== undefined) themeVariables.set(name, value);
 };
 
-const setSemanticGroup = (root: HTMLElement, name: string, group?: SemanticGroup) => {
+const setSemanticGroup = (
+  themeVariables: ThemeVariableTypes,
+  name: string,
+  group?: SemanticGroup,
+) => {
   if (!group) return;
-  setVar(root, `--${name}`, group.base);
-  setVar(root, `--${name}-hover`, group.hover);
-  setVar(root, `--${name}-light`, group.light);
+  setVar(themeVariables, `--${name}`, group.base);
+  setVar(themeVariables, `--${name}-hover`, group.hover);
+  setVar(themeVariables, `--${name}-light`, group.light);
 };
 
-const setAccentGroup = (root: HTMLElement, name: string, group?: AccentScale) => {
+const setAccentGroup = (themeVariables: ThemeVariableTypes, name: string, group?: AccentScale) => {
   if (!group) return;
-  setVar(root, `--${name}-200`, group['200']);
-  setVar(root, `--${name}-400`, group['400']);
-  setVar(root, `--${name}-600`, group['600']);
+  setVar(themeVariables, `--${name}-200`, group['200']);
+  setVar(themeVariables, `--${name}-400`, group['400']);
+  setVar(themeVariables, `--${name}-600`, group['600']);
 };
 
 export const ConfigProvider = ({ children, config, rtl }: ConfigProviderProps) => {
   useEffect(() => {
     if (config) {
-      const root = document.documentElement;
+      const themeVariables: ThemeVariableTypes = new Map();
 
       if (config.customColors) {
         Object.entries(config.customColors).forEach(([key, value]) => {
-          setVar(root, `--${key}`, value);
+          setVar(themeVariables, `--${key}`, value);
         });
       }
 
-      setVar(root, '--blue-100', config.blue?.['100']);
-      setVar(root, '--blue-200', config.blue?.['200']);
-      setVar(root, '--blue-300', config.blue?.['300']);
-      setVar(root, '--blue-400', config.blue?.['400']);
-      setVar(root, '--blue-500', config.blue?.['500']);
-      setVar(root, '--blue-600', config.blue?.['600']);
-      setVar(root, '--blue-700', config.blue?.['700']);
+      setVar(themeVariables, '--blue-100', config.blue?.['100']);
+      setVar(themeVariables, '--blue-200', config.blue?.['200']);
+      setVar(themeVariables, '--blue-300', config.blue?.['300']);
+      setVar(themeVariables, '--blue-400', config.blue?.['400']);
+      setVar(themeVariables, '--blue-500', config.blue?.['500']);
+      setVar(themeVariables, '--blue-600', config.blue?.['600']);
+      setVar(themeVariables, '--blue-700', config.blue?.['700']);
 
-      setVar(root, '--gray-100', config.gray?.['100']);
-      setVar(root, '--gray-200', config.gray?.['200']);
-      setVar(root, '--gray-300', config.gray?.['300']);
-      setVar(root, '--gray-400', config.gray?.['400']);
-      setVar(root, '--gray-500', config.gray?.['500']);
-      setVar(root, '--gray-530', config.gray?.['530']);
-      setVar(root, '--gray-560', config.gray?.['560']);
-      setVar(root, '--gray-600', config.gray?.['600']);
-      setVar(root, '--gray-700', config.gray?.['700']);
+      setVar(themeVariables, '--gray-100', config.gray?.['100']);
+      setVar(themeVariables, '--gray-200', config.gray?.['200']);
+      setVar(themeVariables, '--gray-300', config.gray?.['300']);
+      setVar(themeVariables, '--gray-400', config.gray?.['400']);
+      setVar(themeVariables, '--gray-500', config.gray?.['500']);
+      setVar(themeVariables, '--gray-530', config.gray?.['530']);
+      setVar(themeVariables, '--gray-560', config.gray?.['560']);
+      setVar(themeVariables, '--gray-600', config.gray?.['600']);
+      setVar(themeVariables, '--gray-650', config.gray?.['650']);
+      setVar(themeVariables, '--gray-700', config.gray?.['700']);
 
-      setAccentGroup(root, 'yellow', config.yellow);
-      setAccentGroup(root, 'red', config.red);
-      setAccentGroup(root, 'green', config.green);
-      setAccentGroup(root, 'azure', config.azure);
-      setAccentGroup(root, 'orange', config.orange);
-      setAccentGroup(root, 'lime', config.lime);
-      setAccentGroup(root, 'teal', config.teal);
-      setAccentGroup(root, 'violet', config.violet);
-      setAccentGroup(root, 'pink', config.pink);
+      setAccentGroup(themeVariables, 'yellow', config.yellow);
+      setAccentGroup(themeVariables, 'red', config.red);
+      setAccentGroup(themeVariables, 'green', config.green);
+      setAccentGroup(themeVariables, 'azure', config.azure);
+      setAccentGroup(themeVariables, 'orange', config.orange);
+      setAccentGroup(themeVariables, 'lime', config.lime);
+      setAccentGroup(themeVariables, 'teal', config.teal);
+      setAccentGroup(themeVariables, 'violet', config.violet);
+      setAccentGroup(themeVariables, 'pink', config.pink);
 
-      setSemanticGroup(root, 'error', config.error);
-      setSemanticGroup(root, 'warning', config.warning);
-      setSemanticGroup(root, 'success', config.success);
-      setSemanticGroup(root, 'info', config.info);
-      setSemanticGroup(root, 'primary', config.primary);
-      setSemanticGroup(root, 'secondary', config.secondary);
-      setSemanticGroup(root, 'tertiary', config.tertiary);
-      setSemanticGroup(root, 'quaternary', config.quaternary);
+      setSemanticGroup(themeVariables, 'error', config.error);
+      setSemanticGroup(themeVariables, 'warning', config.warning);
+      setSemanticGroup(themeVariables, 'success', config.success);
+      setSemanticGroup(themeVariables, 'info', config.info);
+      setSemanticGroup(themeVariables, 'primary', config.primary);
+      setSemanticGroup(themeVariables, 'secondary', config.secondary);
+      setSemanticGroup(themeVariables, 'tertiary', config.tertiary);
+      setSemanticGroup(themeVariables, 'quaternary', config.quaternary);
 
-      setVar(root, '--content-primary', config.content?.primary);
-      setVar(root, '--content-secondary', config.content?.secondary);
-      setVar(root, '--content-tertiary', config.content?.tertiary);
-      setVar(root, '--content-quaternary', config.content?.quaternary);
-      setVar(root, '--content-placeholder', config.content?.placeholder);
-      setVar(root, '--content-disabled', config.content?.disabled);
-      setVar(root, '--content-reverse', config.content?.reverse);
+      setVar(themeVariables, '--content-primary', config.content?.primary);
+      setVar(themeVariables, '--content-secondary', config.content?.secondary);
+      setVar(themeVariables, '--content-tertiary', config.content?.tertiary);
+      setVar(themeVariables, '--content-quaternary', config.content?.quaternary);
+      setVar(themeVariables, '--content-placeholder', config.content?.placeholder);
+      setVar(themeVariables, '--content-disabled', config.content?.disabled);
+      setVar(themeVariables, '--content-reverse', config.content?.reverse);
 
-      setVar(root, '--categorical-male', config.categoricalMale);
-      setVar(root, '--categorical-female', config.categoricalFemale);
-      setVar(root, '--categorical-urban', config.categoricalUrban);
-      setVar(root, '--categorical-rural', config.categoricalRural);
+      setVar(themeVariables, '--categorical-male', config.categoricalMale);
+      setVar(themeVariables, '--categorical-female', config.categoricalFemale);
+      setVar(themeVariables, '--categorical-urban', config.categoricalUrban);
+      setVar(themeVariables, '--categorical-rural', config.categoricalRural);
 
-      setVar(root, '--categorical-child', config.categoricalChild);
-      setVar(root, '--categorical-adolescent', config.categoricalAdolescent);
-      setVar(root, '--categorical-young-adult', config.categoricalYoungAdult);
-      setVar(root, '--categorical-adult', config.categoricalAdult);
-      setVar(root, '--categorical-older-adult', config.categoricalOlderAdult);
+      setVar(themeVariables, '--categorical-child', config.categoricalChild);
+      setVar(themeVariables, '--categorical-adolescent', config.categoricalAdolescent);
+      setVar(themeVariables, '--categorical-young-adult', config.categoricalYoungAdult);
+      setVar(themeVariables, '--categorical-adult', config.categoricalAdult);
+      setVar(themeVariables, '--categorical-older-adult', config.categoricalOlderAdult);
 
-      setVar(root, '--surface', config.surface?.base);
-      setVar(root, '--surface-hover', config.surface?.hover);
-      setVar(root, '--surface-hard', config.surface?.hard);
-      setVar(root, '--surface-hard-hover', config.surface?.hardHover);
-      setVar(root, '--surface-2xs', config.surface?.['2xs']);
-      setVar(root, '--surface-xs', config.surface?.xs);
-      setVar(root, '--surface-sm', config.surface?.sm);
-      setVar(root, '--surface-md', config.surface?.md);
-      setVar(root, '--surface-lg', config.surface?.lg);
-      setVar(root, '--surface-xl', config.surface?.xl);
-      setVar(root, '--surface-2xl', config.surface?.['2xl']);
-      setVar(root, '--surface-3xl', config.surface?.['3xl']);
-      setVar(root, '--surface-4xl', config.surface?.['4xl']);
+      setVar(themeVariables, '--surface', config.surface?.base);
+      setVar(themeVariables, '--surface-hover', config.surface?.hover);
+      setVar(themeVariables, '--surface-hard', config.surface?.hard);
+      setVar(themeVariables, '--surface-hard-hover', config.surface?.hardHover);
+      setVar(themeVariables, '--surface-2xs', config.surface?.['2xs']);
+      setVar(themeVariables, '--surface-xs', config.surface?.xs);
+      setVar(themeVariables, '--surface-sm', config.surface?.sm);
+      setVar(themeVariables, '--surface-md', config.surface?.md);
+      setVar(themeVariables, '--surface-lg', config.surface?.lg);
+      setVar(themeVariables, '--surface-xl', config.surface?.xl);
+      setVar(themeVariables, '--surface-2xl', config.surface?.['2xl']);
+      setVar(themeVariables, '--surface-3xl', config.surface?.['3xl']);
+      setVar(themeVariables, '--surface-4xl', config.surface?.['4xl']);
 
-      setVar(root, '--stroke', config.stroke?.base);
-      setVar(root, '--stroke-hover', config.stroke?.hover);
-      setVar(root, '--stroke-2xs', config.stroke?.['2xs']);
-      setVar(root, '--stroke-xs', config.stroke?.xs);
-      setVar(root, '--stroke-sm', config.stroke?.sm);
-      setVar(root, '--stroke-md', config.stroke?.md);
-      setVar(root, '--stroke-lg', config.stroke?.lg);
-      setVar(root, '--stroke-xl', config.stroke?.xl);
-      setVar(root, '--stroke-2xl', config.stroke?.['2xl']);
-      setVar(root, '--stroke-3xl', config.stroke?.['3xl']);
-      setVar(root, '--stroke-4xl', config.stroke?.['4xl']);
+      setVar(themeVariables, '--stroke', config.stroke?.base);
+      setVar(themeVariables, '--stroke-hover', config.stroke?.hover);
+      setVar(themeVariables, '--stroke-2xs', config.stroke?.['2xs']);
+      setVar(themeVariables, '--stroke-xs', config.stroke?.xs);
+      setVar(themeVariables, '--stroke-sm', config.stroke?.sm);
+      setVar(themeVariables, '--stroke-md', config.stroke?.md);
+      setVar(themeVariables, '--stroke-lg', config.stroke?.lg);
+      setVar(themeVariables, '--stroke-xl', config.stroke?.xl);
+      setVar(themeVariables, '--stroke-2xl', config.stroke?.['2xl']);
+      setVar(themeVariables, '--stroke-3xl', config.stroke?.['3xl']);
+      setVar(themeVariables, '--stroke-4xl', config.stroke?.['4xl']);
 
-      setVar(root, '--body-font', config.fonts?.body);
-      setVar(root, '--sans-font', config.fonts?.sans);
-      setVar(root, '--heading-font', config.fonts?.heading);
-      setVar(root, '--mono-font', config.fonts?.mono);
-      setVar(root, '--serif-font', config.fonts?.serif);
+      setVar(themeVariables, '--body-font', config.fonts?.body);
+      setVar(themeVariables, '--sans-font', config.fonts?.sans);
+      setVar(themeVariables, '--heading-font', config.fonts?.heading);
+      setVar(themeVariables, '--mono-font', config.fonts?.mono);
+      setVar(themeVariables, '--serif-font', config.fonts?.serif);
 
-      setVar(root, '--foreground', config.foreground);
-      setVar(root, '--foreground-soft', config.foregroundSoft);
-      setVar(root, '--background', config.background);
-      setVar(root, '--background-soft', config.backgroundSoft);
-      setVar(root, '--ring', config.ring);
-      setVar(root, '--card-hover-color', config.cardHoverColor);
-      setVar(root, '--footer-background', config.footerBackground);
+      setVar(themeVariables, '--foreground', config.foreground);
+      setVar(themeVariables, '--foreground-soft', config.foregroundSoft);
+      setVar(themeVariables, '--background', config.background);
+      setVar(themeVariables, '--background-soft', config.backgroundSoft);
+      setVar(themeVariables, '--ring', config.ring);
+      setVar(themeVariables, '--card-hover-color', config.cardHoverColor);
+      setVar(themeVariables, '--footer-background', config.footerBackground);
 
-      setVar(root, '--disabled-opacity-value', config.disabledOpacityValue);
+      setVar(themeVariables, '--disabled-opacity-value', config.disabledOpacityValue);
 
       (['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'] as const).forEach((heading) => {
         const sizes = config.fontSize?.[heading];
-        setVar(root, `--font-size-${heading}`, sizes?.base);
-        setVar(root, `--font-size-${heading}-sm`, sizes?.sm);
-        setVar(root, `--font-size-${heading}-xs`, sizes?.xs);
+        setVar(themeVariables, `--font-size-${heading}`, sizes?.base);
+        setVar(themeVariables, `--font-size-${heading}-sm`, sizes?.sm);
+        setVar(themeVariables, `--font-size-${heading}-xs`, sizes?.xs);
       });
-      setVar(root, '--font-size-2xl', config.fontSize?.['2xl']);
-      setVar(root, '--font-size-xl', config.fontSize?.xl);
-      setVar(root, '--font-size-lg', config.fontSize?.lg);
-      setVar(root, '--font-size-base', config.fontSize?.base);
-      setVar(root, '--font-size-sm', config.fontSize?.sm);
-      setVar(root, '--font-size-xs', config.fontSize?.xs);
-      setVar(root, '--font-size-2xs', config.fontSize?.['2xs']);
+      setVar(themeVariables, '--font-size-2xl', config.fontSize?.['2xl']);
+      setVar(themeVariables, '--font-size-xl', config.fontSize?.xl);
+      setVar(themeVariables, '--font-size-lg', config.fontSize?.lg);
+      setVar(themeVariables, '--font-size-base', config.fontSize?.base);
+      setVar(themeVariables, '--font-size-sm', config.fontSize?.sm);
+      setVar(themeVariables, '--font-size-xs', config.fontSize?.xs);
+      setVar(themeVariables, '--font-size-2xs', config.fontSize?.['2xs']);
 
-      setVar(root, '--line-height-h1', config.lineHeight?.h1);
-      setVar(root, '--line-height-h2', config.lineHeight?.h2);
-      setVar(root, '--line-height-h3', config.lineHeight?.h3);
-      setVar(root, '--line-height-h4', config.lineHeight?.h4);
-      setVar(root, '--line-height-h5', config.lineHeight?.h5);
-      setVar(root, '--line-height-h6', config.lineHeight?.h6);
-      setVar(root, '--line-height-p', config.lineHeight?.p);
-      setVar(root, '--line-height-2xl', config.lineHeight?.['2xl']);
-      setVar(root, '--line-height-xl', config.lineHeight?.xl);
-      setVar(root, '--line-height-lg', config.lineHeight?.lg);
-      setVar(root, '--line-height-base', config.lineHeight?.base);
-      setVar(root, '--line-height-sm', config.lineHeight?.sm);
-      setVar(root, '--line-height-xs', config.lineHeight?.xs);
+      setVar(themeVariables, '--line-height-h1', config.lineHeight?.h1);
+      setVar(themeVariables, '--line-height-h2', config.lineHeight?.h2);
+      setVar(themeVariables, '--line-height-h3', config.lineHeight?.h3);
+      setVar(themeVariables, '--line-height-h4', config.lineHeight?.h4);
+      setVar(themeVariables, '--line-height-h5', config.lineHeight?.h5);
+      setVar(themeVariables, '--line-height-h6', config.lineHeight?.h6);
+      setVar(themeVariables, '--line-height-p', config.lineHeight?.p);
+      setVar(themeVariables, '--line-height-2xl', config.lineHeight?.['2xl']);
+      setVar(themeVariables, '--line-height-xl', config.lineHeight?.xl);
+      setVar(themeVariables, '--line-height-lg', config.lineHeight?.lg);
+      setVar(themeVariables, '--line-height-base', config.lineHeight?.base);
+      setVar(themeVariables, '--line-height-sm', config.lineHeight?.sm);
+      setVar(themeVariables, '--line-height-xs', config.lineHeight?.xs);
 
-      setVar(root, '--rounded-base', config.rounded?.base);
-      setVar(root, '--rounded-sm', config.rounded?.sm);
-      setVar(root, '--rounded-md', config.rounded?.md);
-      setVar(root, '--rounded-lg', config.rounded?.lg);
-      setVar(root, '--rounded-xl', config.rounded?.xl);
-      setVar(root, '--rounded-2xl', config.rounded?.['2xl']);
+      setVar(themeVariables, '--rounded-base', config.rounded?.base);
+      setVar(themeVariables, '--rounded-sm', config.rounded?.sm);
+      setVar(themeVariables, '--rounded-md', config.rounded?.md);
+      setVar(themeVariables, '--rounded-lg', config.rounded?.lg);
+      setVar(themeVariables, '--rounded-xl', config.rounded?.xl);
+      setVar(themeVariables, '--rounded-2xl', config.rounded?.['2xl']);
 
-      setVar(root, '--frosted-blur', config.frostedBlur);
-      setVar(root, '--frosted-opacity-value', config.frostedOpacityValue);
+      setVar(themeVariables, '--frosted-blur', config.frostedBlur);
+      setVar(themeVariables, '--frosted-opacity-value', config.frostedOpacityValue);
 
-      setVar(root, '--hover-color-mix-percent', config.hoverColorMixPercent);
-      setVar(root, '--lighten-color-mix-percent', config.lightenColorMixPercent);
+      setVar(themeVariables, '--hover-color-mix-percent', config.hoverColorMixPercent);
+      setVar(themeVariables, '--lighten-color-mix-percent', config.lightenColorMixPercent);
+
+      const { style } = document.documentElement;
+      themeVariables.forEach((value, name) => {
+        style.setProperty(name, value);
+      });
+      // Remove them when the config changes or on unmount, so the defaults in the CSS apply again.
+      return () => {
+        themeVariables.forEach((_, name) => {
+          style.removeProperty(name);
+        });
+      };
     }
   }, [config]);
 

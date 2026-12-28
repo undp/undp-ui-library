@@ -534,7 +534,7 @@ function SegmentedControl(
     buttonStyle,
     classNames,
   } = props;
-  const [selected, setSelected] = useState(value || defaultValue || options[0].value);
+  const [selected, setSelected] = useState(value || defaultValue || options[0]?.value);
 
   const handleSelect = (value: string) => {
     setSelected(value);
@@ -542,12 +542,14 @@ function SegmentedControl(
   };
 
   const setSelectedEffect = useEffectEvent((value?: string) => {
-    setSelected(value || defaultValue || options[0].value);
+    setSelected(value || defaultValue || options[0]?.value);
   });
 
   useEffect(() => {
     setSelectedEffect(value);
   }, [value]);
+
+  const activeValue = selected ?? options[0]?.value;
 
   return (
     <div
@@ -565,17 +567,17 @@ function SegmentedControl(
           onClick={() => handleSelect(option.value)}
           className={cn(
             'rounded-sm px-4 py-2 text-sm transition-all duration-200',
-            selected === option.value
+            activeValue === option.value
               ? buttonSelectedVariants({ color, rounded, variant })
               : buttonUnselectedVariants({ color, rounded, variant }),
             classNames?.items,
-            selected === option.value && classNames?.active,
+            activeValue === option.value && classNames?.active,
           )}
           style={
-            buttonStyle?.items || (selected === option.value && buttonStyle?.active)
+            buttonStyle?.items || (activeValue === option.value && buttonStyle?.active)
               ? {
                   ...(buttonStyle?.items || {}),
-                  ...(selected === option.value ? buttonStyle?.active : {}),
+                  ...(activeValue === option.value ? buttonStyle?.active : {}),
                 }
               : undefined
           }

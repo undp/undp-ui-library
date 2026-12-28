@@ -103,6 +103,9 @@ function FeatureShowcaseCard(props: {
       emblaApi.off('reInit', update);
     };
   }, [emblaApi]);
+
+  if (items.length === 0) return null;
+
   return (
     <div className={cn('flex @5xl:w-1/2 w-full flex-col gap-0', className)}>
       <div className='mx-auto w-full'>

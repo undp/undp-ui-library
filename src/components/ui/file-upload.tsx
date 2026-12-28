@@ -1,8 +1,8 @@
 import { Trash2, Upload } from 'lucide-react';
 import type React from 'react';
-import { useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { cn, generateRandomId } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { Badge } from './badge';
 import { Label } from './label';
 import { P } from './typography';
@@ -16,25 +16,38 @@ type FileUploadProps = Omit<
   value?: File[];
 };
 
+const syncInputFiles = (input: HTMLInputElement | null, files: File[]) => {
+  if (!input) return;
+  if (typeof DataTransfer === 'undefined') {
+    input.value = '';
+    return;
+  }
+  const dataTransfer = new DataTransfer();
+  for (const file of files) dataTransfer.items.add(file);
+  input.files = dataTransfer.files;
+};
+
 function FileUpload({ onFileChange, children, defaultFiles, value, ...props }: FileUploadProps) {
-  const idForHtml = props.id || generateRandomId();
+  const generatedId = useId();
+  const idForHtml = props.id || generatedId;
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [internalFiles, setInternalFiles] = useState<File[]>(defaultFiles || []);
   const isControlled = value !== undefined;
   const files = isControlled ? value : internalFiles;
 
+  useEffect(() => syncInputFiles(inputRef.current, files), [files]);
+
   const updateFiles = (next: File[]) => {
     if (!isControlled) setInternalFiles(next);
+    syncInputFiles(inputRef.current, isControlled ? files : next);
     onFileChange?.(next);
-    // reset the native input so picking the same file again still fires onChange
-    if (inputRef.current) inputRef.current.value = '';
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (!event.target.files) return;
-    const picked = Array.from(event.target.files);
-    updateFiles(props.multiple ? [...files, ...picked] : picked);
+    const attachedFiles = Array.from(event.target.files);
+    updateFiles(props.multiple ? [...files, ...attachedFiles] : attachedFiles);
   };
 
   const handleRemoveFile = (file: File) => updateFiles(files.filter((f) => f !== file));
@@ -51,7 +64,6 @@ function FileUpload({ onFileChange, children, defaultFiles, value, ...props }: F
           onChange={handleFileChange}
         />
 
-        {/* Custom Upload Button */}
         <label htmlFor={idForHtml} className='flex w-full'>
           {children || (
             <div className='flex w-full cursor-pointer flex-col items-center gap-2 rounded-base bg-surface px-4 py-6 text-content-primary hover:bg-surface-hover'>

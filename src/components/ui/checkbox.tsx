@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Check } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import React, { useMemo } from 'react';
-import { cn, generateRandomId } from '@/lib/utils';
+import React, { useId } from 'react';
+import { cn } from '@/lib/utils';
 import { Label } from './label';
 
 const checkBoxVariants = cva(
@@ -171,7 +171,8 @@ const Checkbox = React.forwardRef<
     },
     ref,
   ) => {
-    const id = useMemo(() => props.id || generateRandomId(), [props.id]);
+    const generatedId = useId();
+    const id = props.id || generatedId;
     return (
       <div className={cn('group flex flex-row items-center gap-2', className)}>
         <CheckboxPrimitive.Root
