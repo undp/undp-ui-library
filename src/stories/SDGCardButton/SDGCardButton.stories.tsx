@@ -28,8 +28,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       control: { type: 'text' },
       type: 'string',
     },
-    indexClassName: { control: { type: 'text' } },
-    textClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
   },
   args: {
     text: 'No Poverty',

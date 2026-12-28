@@ -21,7 +21,7 @@ test('CardImage puts className on the wrapper and everything else on the img', a
       alt='A cat'
       id='cat'
       className='my-wrapper'
-      imageClassNames='my-image'
+      classNames={{ image: 'my-image' }}
       onClick={onClick}
     />,
   );

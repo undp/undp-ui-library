@@ -129,12 +129,14 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
   defaultVariants: { color: 'primary' },
 });
 
-interface SliderProps extends React.ComponentPropsWithoutRef<typeof Slider> {
-  trackClassName?: string;
+interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof Slider>, 'classNames'> {
   className?: string;
-  sliderClassName?: string;
-  railClassName?: string;
-  handleClassName?: string;
+  classNames?: {
+    slider?: string;
+    track?: string;
+    rail?: string;
+    handle?: string;
+  };
   showHandleValue?: boolean;
   color?: VariantProps<typeof trackVariants>['color'];
 }
@@ -170,19 +172,8 @@ const getActiveDotColor = (color: SliderProps['color']) => {
   return `var(--accent-${color}-hover, var(--primary-hover))`;
 };
 
-function SliderUI(sliderProps: SliderProps) {
-  const {
-    min = 0,
-    max = 100,
-    disabled,
-    trackClassName,
-    className,
-    railClassName,
-    sliderClassName,
-    handleClassName,
-    color,
-    showHandleValue = false,
-  } = sliderProps;
+function SliderUI({ classNames, ...sliderProps }: SliderProps) {
+  const { min = 0, max = 100, disabled, className, color, showHandleValue = false } = sliderProps;
   return (
     <div className={cn('w-full px-4 py-6 [&_.rc-slider-disabled]:bg-transparent!', className)}>
       <Slider
@@ -212,12 +203,12 @@ function SliderUI(sliderProps: SliderProps) {
         className={cn(
           'h-2',
           disabled ? 'cursor-not-allowed opacity-disabled' : 'cursor-pointer',
-          sliderClassName,
+          classNames?.slider,
         )}
         classNames={{
-          rail: cn('bg-surface-sm! h-1', railClassName),
-          track: cn(trackVariants({ color }), trackClassName),
-          handle: cn(handleVariants({ color }), handleClassName),
+          rail: cn('bg-surface-sm! h-1', classNames?.rail),
+          track: cn(trackVariants({ color }), classNames?.track),
+          handle: cn(handleVariants({ color }), classNames?.handle),
         }}
         dotStyle={{ borderColor: 'var(--surface-md)' }}
         activeDotStyle={{ borderColor: getActiveDotColor(color) }}

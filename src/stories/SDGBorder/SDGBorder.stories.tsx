@@ -9,7 +9,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   title: 'UI/SDG Border',
   component: SDGBorder,
   tags: ['autodocs'],
-  argTypes: { barClassName: { control: { type: 'text' } } },
+  argTypes: { classNames: { control: { type: 'object' } } },
   args: { sdgList: undefined },
   render: ({ ...args }, { globals: { theme, direction, language } }) => (
     <div

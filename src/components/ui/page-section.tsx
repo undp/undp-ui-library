@@ -41,20 +41,22 @@ const pageSectionVariants = cva(
   },
 );
 interface PageSectionProps extends HTMLAttributes<HTMLDivElement> {
-  containerClassName?: string;
+  classNames?: {
+    container?: string;
+  };
   backgroundColor?: VariantProps<typeof pageSectionVariants>['backgroundColor'];
   containerProps?: HTMLAttributes<HTMLDivElement>;
 }
 
 export const PageSection = forwardRef<HTMLDivElement, PageSectionProps>(
-  ({ className, containerClassName, backgroundColor, containerProps, children, ...props }, ref) => (
+  ({ className, classNames, backgroundColor, containerProps, children, ...props }, ref) => (
     <div ref={ref} className={cn(pageSectionVariants({ backgroundColor }), className)} {...props}>
       <div
         {...containerProps}
         className={cn(
           'mx-auto w-full max-w-[1920px]',
           containerProps?.className,
-          containerClassName,
+          classNames?.container,
         )}
       >
         {children}

@@ -554,7 +554,7 @@ function SegmentedControl(
     className?: string;
     size?: 'sm' | 'base';
     disabled?: boolean;
-    buttonStyle?: {
+    styles?: {
       active?: React.CSSProperties;
       items?: React.CSSProperties;
     };
@@ -576,7 +576,7 @@ function SegmentedControl(
     value,
     disabled,
     rounded,
-    buttonStyle,
+    styles,
     classNames,
   } = props;
   const [selected, setSelected] = useState(value || defaultValue || options[0]?.value);
@@ -620,10 +620,10 @@ function SegmentedControl(
             activeValue === option.value && classNames?.active,
           )}
           style={
-            buttonStyle?.items || (activeValue === option.value && buttonStyle?.active)
+            styles?.items || (activeValue === option.value && styles?.active)
               ? {
-                  ...(buttonStyle?.items || {}),
-                  ...(activeValue === option.value ? buttonStyle?.active : {}),
+                  ...(styles?.items || {}),
+                  ...(activeValue === option.value ? styles?.active : {}),
                 }
               : undefined
           }

@@ -49,16 +49,17 @@ const subscribe = () => () => {};
 
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> & {
   inPortal?: boolean;
-  overlayClassName?: string;
-  closeButtonClassName?: string;
+  classNames?: {
+    overlay?: string;
+    closeButton?: string;
+  };
 };
 
 function DrawerContent({
   className,
   children,
   inPortal = true,
-  overlayClassName,
-  closeButtonClassName,
+  classNames,
   ...props
 }: DrawerContentProps) {
   const isServer = useSyncExternalStore(
@@ -68,7 +69,7 @@ function DrawerContent({
   );
   const content = (
     <>
-      <DrawerOverlay className={overlayClassName} />
+      <DrawerOverlay className={classNames?.overlay} />
       <DrawerPrimitive.Content
         data-slot='drawer-content'
         className={cn(
@@ -90,7 +91,7 @@ function DrawerContent({
               'group-data-[vaul-drawer-direction=left]/drawer-content:left-0 group-data-[vaul-drawer-direction=left]/drawer-content:ml-4 sm:group-data-[vaul-drawer-direction=left]/drawer-content:left-full sm:group-data-[vaul-drawer-direction=left]/drawer-content:ml-[8.33%]',
               'group-data-[vaul-drawer-direction=top]/drawer-content:hidden',
               'group-data-[vaul-drawer-direction=bottom]/drawer-content:hidden',
-              closeButtonClassName,
+              classNames?.closeButton,
             )}
             type='button'
           >

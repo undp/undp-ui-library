@@ -184,10 +184,12 @@ const RadioGroupItem = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item> & {
     label: string;
-    radioClassName?: string;
-    labelClassName?: string;
+    classNames?: {
+      radio?: string;
+      label?: string;
+    };
   }
->(({ className, radioClassName, labelClassName, label, ...props }, ref) => {
+>(({ className, classNames, label, ...props }, ref) => {
   const generatedId = useId();
   const id = props.id || generatedId;
   const { color, borderWeight } = React.useContext(RadioGroupContext);
@@ -196,14 +198,14 @@ const RadioGroupItem = React.forwardRef<
       <RadioGroupPrimitive.Item
         {...props}
         ref={ref}
-        className={cn(radioVariants({ color, borderWeight }), radioClassName)}
+        className={cn(radioVariants({ color, borderWeight }), classNames?.radio)}
         id={id}
       >
         <RadioGroupPrimitive.Indicator className='flex items-center justify-center'>
           <Circle className={radioCheckVariants({ color, borderWeight })} />
         </RadioGroupPrimitive.Indicator>
       </RadioGroupPrimitive.Item>
-      <Label className={cn('mt-0.5 text-base!', labelClassName)} htmlFor={id}>
+      <Label className={cn('mt-0.5 text-base!', classNames?.label)} htmlFor={id}>
         {label}
       </Label>
     </div>

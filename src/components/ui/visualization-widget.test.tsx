@@ -22,9 +22,9 @@ test.each([
   ['hover:my-hover', 'hover:my-hover'],
   ['my-hover', 'hover:my-hover'],
   [undefined, 'hover:bg-background'],
-])('hoverItemClass %s gives the class %s', (hoverItemClass, expected) => {
+])('classNames.hover %s gives the class %s', (hover, expected) => {
   render(
-    <VisualizationWidgetHeader hoverItemClass={hoverItemClass}>
+    <VisualizationWidgetHeader classNames={{ hover }}>
       <VisualizationWidgetHeaderItem value='a'>A</VisualizationWidgetHeaderItem>
     </VisualizationWidgetHeader>,
   );

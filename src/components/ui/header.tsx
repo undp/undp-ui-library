@@ -173,14 +173,14 @@ function HeaderMenuDropdown({
   label: string;
   items: { label: string; href?: string; target?: string }[];
   classNames?: {
-    triggerClassName?: string;
-    menuClassName?: string;
-    itemClassName?: string;
+    trigger?: string;
+    menu?: string;
+    item?: string;
   };
   styles?: {
-    triggerStyles?: React.CSSProperties;
-    menuStyles?: React.CSSProperties;
-    itemStyles?: React.CSSProperties;
+    trigger?: React.CSSProperties;
+    menu?: React.CSSProperties;
+    item?: React.CSSProperties;
   };
   isResponsive?: boolean;
   showArrowInMobile?: boolean;
@@ -190,23 +190,20 @@ function HeaderMenuDropdown({
       <NavigationMenu viewport={false} className={isResponsive ? 'hidden md:flex' : 'flex'}>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger
-              className={classNames?.triggerClassName}
-              style={styles?.triggerStyles}
-            >
+            <NavigationMenuTrigger className={classNames?.trigger} style={styles?.trigger}>
               {label}
             </NavigationMenuTrigger>
             <NavigationMenuContent
-              className={cn('md:w-[320px]', classNames?.menuClassName)}
-              style={styles?.menuStyles}
+              className={cn('md:w-[320px]', classNames?.menu)}
+              style={styles?.menu}
             >
               {items.map((item) => (
                 <NavigationMenuLink
                   href={item.href || '#'}
                   target={item.target || '_self'}
                   key={item.label}
-                  className={classNames?.itemClassName}
-                  style={styles?.itemStyles}
+                  className={classNames?.item}
+                  style={styles?.item}
                 >
                   {item.label}
                 </NavigationMenuLink>

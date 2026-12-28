@@ -10,8 +10,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   component: Search,
   tags: ['autodocs'],
   argTypes: {
-    inputClassName: { control: { type: 'text' } },
-    buttonClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
     size: {
       control: { type: 'inline-radio' },
       options: ['sm', 'base'],

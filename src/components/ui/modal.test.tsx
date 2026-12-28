@@ -9,7 +9,13 @@ test.each([
 ])('each way to close calls onClose once (inPortal: %s)', async (inPortal) => {
   const onClose = vi.fn();
   render(
-    <Modal open title='Title' overlayClassName='my-overlay' inPortal={inPortal} onClose={onClose}>
+    <Modal
+      open
+      title='Title'
+      classNames={{ overlay: 'my-overlay' }}
+      inPortal={inPortal}
+      onClose={onClose}
+    >
       Content
     </Modal>,
   );

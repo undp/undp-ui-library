@@ -8,8 +8,10 @@ const Search = React.forwardRef<
   HTMLInputElement,
   Omit<React.ComponentProps<'input'>, 'size'> & {
     borderWeight?: 'light' | 'normal';
-    inputClassName?: string;
-    buttonClassName?: string;
+    classNames?: {
+      input?: string;
+      button?: string;
+    };
     buttonColor?: ButtonColor;
     rounded?: 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
     showSearchButton?: boolean;
@@ -22,8 +24,7 @@ const Search = React.forwardRef<
   (
     {
       className,
-      inputClassName,
-      buttonClassName,
+      classNames,
       onSearch,
       searchOnlyOnClick,
       buttonColor,
@@ -57,7 +58,7 @@ const Search = React.forwardRef<
             defaultValue={defaultValue}
             borderWeight={borderWeight}
             type='text'
-            className={inputClassName}
+            className={classNames?.input}
             onChange={(d) => {
               setTypedValue(d.target.value);
               onChange?.(d);
@@ -100,7 +101,7 @@ const Search = React.forwardRef<
             className={cn(
               'px-4',
               !buttonColor && 'bg-transparent text-content-primary hover:bg-foreground/5',
-              buttonClassName,
+              classNames?.button,
             )}
             padding='none'
             color={buttonColor}

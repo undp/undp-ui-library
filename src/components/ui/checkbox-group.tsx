@@ -11,6 +11,11 @@ interface CheckboxGroupProps
   color?: CheckboxVariantProps['color'];
   rounded?: CheckboxVariantProps['rounded'];
   borderWeight?: CheckboxVariantProps['borderWeight'];
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
 }
 
 // Context for sharing state between CheckboxGroup and CheckboxGroupItem
@@ -20,18 +25,25 @@ const CheckboxGroupContext = React.createContext<{
   color?: CheckboxVariantProps['color'];
   rounded?: CheckboxVariantProps['rounded'];
   borderWeight?: CheckboxVariantProps['borderWeight'];
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
 }>({
   selectedValues: [],
   onValueChange: () => {},
   color: undefined,
   rounded: undefined,
   borderWeight: undefined,
+  classNames: undefined,
 });
 
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (
     {
       className,
+      classNames,
       children,
       value,
       rounded,
@@ -74,9 +86,10 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
         color,
         rounded,
         borderWeight,
+        classNames,
         onValueChange: handleValueChange,
       }),
-      [selectedValues, handleValueChange, color, rounded, borderWeight],
+      [selectedValues, handleValueChange, color, rounded, borderWeight, classNames],
     );
 
     return (
@@ -97,23 +110,36 @@ CheckboxGroup.displayName = 'CheckboxGroup';
 interface CheckboxGroupItemProps
   extends Omit<React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>, 'value'> {
   label?: string;
-  labelClassName?: string;
-  checkBoxClassName?: string;
-  checkIconClassName?: string;
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
   value: string;
 }
 
 const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   CheckboxGroupItemProps
->(({ value, ...props }, ref) => {
-  const { selectedValues, onValueChange, color, rounded, borderWeight } =
-    React.useContext(CheckboxGroupContext);
+>(({ value, classNames, ...props }, ref) => {
+  const {
+    selectedValues,
+    onValueChange,
+    color,
+    rounded,
+    borderWeight,
+    classNames: groupClassNames,
+  } = React.useContext(CheckboxGroupContext);
 
   return (
     <Checkbox
       ref={ref}
       {...props}
+      classNames={{
+        label: cn(groupClassNames?.label, classNames?.label),
+        checkbox: cn(groupClassNames?.checkbox, classNames?.checkbox),
+        icon: cn(groupClassNames?.icon, classNames?.icon),
+      }}
       value={value}
       color={color === null ? undefined : color}
       rounded={rounded}

@@ -165,53 +165,40 @@ const Checkbox = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> &
     VariantProps<typeof checkBoxVariants> & {
       label?: string;
-      labelClassName?: string;
-      checkBoxClassName?: string;
-      checkIconClassName?: string;
+      classNames?: {
+        label?: string;
+        checkbox?: string;
+        icon?: string;
+      };
     }
->(
-  (
-    {
-      className,
-      labelClassName,
-      checkBoxClassName,
-      checkIconClassName,
-      label,
-      color,
-      rounded,
-      borderWeight,
-      ...props
-    },
-    ref,
-  ) => {
-    const generatedId = useId();
-    const id = props.id || generatedId;
-    return (
-      <div className={cn('group flex flex-row items-center gap-2', className)}>
-        <CheckboxPrimitive.Root
-          {...props}
-          ref={ref}
-          className={cn(checkBoxVariants({ color, borderWeight, rounded }), checkBoxClassName)}
-          id={id}
+>(({ className, classNames, label, color, rounded, borderWeight, ...props }, ref) => {
+  const generatedId = useId();
+  const id = props.id || generatedId;
+  return (
+    <div className={cn('group flex flex-row items-center gap-2', className)}>
+      <CheckboxPrimitive.Root
+        {...props}
+        ref={ref}
+        className={cn(checkBoxVariants({ color, borderWeight, rounded }), classNames?.checkbox)}
+        id={id}
+      >
+        <CheckboxPrimitive.Indicator
+          className={cn('flex items-center justify-center text-current')}
         >
-          <CheckboxPrimitive.Indicator
-            className={cn('flex items-center justify-center text-current')}
-          >
-            <Check
-              className={cn(checkVariants({ color, borderWeight }), checkIconClassName)}
-              strokeWidth={borderWeight === 'light' ? 2 : 4}
-            />
-          </CheckboxPrimitive.Indicator>
-        </CheckboxPrimitive.Root>
-        {label ? (
-          <Label className={cn('mt-0.5 text-base', labelClassName)} htmlFor={id}>
-            {label}
-          </Label>
-        ) : null}
-      </div>
-    );
-  },
-);
+          <Check
+            className={cn(checkVariants({ color, borderWeight }), classNames?.icon)}
+            strokeWidth={borderWeight === 'light' ? 2 : 4}
+          />
+        </CheckboxPrimitive.Indicator>
+      </CheckboxPrimitive.Root>
+      {label ? (
+        <Label className={cn('mt-0.5 text-base', classNames?.label)} htmlFor={id}>
+          {label}
+        </Label>
+      ) : null}
+    </div>
+  );
+});
 Checkbox.displayName = CheckboxPrimitive.Root.displayName;
 
 export { Checkbox };

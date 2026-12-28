@@ -17,9 +17,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       defaultValue: { summary: true },
     },
     className: { control: { type: 'text' } },
-    titleClassName: { control: { type: 'text' } },
-    footerClassName: { control: { type: 'text' } },
-    descriptionClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
     showCloseButton: {
       control: { type: 'boolean' },
       defaultValue: { summary: true },

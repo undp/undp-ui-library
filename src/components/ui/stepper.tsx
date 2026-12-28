@@ -7,15 +7,15 @@ function Stepper({
   className,
   steps,
   currentStep = 0,
-  unfinishedStepsClassName,
-  finishedStepsClassName,
-  activeStepsClassName,
+  classNames,
   ...props
 }: React.HTMLAttributes<HTMLOListElement> & {
   className?: string;
-  unfinishedStepsClassName?: string;
-  finishedStepsClassName?: string;
-  activeStepsClassName?: string;
+  classNames?: {
+    unfinished?: string;
+    finished?: string;
+    active?: string;
+  };
   steps: {
     title: string;
     description?: string;
@@ -37,10 +37,10 @@ function Stepper({
             'flex grow items-center',
             i === steps.length - 1 ? 'grow-0' : 'grow',
             i + 1 < currentStep
-              ? finishedStepsClassName
+              ? classNames?.finished
               : i + 1 === currentStep
-                ? activeStepsClassName
-                : unfinishedStepsClassName,
+                ? classNames?.active
+                : classNames?.unfinished,
           )}
         >
           <div className='flex grow items-center gap-3'>

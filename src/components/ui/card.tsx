@@ -191,15 +191,17 @@ const CardImage = React.forwardRef<
     src: string;
     alt?: string;
     hoverColor?: boolean;
-    imageClassNames?: string;
+    classNames?: {
+      image?: string;
+    };
   }
->(({ className, alt = '', hoverColor = true, imageClassNames, ...props }, ref) => (
+>(({ className, alt = '', hoverColor = true, classNames, ...props }, ref) => (
   <div className={cn(`relative box-border w-full`, className)}>
     <img
       {...props}
       alt={alt}
       ref={ref}
-      className={cn('h-64 w-full object-cover', imageClassNames)}
+      className={cn('h-64 w-full object-cover', classNames?.image)}
     />
     {hoverColor ? (
       <div className='pointer-events-none absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />

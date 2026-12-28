@@ -78,10 +78,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       defaultValue: { summary: 1 },
     },
     className: { control: { type: 'text' } },
-    trackClassName: { control: { type: 'text' } },
-    sliderClassName: { control: { type: 'text' } },
-    railClassName: { control: { type: 'text' } },
-    handleClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
     showHandleValue: {
       control: { type: 'boolean' },
       defaultValue: { summary: false },

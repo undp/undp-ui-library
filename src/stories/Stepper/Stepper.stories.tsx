@@ -11,9 +11,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   tags: ['autodocs'],
   argTypes: {
     className: { control: { type: 'text' } },
-    unfinishedStepsClassName: { control: { type: 'text' } },
-    finishedStepsClassName: { control: { type: 'text' } },
-    activeStepsClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
     currentStep: {
       control: { type: 'number' },
       defaultValue: { summary: 0 },

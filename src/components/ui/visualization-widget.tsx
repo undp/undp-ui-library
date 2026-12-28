@@ -81,14 +81,14 @@ const buttonSelectedVariants = cva('bg-background', {
 const VisualizationWidgetHeaderContext = React.createContext<
   {
     selectedValue?: string;
-    activeItemClass?: string;
-    hoverItemClass?: string;
+    activeClassName?: string;
+    hoverClassName?: string;
     onValueChange: (value: string) => void;
   } & VariantProps<typeof buttonSelectedVariants>
 >({
   selectedValue: undefined,
-  hoverItemClass: undefined,
-  activeItemClass: undefined,
+  hoverClassName: undefined,
+  activeClassName: undefined,
   color: undefined,
   onValueChange: () => {},
 });
@@ -96,27 +96,19 @@ const VisualizationWidgetHeaderContext = React.createContext<
 interface VisualizationWidgetHeaderProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'color'> {
   defaultValue?: string;
-  activeItemClass?: string;
-  hoverItemClass?: string;
+  classNames?: {
+    active?: string;
+    hover?: string;
+  };
   color?: VariantProps<typeof buttonSelectedVariants>['color'];
   onValueChange?: (value: string) => void;
 }
 
 const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, VisualizationWidgetHeaderProps>(
-  (
-    {
-      className,
-      children,
-      defaultValue,
-      activeItemClass,
-      hoverItemClass,
-      onValueChange,
-      color,
-      ...props
-    },
-    ref,
-  ) => {
+  ({ className, children, defaultValue, classNames, onValueChange, color, ...props }, ref) => {
     const [selectedValue, setSelectedValue] = React.useState<string>(defaultValue || '');
+    const activeClassName = classNames?.active;
+    const hoverClassName = classNames?.hover;
 
     // Handler for checkbox changes
     const handleValueChange = React.useCallback(
@@ -130,13 +122,13 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
     );
     const contextValue = React.useMemo(
       () => ({
-        activeItemClass,
+        activeClassName,
         selectedValue,
-        hoverItemClass,
+        hoverClassName,
         onValueChange: handleValueChange,
         color,
       }),
-      [selectedValue, activeItemClass, hoverItemClass, handleValueChange, color],
+      [selectedValue, activeClassName, hoverClassName, handleValueChange, color],
     );
     return (
       <VisualizationWidgetHeaderContext.Provider value={contextValue}>
@@ -149,9 +141,9 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
 );
 VisualizationWidgetHeader.displayName = 'VisualizationWidgetHeader';
 
-const getHoverClass = (hoverItemClass?: string) => {
-  if (!hoverItemClass) return 'hover:bg-background';
-  return hoverItemClass
+const getHoverClass = (hoverClassName?: string) => {
+  if (!hoverClassName) return 'hover:bg-background';
+  return hoverClassName
     .trim()
     .split(/\s+/)
     .map((name) => (name.includes('hover:') ? name : `hover:${name}`))
@@ -162,7 +154,7 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }
 >(({ className, children, value, onClick, ...props }, ref) => {
-  const { selectedValue, activeItemClass, hoverItemClass, onValueChange, color } = React.useContext(
+  const { selectedValue, activeClassName, hoverClassName, onValueChange, color } = React.useContext(
     VisualizationWidgetHeaderContext,
   );
   return (
@@ -176,8 +168,8 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
       }}
       className={cn(
         'flex grow cursor-pointer flex-col items-center justify-center gap-1 border-0 border-r border-r-stroke bg-surface-2xs p-3 font-medium text-content-secondary text-sm last:border-r-0',
-        selectedValue === value ? cn(buttonSelectedVariants({ color }), activeItemClass) : '',
-        getHoverClass(hoverItemClass),
+        selectedValue === value ? cn(buttonSelectedVariants({ color }), activeClassName) : '',
+        getHoverClass(hoverClassName),
         className,
       )}
     >
@@ -211,13 +203,17 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement> & {
     collapsible?: {
       enabled: boolean;
-      triggerButtonClassName?: string;
       triggerButtonChildren?: React.ReactNode;
-      triggerButtonStyles?: React.CSSProperties;
       defaultCollapsed?: boolean;
     };
+    classNames?: {
+      triggerButton?: string;
+    };
+    styles?: {
+      triggerButton?: React.CSSProperties;
+    };
   }
->(({ className, children, collapsible, ...props }, ref) => {
+>(({ className, children, collapsible, classNames, styles, ...props }, ref) => {
   const [collapsed, setCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
   return (
     <div
@@ -239,12 +235,9 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
             aria-label={collapsible?.triggerButtonChildren ? undefined : 'Sidebar'}
             aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
-            className={cn(
-              'absolute top-0 right-0 flex normal-case',
-              collapsible?.triggerButtonClassName,
-            )}
+            className={cn('absolute top-0 right-0 flex normal-case', classNames?.triggerButton)}
             rounded='full'
-            style={collapsible?.triggerButtonStyles}
+            style={styles?.triggerButton}
           >
             {collapsible?.triggerButtonChildren ||
               (collapsed ? <ChevronsRight /> : <ChevronsLeft />)}

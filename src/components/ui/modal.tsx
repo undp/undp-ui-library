@@ -20,11 +20,13 @@ function Modal(props: {
   onClose?: () => void;
   className?: string;
   showCloseButton?: boolean;
-  titleClassName?: string;
-  footerClassName?: string;
-  descriptionClassName?: string;
-  overlayClassName?: string;
-  closeButtonClassName?: string;
+  classNames?: {
+    title?: string;
+    description?: string;
+    footer?: string;
+    overlay?: string;
+    closeButton?: string;
+  };
   inPortal?: boolean;
 }) {
   const {
@@ -35,11 +37,7 @@ function Modal(props: {
     open,
     onClose,
     className,
-    titleClassName,
-    footerClassName,
-    descriptionClassName,
-    overlayClassName,
-    closeButtonClassName,
+    classNames,
     showCloseButton = true,
     inPortal = true,
   } = props;
@@ -60,7 +58,7 @@ function Modal(props: {
           'data-[state=closed]:slide-out-to-top-[2%] data-[state=open]:slide-in-from-top-[2%]',
           className,
         )}
-        overlayClassName={overlayClassName}
+        classNames={{ overlay: classNames?.overlay }}
       >
         {showCloseButton && (
           <button
@@ -71,7 +69,7 @@ function Modal(props: {
             }}
             className={cn(
               'absolute top-6 right-6 rounded-full border border-stroke bg-surface p-2 ring-offset-background transition-opacity hover:bg-surface-hover disabled:pointer-events-none data-[state=open]:bg-surface data-[state=open]:text-content-primary',
-              closeButtonClassName,
+              classNames?.closeButton,
             )}
           >
             <X className='h-6 w-6' />
@@ -86,16 +84,18 @@ function Modal(props: {
 
         {title || description ? (
           <DialogHeader>
-            {title && <DialogTitle className={titleClassName}>{title}</DialogTitle>}
+            {title && <DialogTitle className={classNames?.title}>{title}</DialogTitle>}
             {description && (
-              <DialogDescription className={descriptionClassName}>{description}</DialogDescription>
+              <DialogDescription className={classNames?.description}>
+                {description}
+              </DialogDescription>
             )}
           </DialogHeader>
         ) : null}
 
         {children}
 
-        {footer && <DialogFooter className={footerClassName}>{footer}</DialogFooter>}
+        {footer && <DialogFooter className={classNames?.footer}>{footer}</DialogFooter>}
       </DialogContent>
     </Dialog>
   );

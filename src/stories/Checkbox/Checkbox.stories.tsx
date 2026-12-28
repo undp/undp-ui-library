@@ -74,8 +74,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
       defaultValue: { summary: 'base' },
     },
-    checkBoxClassName: { control: { type: 'text' } },
-    checkIconClassName: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
   },
   args: {
     label: 'Checkbox',

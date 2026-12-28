@@ -19,8 +19,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
   tags: ['autodocs'],
   argTypes: {
     defaultValue: { control: { type: 'text' } },
-    activeItemClass: { control: { type: 'text' } },
-    hoverItemClass: { control: { type: 'text' } },
+    classNames: { control: { type: 'object' } },
     color: {
       control: { type: 'inline-radio' },
       options: [
