@@ -67,7 +67,6 @@ const avatarColorVariants = cva(
 
         red: 'bg-accent-red text-content-reverse',
         orange: 'bg-accent-orange text-content-reverse',
-        amber: 'bg-accent-amber text-content-reverse',
         yellow: 'bg-accent-yellow text-content-reverse',
         lime: 'bg-accent-lime text-content-reverse',
         green: 'bg-accent-green text-content-reverse',
@@ -140,7 +139,7 @@ const avatarBadgeVariants = cva(
       status: {
         available: 'bg-success',
         idle: 'bg-warning-hover',
-        offline: 'bg-background border-2 border-stroke-hard',
+        offline: 'bg-background border-2 border-stroke-2xl',
         busy: 'bg-error',
       },
     },

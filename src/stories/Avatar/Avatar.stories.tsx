@@ -43,7 +43,6 @@ const meta: Meta<AvatarPropsAndCustomArgs> = {
         'surface-4xl',
         'red',
         'orange',
-        'amber',
         'yellow',
         'lime',
         'green',

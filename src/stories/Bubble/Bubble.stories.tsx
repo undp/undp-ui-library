@@ -40,7 +40,6 @@ const meta: Meta<BubblePropsAndCustomArgs> = {
         'foreground',
         'red',
         'orange',
-        'amber',
         'yellow',
         'lime',
         'green',

@@ -119,6 +119,28 @@ interface SliderProps extends React.ComponentPropsWithoutRef<typeof Slider> {
   color?: VariantProps<typeof trackVariants>['color'];
 }
 
+const mainColors = ['primary', 'secondary', 'tertiary', 'quaternary'];
+const categoricalColors = [
+  'male',
+  'female',
+  'urban',
+  'rural',
+  'child',
+  'adolescent',
+  'young-adult',
+  'adult',
+  'older-adult',
+];
+
+const getActiveDotColor = (color: SliderProps['color']) => {
+  if (!color) return 'var(--primary-hover)';
+  if (color === 'foreground') return 'var(--foreground-soft)';
+  if (mainColors.includes(color)) return `var(--${color}-hover)`;
+  if (color.startsWith('sdg-')) return `var(--color-${color}-hover)`;
+  if (categoricalColors.includes(color)) return `var(--color-categorical-${color}-hover)`;
+  return `var(--accent-${color}-hover, var(--primary-hover))`;
+};
+
 function SliderUI(sliderProps: SliderProps) {
   const {
     min = 0,
@@ -144,7 +166,7 @@ function SliderUI(sliderProps: SliderProps) {
               {node}
               {showHandleValue ? (
                 <div
-                  className='mb-4 border border-primary-gray-200 bg-surface px-1 text-content-primary text-sm'
+                  className='mb-4 border border-stroke bg-surface px-1 text-content-primary text-sm'
                   style={{
                     left: node.props.style?.left,
                     position: 'absolute',
@@ -169,32 +191,7 @@ function SliderUI(sliderProps: SliderProps) {
           handle: cn(handleVariants({ color }), handleClassName),
         }}
         dotStyle={{ borderColor: 'var(--surface-md)' }}
-        activeDotStyle={{
-          borderColor:
-            color === 'primary' ||
-            color === 'secondary' ||
-            color === 'tertiary' ||
-            color === 'quaternary'
-              ? `var(--${color}-hover)`
-              : color === 'foreground'
-                ? 'var(--foreground-soft)'
-                : color === 'male' || color === 'female' || color === 'urban' || color === 'rural' || color === 'child' || color === 'adolescent' || color === 'young-adult' || color === 'adult' || color === 'older-adult'
-                  ? `var(--categorical-${color}-hover)`
-                  : color === 'red' ||
-                      color === 'orange' ||
-                      color === 'yellow' ||
-                      color === 'lime' ||
-                      color === 'green' ||
-                      color === 'teal' ||
-                      color === 'azure' ||
-                      color === 'blue' ||
-                      color === 'violet' ||
-                      color === 'pink'
-                    ? `var(--accent-${color}-hover)`
-                    : color?.startsWith('sdg-')
-                      ? `var(--sdg-${color}-hover)`
-                      : 'var(--primary-hover)',
-        }}
+        activeDotStyle={{ borderColor: getActiveDotColor(color) }}
       />
     </div>
   );

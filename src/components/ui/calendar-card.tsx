@@ -59,10 +59,10 @@ function Calendar({
           defaultClassNames.dropdowns,
         ),
         dropdown_root: cn(
-          'border-input has-focus:border-stroke has-focus:ring-ring has-focus:ring-[1px] relative border',
+          'border-stroke has-focus:border-stroke has-focus:ring-ring has-focus:ring-[1px] relative border',
           defaultClassNames.dropdown_root,
         ),
-        dropdown: cn('bg-popover absolute inset-0 opacity-0', defaultClassNames.dropdown),
+        dropdown: cn('bg-surface absolute inset-0 opacity-0', defaultClassNames.dropdown),
         caption_label: cn(
           'select-none font-body font-normal',
           captionLayout === 'label'

@@ -86,7 +86,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.Content
       data-slot='navigation-menu-content'
       className={cn(
-        'data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95 top-0 left-0 w-full bg-surface p-0 ease-[cubic-bezier(0.22,1,0.36,1)] data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out **:data-[slot=navigation-menu-link]:focus:outline-none **:data-[slot=navigation-menu-link]:focus:ring-0 group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-base group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] group-data-[viewport=false]/navigation-menu:duration-300 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-open:animate-in md:absolute md:w-auto',
+        'data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out group-data-[viewport=false]/navigation-menu:data-open:fade-in-0 group-data-[viewport=false]/navigation-menu:data-open:zoom-in-95 group-data-[viewport=false]/navigation-menu:data-closed:fade-out-0 group-data-[viewport=false]/navigation-menu:data-closed:zoom-out-95 top-0 left-0 w-full bg-surface p-0 ease-[cubic-bezier(0.22,1,0.36,1)] data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out **:data-[slot=navigation-menu-link]:focus:outline-none **:data-[slot=navigation-menu-link]:focus:ring-0 group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:overflow-hidden group-data-[viewport=false]/navigation-menu:rounded-base group-data-[viewport=false]/navigation-menu:bg-surface/90 group-data-[viewport=false]/navigation-menu:text-content-primary group-data-[viewport=false]/navigation-menu:shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] group-data-[viewport=false]/navigation-menu:duration-300 group-data-[viewport=false]/navigation-menu:data-closed:animate-out group-data-[viewport=false]/navigation-menu:data-open:animate-in md:absolute md:w-auto',
         className,
       )}
       {...props}
@@ -103,7 +103,7 @@ function NavigationMenuViewport({
       <NavigationMenuPrimitive.Viewport
         data-slot='navigation-menu-viewport'
         className={cn(
-          'data-open:zoom-in-90 data-closed:zoom-out-90 relative mt-0 h-(--radix-navigation-menu-viewport-height) w-full origin-top-center overflow-hidden rounded-base bg-popover text-content-primary shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] duration-100 data-closed:animate-out data-open:animate-in md:w-(--radix-navigation-menu-viewport-width)',
+          'data-open:zoom-in-90 data-closed:zoom-out-90 relative mt-0 h-(--radix-navigation-menu-viewport-height) w-full origin-top-center overflow-hidden rounded-base bg-surface text-content-primary shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] duration-100 data-closed:animate-out data-open:animate-in md:w-(--radix-navigation-menu-viewport-width)',
           className,
         )}
         {...props}
@@ -120,7 +120,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot='navigation-menu-link'
       className={cn(
-        "flex items-center justify-between gap-2 border-stroke border-b py-5 pr-5 pl-6 text-base outline-none transition-all last:border-b-0 hover:bg-surface-hover focus:bg-surface-hover focus-visible:outline-1 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-muted/50 data-active:focus:bg-muted data-active:hover:bg-muted [&_svg:not([class*='size-'])]:size-3",
+        "flex items-center justify-between gap-2 border-stroke border-b py-5 pr-5 pl-6 text-base outline-none transition-all last:border-b-0 hover:bg-surface-hover focus:bg-surface-hover focus-visible:outline-1 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-surface-hover data-active:focus:bg-surface-hover data-active:hover:bg-surface-hover [&_svg:not([class*='size-'])]:size-3",
         className,
       )}
       {...props}

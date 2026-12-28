@@ -252,7 +252,7 @@
     --line-height-base: 1.4;
     --line-height-sm: 1.2;
     --line-height-xs: 1;
-    --line-height-none: 0;
+    --line-height-none: 1;
 
     --rounded-base: 0;
     --rounded-sm: 0.125rem;

@@ -68,7 +68,6 @@ const meta: Meta<PagePropsAndCustomArgs> = {
 
         'red',
         'orange',
-        'amber',
         'yellow',
         'lime',
         'green',

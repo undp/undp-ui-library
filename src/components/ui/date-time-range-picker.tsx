@@ -74,7 +74,7 @@ export function DateTimeRangePicker({
             : []
         }
       />
-      <div className='size-4 text-input-border'>
+      <div className='size-4 text-content-secondary'>
         <ArrowRight size={16} />
       </div>
       <DateTimePicker
