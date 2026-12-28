@@ -9,6 +9,8 @@ const twMerge = extendTailwindMerge({
   },
   extend: {
     theme: {
+      radius: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
+      shadow: ['header'],
       color: [
         'foreground',
         'background',
@@ -244,15 +246,7 @@ const twMerge = extendTailwindMerge({
         'text-2xs',
       ],
       mb: ['mb-responsive'],
-      rounded: [
-        'rounded',
-        'rounded-base',
-        'rounded-sm',
-        'rounded-md',
-        'rounded-lg',
-        'rounded-xl',
-        'rounded-2xl',
-      ],
+      opacity: ['opacity-disabled', 'opacity-frosted'],
     },
   },
 });
