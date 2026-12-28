@@ -225,6 +225,8 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
             variant='icon'
             size='sm'
             padding='none'
+            aria-label={collapsible?.triggerButtonChildren ? undefined : 'Sidebar'}
+            aria-expanded={!collapsed}
             onClick={() => setCollapsed(!collapsed)}
             className={cn(
               'absolute top-0 right-0 flex normal-case',
