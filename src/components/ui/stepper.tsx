@@ -33,6 +33,7 @@ function Stepper({
       {steps.map((d, i) => (
         <li
           key={d.title}
+          aria-current={i + 1 === currentStep ? 'step' : undefined}
           className={cn(
             'flex grow items-center',
             i === steps.length - 1 ? 'grow-0' : 'grow',

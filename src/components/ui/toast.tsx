@@ -91,6 +91,7 @@ const ToastClose = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Close>
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Close
+    aria-label='Close'
     {...props}
     ref={ref}
     className={cn(

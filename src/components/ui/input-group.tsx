@@ -106,6 +106,7 @@ function InputGroupAddon({
   className,
   align,
   variant,
+  onClick,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
@@ -118,10 +119,11 @@ function InputGroupAddon({
       data-variant={variant}
       className={cn(inputGroupAddonVariants({ align, variant }), className)}
       onClick={(e) => {
+        onClick?.(e);
         if ((e.target as HTMLElement).closest('button')) {
           return;
         }
-        e.currentTarget.parentElement?.querySelector('input')?.focus();
+        e.currentTarget.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
       }}
       {...props}
     />

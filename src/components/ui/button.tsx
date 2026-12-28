@@ -211,22 +211,31 @@ function Button({
     >
       <Slot.Slottable>{children}</Slot.Slottable>
       {icon === 'arrow' && (
-        <div className='button-end-icon ml-1 h-6 w-3.25 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 w-3.25 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <Arrow1 />
         </div>
       )}
       {icon === 'arrow-2' && (
-        <div className='button-end-icon ml-1 h-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <Arrow2 />
         </div>
       )}
       {icon === 'download' && (
-        <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0'>
+        <div aria-hidden='true' className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0'>
           <Download className='-mt-3' />
         </div>
       )}
       {icon === 'external-link' && (
-        <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <ExternalLink className='-mt-4.5' />
         </div>
       )}

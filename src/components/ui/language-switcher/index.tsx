@@ -19,7 +19,7 @@ function LanguageSwitcher(props: {
   const { options, value, onValueChange, defaultValue, inPortal = true } = props;
   return (
     <LanguageSelect onValueChange={onValueChange} value={value} defaultValue={defaultValue}>
-      <LanguageSelectTrigger>
+      <LanguageSelectTrigger aria-label='Switch language'>
         <LanguageSelectValue />
       </LanguageSelectTrigger>
       <LanguageSelectContent inPortal={inPortal}>

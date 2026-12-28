@@ -568,7 +568,7 @@ export function SDG17(props: SDGIconProps) {
 export function LanguageSwitcherIcon() {
   return (
     <svg width='25' height='26' viewBox='0 0 25 26' fill='none' xmlns='http://www.w3.org/2000/svg'>
-      <title>LLanguage switcher icon</title>
+      <title>Language switcher icon</title>
       <g>
         <path
           d='M16.599 23.688C17.7895 22.3987 18.4193 20.6895 18.35 18.936H0.75V0.75H23.88V15.468L23.875 15.474C23.875 15.521 23.875 15.568 23.875 15.616C23.905 20.278 17.206 24.488 16.175 24.488C15.921 24.488 16.004 24.24 16.599 23.688Z'

@@ -21,7 +21,7 @@ function Toaster() {
               {description && <ToastDescription>{description}</ToastDescription>}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose aria-label='Close toast' />
           </Toast>
         );
       })}
