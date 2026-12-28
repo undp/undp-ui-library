@@ -3,7 +3,7 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const paragraphVariant = cva('mt-0 ml-0 mr-0', {
+const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
   variants: {
     size: {
       xs: 'text-xs',
@@ -85,7 +85,7 @@ const P = React.forwardRef<
   },
 );
 
-const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 uppercase font-heading tracking-[0.06rem]', {
+const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-[0.06rem]', {
   variants: {
     marginBottom: {
       none: 'mb-0',
@@ -189,7 +189,7 @@ const Metric = React.forwardRef<
   </h2>
 ));
 
-const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 text-h2-xs md:text-h2-sm lg:text-h2', {
+const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-sm lg:text-h2', {
   variants: {
     marginBottom: {
       none: 'mb-0',
@@ -200,10 +200,6 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 text-h2-xs md:text-h2-sm lg:text
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
-    },
-    font: {
-      heading: 'font-heading',
-      body: 'font-body',
     },
     weight: {
       light: 'font-light',
@@ -223,18 +219,17 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 text-h2-xs md:text-h2-sm lg:text
     marginBottom: 'base-responsive',
     weight: 'bold',
     alignment: 'left',
-    font: 'body',
   },
 });
 
 const H2 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading2Variant>
->(({ children, className, marginBottom, weight, font, alignment, ...props }, ref) => (
+>(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h2
     ref={ref}
     {...props}
-    className={cn(heading2Variant({ marginBottom, weight, alignment, font }), className)}
+    className={cn(heading2Variant({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h2>
@@ -266,7 +261,11 @@ const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-xs md:text-h3-
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'semibold', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'semibold',
+    alignment: 'left',
+  },
 });
 
 const H3 = React.forwardRef<
@@ -308,7 +307,11 @@ const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-xs md:text-h4-
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'normal', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'normal',
+    alignment: 'left',
+  },
 });
 const H4 = React.forwardRef<
   HTMLHeadingElement,
@@ -402,7 +405,11 @@ const heading6Variant = cva(
         center: 'text-center',
       },
     },
-    defaultVariants: { marginBottom: 'base-responsive', weight: 'bold', alignment: 'left' },
+    defaultVariants: {
+      marginBottom: 'base-responsive',
+      weight: 'bold',
+      alignment: 'left',
+    },
   },
 );
 

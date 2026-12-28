@@ -80,7 +80,7 @@ const cardVariants = cva(
 type StatCardProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>;
 
 const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
-  ({ className, hoverColor = 'primary', children, size, ...props }, ref) => (
+  ({ className, hoverColor, children, size, ...props }, ref) => (
     <div ref={ref} className={cn(cardVariants({ size, hoverColor }), className)} {...props}>
       {children}
     </div>

@@ -1,7 +1,6 @@
+import { cva, type VariantProps } from 'class-variance-authority';
 import Slider from 'rc-slider';
 import type React from 'react';
-import 'rc-slider/assets/index.css';
-import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@/lib/utils';
 

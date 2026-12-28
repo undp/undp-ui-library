@@ -195,7 +195,7 @@ const AccordionContent = React.forwardRef<
         className,
       )}
     >
-      <div className={className}>{children}</div>
+      {children}
     </AccordionPrimitive.Content>
   );
 });

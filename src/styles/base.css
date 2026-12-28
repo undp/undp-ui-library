@@ -209,6 +209,7 @@
     --sans-font: var(--body-font);
     --heading-font: SohneBreit;
     --mono-font: Consolas;
+    --serif-font: Georgia;
 
     --font-size-h1: 6.25rem;
     --font-size-h1-sm: 5.125rem;

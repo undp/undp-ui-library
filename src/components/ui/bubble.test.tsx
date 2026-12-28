@@ -23,3 +23,14 @@ test('without rounded the content defaults to rounded-3xl', () => {
   );
   expect(screen.getByTestId('bubble').classList.contains(`${CONTENT}rounded-3xl`)).toBe(true);
 });
+
+test('has an sdg-14 color', () => {
+  render(
+    <Bubble color='sdg-14' data-testid='bubble'>
+      <BubbleContent>Hi</BubbleContent>
+    </Bubble>,
+  );
+  expect(screen.getByTestId('bubble').classList.contains('[--bubble:var(--color-sdg-14)]')).toBe(
+    true,
+  );
+});

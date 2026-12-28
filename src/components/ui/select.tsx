@@ -197,6 +197,8 @@ function DropdownSelect<
   isSearchable,
   color,
   showCheck = true,
+  hideSelectedOptions = false,
+  closeMenuOnSelect,
   ...props
 }: SelectPropsDataType<Option, IsMulti, Group>): JSX.Element {
   const customProps: CustomSelectProps = {
@@ -210,8 +212,8 @@ function DropdownSelect<
       {...customProps}
       isSearchable={isSearchable}
       isDisabled={isDisabled}
-      hideSelectedOptions={false}
-      closeMenuOnSelect={!props.isMulti}
+      hideSelectedOptions={hideSelectedOptions}
+      closeMenuOnSelect={closeMenuOnSelect ?? !props.isMulti}
       placeholder={placeholder || 'Select...'}
       classNames={{
         control: () =>

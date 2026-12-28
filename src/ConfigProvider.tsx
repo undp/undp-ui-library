@@ -1,3 +1,4 @@
+import { Direction } from 'radix-ui';
 import { type ReactNode, useEffect } from 'react';
 
 type SemanticGroup = {
@@ -389,5 +390,19 @@ export const ConfigProvider = ({ children, config, rtl }: ConfigProviderProps) =
     }
   }, [config]);
 
-  return <div dir={rtl ? 'rtl' : undefined}>{children}</div>;
+  useEffect(() => {
+    if (!rtl) return;
+    const root = document.documentElement;
+    const previousDir = root.dir;
+    root.dir = 'rtl';
+    return () => {
+      root.dir = previousDir;
+    };
+  }, [rtl]);
+
+  return (
+    <Direction.Provider dir={rtl ? 'rtl' : 'ltr'}>
+      <div dir={rtl ? 'rtl' : undefined}>{children}</div>
+    </Direction.Provider>
+  );
 };

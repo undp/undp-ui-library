@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
 import { DropdownSelect } from './select';
 
@@ -86,4 +87,38 @@ test('the components override wins over the defaults', () => {
   );
   expect(screen.getByText('custom indicator')).toBeTruthy();
   expect(getOption('Apple')).toBeTruthy();
+});
+
+// react-select takes jsdom for a touch device, where picking an option blurs the input.
+test('a multi select keeps the menu open and lists the selected options by default', async () => {
+  const user = userEvent.setup();
+  render(<DropdownSelect isMulti blurInputOnSelect={false} options={options} />);
+  await user.click(screen.getByRole('combobox'));
+  await user.click(getOption('Apple'));
+  expect(getOption('Apple')).toBeTruthy();
+  expect(getOption('Banana')).toBeTruthy();
+});
+
+test('hideSelectedOptions can be overridden', () => {
+  render(
+    <DropdownSelect isMulti menuIsOpen hideSelectedOptions options={options} value={options[0]} />,
+  );
+  expect(screen.queryByRole('option', { name: /Apple/ })).toBeNull();
+  expect(getOption('Banana')).toBeTruthy();
+});
+
+test('closeMenuOnSelect can be overridden', async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(
+    <DropdownSelect isMulti closeMenuOnSelect blurInputOnSelect={false} options={options} />,
+  );
+  await user.click(screen.getByRole('combobox'));
+  await user.click(getOption('Apple'));
+  expect(screen.queryByRole('option')).toBeNull();
+  unmount();
+
+  render(<DropdownSelect closeMenuOnSelect={false} blurInputOnSelect={false} options={options} />);
+  await user.click(screen.getByRole('combobox'));
+  await user.click(getOption('Apple'));
+  expect(getOption('Banana')).toBeTruthy();
 });
