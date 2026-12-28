@@ -84,10 +84,7 @@ const ResourceCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        'mb-1 flex gap-2 font-body font-normal text-p-xs md:text-p-sm lg:text-p',
-        className,
-      )}
+      className={cn('mb-1 flex gap-2 font-body font-normal text-p-responsive', className)}
       {...props}
     />
   ),

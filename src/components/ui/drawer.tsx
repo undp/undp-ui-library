@@ -157,10 +157,7 @@ function DrawerTitle({ ...props }: React.ComponentProps<typeof DrawerPrimitive.T
     <DrawerPrimitive.Title
       data-slot='drawer-title'
       {...props}
-      className={cn(
-        'mb-4 font-bold font-heading text-h2-xs uppercase md:text-h2-sm lg:text-h2',
-        props.className,
-      )}
+      className={cn('mb-4 font-bold font-heading text-h2-responsive uppercase', props.className)}
     />
   );
 }
@@ -170,7 +167,7 @@ function DrawerDescription({ ...props }: React.ComponentProps<typeof DrawerPrimi
     <DrawerPrimitive.Description
       data-slot='drawer-description'
       {...props}
-      className={cn('mb-4 font-semibold text-h4-xs md:text-h4-sm lg:text-h4', props.className)}
+      className={cn('mb-4 font-semibold text-h4-responsive', props.className)}
     />
   );
 }

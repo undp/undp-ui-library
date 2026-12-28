@@ -94,7 +94,7 @@ const PageWideCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
     <div
       ref={ref}
       className={cn(
-        'm-0 flex gap-2 pt-12 pr-0 pb-8 pl-0 font-body font-normal text-content-primary text-h4-xs md:text-h4-sm lg:text-h4',
+        'm-0 flex gap-2 pt-12 pr-0 pb-8 pl-0 font-body font-normal text-content-primary text-h4-responsive',
         className,
       )}
       {...props}
@@ -112,7 +112,7 @@ const PageWideCardDescription = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'mt-0 flex flex-col gap-2 pt-0 pr-0 pb-6 pl-0 font-body text-content-primary text-p-xs md:text-p-sm lg:text-p',
+      'mt-0 flex flex-col gap-2 pt-0 pr-0 pb-6 pl-0 font-body text-content-primary text-p-responsive',
       className,
     )}
     {...props}

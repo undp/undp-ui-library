@@ -9,7 +9,7 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
       xs: 'text-xs',
       sm: 'text-sm',
       base: 'text-p-sm',
-      'base-responsive': 'text-p-xs md:text-p-sm lg:text-p',
+      'base-responsive': 'text-p-responsive',
       lg: 'text-lg',
       xl: 'text-xl',
     },
@@ -92,7 +92,7 @@ const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
@@ -106,8 +106,8 @@ const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-
       extrabold: 'font-extrabold',
     },
     size: {
-      base: 'text-h1-xs md:text-h1-sm lg:text-h1',
-      sm: 'text-h2-xs md:text-h2-sm lg:text-h2',
+      base: 'text-h1-responsive',
+      sm: 'text-h2-responsive',
     },
     alignment: {
       left: 'text-left',
@@ -149,15 +149,15 @@ const metricVariant = cva(
         reverse: '[--hover-color:var(--content-reverse)]',
       },
       size: {
-        base: 'text-h2-xs md:text-h2-sm lg:text-h2',
-        sm: 'text-h3-xs md:text-h3-sm lg:text-h3',
+        base: 'text-h2-responsive',
+        sm: 'text-h3-responsive',
       },
       marginBottom: {
         none: 'mb-0',
         '2xs': 'mb-1',
         xs: 'mb-2',
         sm: 'mb-3',
-        'base-responsive': 'mb-3 md:mb-4',
+        'base-responsive': 'mb-responsive',
         base: 'mb-4',
         lg: 'mb-5',
         xl: 'mb-6',
@@ -189,14 +189,14 @@ const Metric = React.forwardRef<
   </h2>
 ));
 
-const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-sm lg:text-h2', {
+const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
   variants: {
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
@@ -235,14 +235,14 @@ const H2 = React.forwardRef<
   </h2>
 ));
 
-const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-xs md:text-h3-sm lg:text-h3', {
+const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
   variants: {
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
@@ -281,14 +281,14 @@ const H3 = React.forwardRef<
   </h3>
 ));
 
-const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-xs md:text-h4-sm lg:text-h4', {
+const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
   variants: {
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
@@ -326,21 +326,17 @@ const H4 = React.forwardRef<
   </h4>
 ));
 
-const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body', {
+const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
   variants: {
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
-    },
-    size: {
-      'base-responsive': 'text-h5-xs md:text-h5-sm lg:text-h5',
-      base: 'text-h5-xs',
     },
     weight: {
       light: 'font-light',
@@ -360,25 +356,24 @@ const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body', {
     marginBottom: 'base-responsive',
     weight: 'normal',
     alignment: 'left',
-    size: 'base-responsive',
   },
 });
 
 const H5 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading5Variant>
->(({ children, className, marginBottom, weight, size, alignment, ...props }, ref) => (
+>(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h5
     ref={ref}
     {...props}
-    className={cn(heading5Variant({ marginBottom, weight, alignment, size }), className)}
+    className={cn(heading5Variant({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h5>
 ));
 
 const heading6Variant = cva(
-  'mt-0 ml-0 mr-0 p-0 font-body text-h6-xs md:text-h6-sm lg:text-h6 uppercase tracking-[0.48px]',
+  'mt-0 ml-0 mr-0 p-0 font-body text-h6-responsive uppercase tracking-[0.48px]',
   {
     variants: {
       marginBottom: {
@@ -386,7 +381,7 @@ const heading6Variant = cva(
         '2xs': 'mb-1',
         xs: 'mb-2',
         sm: 'mb-3',
-        'base-responsive': 'mb-3 md:mb-4',
+        'base-responsive': 'mb-responsive',
         base: 'mb-4',
         lg: 'mb-5',
         xl: 'mb-6',
@@ -426,14 +421,14 @@ const H6 = React.forwardRef<
   </h6>
 ));
 
-const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-xs md:text-h5-sm lg:text-h5', {
+const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive', {
   variants: {
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
@@ -459,7 +454,7 @@ const Cite = React.forwardRef<
 ));
 
 const codeVariant = cva(
-  'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-xs md:text-p-sm lg:text-p',
+  'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-responsive',
   {
     variants: {
       weight: {
@@ -485,7 +480,7 @@ const Code = React.forwardRef<
   </code>
 ));
 
-const blockquoteVariant = cva('m-0 font-body text-h4-xs md:text-h4-sm lg:text-h4', {
+const blockquoteVariant = cva('m-0 font-body text-h4-responsive', {
   variants: {
     weight: {
       light: 'font-light',

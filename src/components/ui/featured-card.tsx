@@ -184,7 +184,7 @@ const FeaturedCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
     <div
       ref={ref}
       className={cn(
-        'm-0 mt-8 mb-3 flex grow flex-col justify-end gap-2 pr-6 pl-6 font-body font-normal text-h4-xs md:text-h4-sm lg:text-h4',
+        'm-0 mt-8 mb-3 flex grow flex-col justify-end gap-2 pr-6 pl-6 font-body font-normal text-h4-responsive',
         className,
       )}
       {...props}

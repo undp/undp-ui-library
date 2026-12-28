@@ -158,7 +158,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
     <div
       ref={ref}
       className={cn(
-        'm-0 flex gap-2 pt-4 pr-6 pb-6 pl-6 font-body font-normal text-h4-xs md:text-h4-sm lg:text-h4',
+        'm-0 flex gap-2 pt-4 pr-6 pb-6 pl-6 font-body font-normal text-h4-responsive',
         className,
       )}
       {...props}
@@ -173,10 +173,7 @@ const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
   ({ children, className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        'mt-0 pt-0 pr-6 pb-6 pl-6 font-body text-p-xs md:text-p-sm lg:text-p',
-        className,
-      )}
+      className={cn('mt-0 pt-0 pr-6 pb-6 pl-6 font-body text-p-responsive', className)}
       {...props}
     >
       {children}

@@ -81,8 +81,8 @@ const defaultComponents: MarkdownComponents = {
     <pre
       {...props}
       className={cn(
-        'mb-3 overflow-x-auto bg-surface p-4',
-        useSize() === 'base' ? '' : 'md:mb-4',
+        'overflow-x-auto bg-surface p-4',
+        useSize() === 'base' ? 'mb-3' : 'mb-responsive',
         useClass('pre', className),
       )}
     />
