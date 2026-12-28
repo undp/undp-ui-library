@@ -52,21 +52,21 @@ export function DateTimePicker({
   onValueChange,
   disabledHours = [],
   disabledMinutes = [],
-  placeHolder = 'Pick a date and time',
+  placeholder = 'Pick a date and time',
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof dateTimePickerVariants> & {
     disablePopover?: boolean;
     classNames?: {
-      popOverTrigger?: string;
-      popOverContent?: string;
-      popOverTriggerIcon?: string;
+      popoverTrigger?: string;
+      popoverContent?: string;
+      popoverTriggerIcon?: string;
     };
     onValueChange?: (date?: Date) => void;
     disabledHours?: number[];
     disabledMinutes?: number[];
     disabled?: Matcher | Matcher[];
-    placeHolder?: string;
+    placeholder?: string;
   }) {
   const [date, setDate] = useState(selected);
   const [prevSelected, setPrevSelected] = useState(selected);
@@ -89,21 +89,21 @@ export function DateTimePicker({
         disabled={disablePopover}
         className={cn(
           dateTimePickerVariants({ inputSize, variant, rounded }),
-          classNames?.popOverTrigger,
+          classNames?.popoverTrigger,
         )}
       >
         <CalendarIcon
-          className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}
+          className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {displayDate ? (
           <p className='p-0 font-body text-content-primary'>
             {format(displayDate, 'MMM d, yyyy HH:mm')}
           </p>
         ) : (
-          <p className='p-0 font-body text-content-placeholder'>{placeHolder}</p>
+          <p className='p-0 font-body text-content-placeholder'>{placeholder}</p>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popOverContent)} align='start'>
+      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <div className='flex items-stretch gap-0'>
           <Calendar
             mode='single'

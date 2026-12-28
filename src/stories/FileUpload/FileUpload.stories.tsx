@@ -18,7 +18,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
         }`}
       >
         <FileUpload
-          onFileChange={(d) => {
+          onValueChange={(d) => {
             // biome-ignore lint/suspicious/noConsole: This is to test in storybook
             console.log(d);
           }}

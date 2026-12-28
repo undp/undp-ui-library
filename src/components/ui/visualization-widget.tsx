@@ -99,7 +99,7 @@ interface VisualizationWidgetHeaderProps
   activeItemClass?: string;
   hoverItemClass?: string;
   color?: VariantProps<typeof buttonSelectedVariants>['color'];
-  onChange?: (value: string) => void;
+  onValueChange?: (value: string) => void;
 }
 
 const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, VisualizationWidgetHeaderProps>(
@@ -110,7 +110,7 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
       defaultValue,
       activeItemClass,
       hoverItemClass,
-      onChange,
+      onValueChange,
       color,
       ...props
     },
@@ -123,10 +123,10 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
       (itemValue: string) => {
         setSelectedValue(itemValue);
 
-        // Call onChange handler if provided
-        onChange?.(itemValue);
+        // Call onValueChange handler if provided
+        onValueChange?.(itemValue);
       },
-      [onChange],
+      [onValueChange],
     );
     const contextValue = React.useMemo(
       () => ({

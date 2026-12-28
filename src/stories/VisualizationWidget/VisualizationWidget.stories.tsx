@@ -90,7 +90,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
     >
       <VisualizationWidget>
         <VisualizationWidgetHeader
-          onChange={(d) => {
+          onValueChange={(d) => {
             // biome-ignore lint/suspicious/noConsole: This is to test in storybook
             console.log(d);
           }}

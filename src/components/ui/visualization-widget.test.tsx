@@ -5,16 +5,16 @@ import { VisualizationWidgetHeader, VisualizationWidgetHeaderItem } from './visu
 
 test('a header item calls its own onClick and still selects itself', async () => {
   const onClick = vi.fn();
-  const onChange = vi.fn();
+  const onValueChange = vi.fn();
   render(
-    <VisualizationWidgetHeader onChange={onChange}>
+    <VisualizationWidgetHeader onValueChange={onValueChange}>
       <VisualizationWidgetHeaderItem value='a' onClick={onClick}>
         A
       </VisualizationWidgetHeaderItem>
     </VisualizationWidgetHeader>,
   );
   await userEvent.click(screen.getByText('A'));
-  expect(onChange.mock.calls).toEqual([['a']]);
+  expect(onValueChange.mock.calls).toEqual([['a']]);
   expect(onClick).toHaveBeenCalledTimes(1);
 });
 

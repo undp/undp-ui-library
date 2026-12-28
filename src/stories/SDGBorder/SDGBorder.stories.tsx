@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type React from 'react';
 
-import { SdgBorder } from '@/index';
+import { SDGBorder } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof SdgBorder>;
+type PagePropsAndCustomArgs = React.ComponentProps<typeof SDGBorder>;
 
 const meta: Meta<PagePropsAndCustomArgs> = {
   title: 'UI/SDG Border',
-  component: SdgBorder,
+  component: SDGBorder,
   tags: ['autodocs'],
   argTypes: { barClassName: { control: { type: 'text' } } },
   args: { sdgList: undefined },
@@ -18,13 +18,13 @@ const meta: Meta<PagePropsAndCustomArgs> = {
         theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
       }`}
     >
-      <SdgBorder {...args} />
+      <SDGBorder {...args} />
     </div>
   ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof SdgBorder>;
+type Story = StoryObj<typeof SDGBorder>;
 
 export const Default: Story = {};

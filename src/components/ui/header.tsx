@@ -30,7 +30,7 @@ function HeaderLogoUnit({
   siteName,
   siteSubName,
   hyperlink,
-  logoLocale,
+  locale,
   siteSubNameUrl,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
@@ -38,7 +38,7 @@ function HeaderLogoUnit({
   siteSubName?: string;
   siteSubNameUrl?: string;
   hyperlink?: string;
-  logoLocale?: 'en' | 'fr' | 'es';
+  locale?: 'en' | 'fr' | 'es';
 }) {
   return (
     <div {...props} className={cn('flex items-center gap-6', className)}>
@@ -48,7 +48,7 @@ function HeaderLogoUnit({
         className='logo-sub-head flex items-center'
       >
         <img
-          src={`https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/${logoLocale === 'es' || logoLocale === 'fr' ? 'pnud' : 'undp'}-logo-blue.svg`}
+          src={`https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/${locale === 'es' || locale === 'fr' ? 'pnud' : 'undp'}-logo-blue.svg`}
           alt='UNDP Logo'
           className='z-100 h-20.5 w-10 md:h-30.5 md:w-15'
         />

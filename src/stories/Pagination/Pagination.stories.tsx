@@ -38,7 +38,7 @@ const meta: Meta<PagePropsAndCustomArgs> = {
       >
         <Pagination
           {...args}
-          onChange={(d) => {
+          onValueChange={(d) => {
             // biome-ignore lint/suspicious/noConsole: This is to test in storybook
             console.log(d);
           }}

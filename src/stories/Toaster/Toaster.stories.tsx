@@ -13,7 +13,7 @@ function ToastButton() {
           // define 'toast' as  const { toast } = useToast();
           toast({
             title: 'Notification Title',
-            variant: 'destructive',
+            variant: 'error',
             description: 'This is a sample toast message.',
             duration: 3000,
           });
@@ -83,7 +83,7 @@ export const ConfigurableToast: Story = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'destructive', 'success', 'warning', 'info'],
+      options: ['default', 'error', 'success', 'warning', 'info'],
     },
     duration: { control: { type: 'number' } },
     title: { control: 'text' },

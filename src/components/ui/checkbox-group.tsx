@@ -1,25 +1,25 @@
 import type { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { type CheckBoxVariantProps, Checkbox } from './checkbox';
+import { Checkbox, type CheckboxVariantProps } from './checkbox';
 
 interface CheckboxGroupProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onValueChange' | 'color'> {
   defaultValue?: string[];
   value?: string[];
   onValueChange?: (value: string[]) => void;
-  color?: CheckBoxVariantProps['color'];
-  rounded?: CheckBoxVariantProps['rounded'];
-  variant?: CheckBoxVariantProps['variant'];
+  color?: CheckboxVariantProps['color'];
+  rounded?: CheckboxVariantProps['rounded'];
+  variant?: CheckboxVariantProps['variant'];
 }
 
 // Context for sharing state between CheckboxGroup and CheckboxGroupItem
 const CheckboxGroupContext = React.createContext<{
   selectedValues: string[];
   onValueChange: (value: string, checked: boolean) => void;
-  color?: CheckBoxVariantProps['color'];
-  rounded?: CheckBoxVariantProps['rounded'];
-  variant?: CheckBoxVariantProps['variant'];
+  color?: CheckboxVariantProps['color'];
+  rounded?: CheckboxVariantProps['rounded'];
+  variant?: CheckboxVariantProps['variant'];
 }>({
   selectedValues: [],
   onValueChange: () => {},

@@ -68,7 +68,7 @@ export {
   PageWideCardTitle,
 } from '@/components/ui/card-page-wide';
 export { Carousel, CarouselItem } from '@/components/ui/carousel';
-export { type CheckBoxVariantProps, Checkbox } from '@/components/ui/checkbox';
+export { Checkbox, type CheckboxVariantProps } from '@/components/ui/checkbox';
 export { CheckboxGroup, CheckboxGroupItem } from '@/components/ui/checkbox-group';
 export { Container } from '@/components/ui/container';
 export { DatePicker } from '@/components/ui/date-picker';
@@ -101,7 +101,7 @@ export {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-export { ErrorState } from '@/components/ui/errorState';
+export { ErrorState } from '@/components/ui/error-state';
 export {
   FeatureShowcase,
   FeatureShowcaseCard,
@@ -148,7 +148,7 @@ export {
 export { Search } from '@/components/ui/input-search';
 export { Label } from '@/components/ui/label';
 export { LanguageSwitcher } from '@/components/ui/language-switcher';
-export { LazyMount } from '@/components/ui/lazyMount';
+export { LazyMount } from '@/components/ui/lazy-mount';
 export { Li, Ol, Ul } from '@/components/ui/list';
 export { UNDPLogo } from '@/components/ui/logo.tsx';
 export { Marker, MarkerContent, MarkerIcon, markerVariants } from '@/components/ui/marker.tsx';
@@ -183,9 +183,9 @@ export {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-export { Pagination } from '@/components/ui/Pagination';
 export { PageHeader, PageHeaderContent, PageHeaderHead } from '@/components/ui/page-header';
 export { PageSection } from '@/components/ui/page-section';
+export { Pagination } from '@/components/ui/pagination';
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 export { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 export {
@@ -196,7 +196,7 @@ export {
   ResourceCardImage,
   ResourceCardTitle,
 } from '@/components/ui/resource-card';
-export { SdgBorder } from '@/components/ui/sdg-border';
+export { SDGBorder } from '@/components/ui/sdg-border';
 export { SDGCardButton } from '@/components/ui/sdg-card-button';
 export { SDGIcons } from '@/components/ui/sdg-icons';
 export { SegmentedControl } from '@/components/ui/segmented-control';

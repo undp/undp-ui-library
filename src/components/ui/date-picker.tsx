@@ -47,17 +47,17 @@ export function DatePicker({
   variant,
   inputSize,
   rounded,
-  placeHolder = 'Pick a date',
+  placeholder = 'Pick a date',
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
     disablePopover?: boolean;
     classNames?: {
-      popOverTrigger?: string;
-      popOverContent?: string;
-      popOverTriggerIcon?: string;
+      popoverTrigger?: string;
+      popoverContent?: string;
+      popoverTriggerIcon?: string;
     };
-    placeHolder?: string;
+    placeholder?: string;
   }) {
   const [date, setDate] = React.useState(selected);
   const [prevSelected, setPrevSelected] = React.useState(selected);
@@ -74,19 +74,19 @@ export function DatePicker({
         disabled={disablePopover}
         className={cn(
           datePickerVariants({ inputSize, variant, rounded }),
-          classNames?.popOverTrigger,
+          classNames?.popoverTrigger,
         )}
       >
         <CalendarIcon
-          className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}
+          className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {displayDate ? (
           <p className='p-0 font-body text-content-primary'>{format(displayDate, 'MMM d, yyyy')}</p>
         ) : (
-          <p className='p-0 font-body text-content-placeholder'>{placeHolder}</p>
+          <p className='p-0 font-body text-content-placeholder'>{placeholder}</p>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popOverContent)} align='start'>
+      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <Calendar
           mode='single'
           selected={displayDate}

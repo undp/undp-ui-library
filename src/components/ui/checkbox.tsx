@@ -216,4 +216,4 @@ Checkbox.displayName = CheckboxPrimitive.Root.displayName;
 
 export { Checkbox };
 
-export type CheckBoxVariantProps = VariantProps<typeof checkBoxVariants>;
+export type CheckboxVariantProps = VariantProps<typeof checkBoxVariants>;

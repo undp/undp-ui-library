@@ -58,9 +58,9 @@ test('a single upload replaces the file', () => {
 });
 
 test('removing a file also removes it from the input, and it can be picked again', () => {
-  const onFileChange = vi.fn();
+  const onValueChange = vi.fn();
   render(
-    <FileUpload multiple onFileChange={onFileChange}>
+    <FileUpload multiple onValueChange={onValueChange}>
       Upload
     </FileUpload>,
   );
@@ -72,7 +72,7 @@ test('removing a file also removes it from the input, and it can be picked again
 
   pick(a);
   expect(inputFiles()).toEqual(['a.txt']);
-  expect(onFileChange).toHaveBeenLastCalledWith([a]);
+  expect(onValueChange).toHaveBeenLastCalledWith([a]);
 });
 
 test('defaultFiles are in the input from the start', () => {
@@ -80,9 +80,9 @@ test('defaultFiles are in the input from the start', () => {
   expect(inputFiles()).toEqual(['a.txt']);
 });
 
-test('the input is up to date when onFileChange runs', () => {
+test('the input is up to date when onValueChange runs', () => {
   const seen: string[][] = [];
-  render(<FileUpload onFileChange={() => seen.push(inputFiles())}>Upload</FileUpload>);
+  render(<FileUpload onValueChange={() => seen.push(inputFiles())}>Upload</FileUpload>);
   pick(a);
   expect(seen).toEqual([['a.txt']]);
 });
@@ -91,7 +91,7 @@ test('controlled: the input follows value', () => {
   function Controlled() {
     const [files, setFiles] = useState<File[]>([]);
     return (
-      <FileUpload multiple value={files} onFileChange={setFiles}>
+      <FileUpload multiple value={files} onValueChange={setFiles}>
         Upload
       </FileUpload>
     );
@@ -112,10 +112,10 @@ test('controlled: a file the parent rejects does not stay in the input', () => {
 
 test('still works where DataTransfer does not exist', () => {
   vi.stubGlobal('DataTransfer', undefined);
-  const onFileChange = vi.fn();
-  render(<FileUpload onFileChange={onFileChange}>Upload</FileUpload>);
+  const onValueChange = vi.fn();
+  render(<FileUpload onValueChange={onValueChange}>Upload</FileUpload>);
   pick(a);
-  expect(onFileChange).toHaveBeenCalledWith([a]);
+  expect(onValueChange).toHaveBeenCalledWith([a]);
   expect(screen.getByText('a.txt')).toBeTruthy();
 });
 

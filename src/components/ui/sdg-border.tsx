@@ -2,7 +2,7 @@ import type React from 'react';
 
 import { cn } from '@/lib/utils';
 
-function SdgBorder({
+function SDGBorder({
   sdgList,
   barClassName,
   ...props
@@ -22,4 +22,4 @@ function SdgBorder({
   );
 }
 
-export { SdgBorder };
+export { SDGBorder };

@@ -41,11 +41,11 @@ const getPageNumbers = (currentPageNo: number, totalPages: number) => {
 
 function Pagination(props: {
   defaultPage?: number;
-  /** Controlled current page. Update it in `onChange`. */
+  /** Controlled current page. Update it in `onValueChange`. */
   page?: number;
   total: number;
   pageSize: number;
-  onChange: (page: number) => void;
+  onValueChange: (page: number) => void;
   className?: string;
   classNames?: {
     control?: string;
@@ -60,7 +60,7 @@ function Pagination(props: {
     page: controlledPage,
     total,
     pageSize,
-    onChange,
+    onValueChange,
     className,
     classNames,
   } = props;
@@ -70,7 +70,7 @@ function Pagination(props: {
   const pageNumbers = getPageNumbers(currentPage, totalPages);
   const goToPage = (nextPage: number) => {
     setInternalPage(nextPage);
-    onChange(nextPage);
+    onValueChange(nextPage);
   };
 
   return (

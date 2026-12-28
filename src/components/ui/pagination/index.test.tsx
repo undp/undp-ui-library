@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 const ACTIVE = 'my-active';
-const props = { pageSize: 10, classNames: { active: ACTIVE }, onChange: () => {} };
+const props = { pageSize: 10, classNames: { active: ACTIVE }, onValueChange: () => {} };
 const getActive = () => document.querySelector(`.${ACTIVE}`)?.textContent;
 const getPages = () =>
   screen
@@ -40,15 +40,15 @@ test('the page list is right in the first render, without a second pass', () => 
 });
 
 test('clamps the current page when total shrinks and for an invalid defaultPage', async () => {
-  const onChange = vi.fn();
+  const onValueChange = vi.fn();
   const { rerender } = render(
-    <Pagination {...props} total={100} defaultPage={10} onChange={onChange} />,
+    <Pagination {...props} total={100} defaultPage={10} onValueChange={onValueChange} />,
   );
   expect(getActive()).toBe('10');
-  rerender(<Pagination {...props} total={30} defaultPage={10} onChange={onChange} />);
+  rerender(<Pagination {...props} total={30} defaultPage={10} onValueChange={onValueChange} />);
   expect(getActive()).toBe('3');
   await userEvent.click(screen.getByLabelText('Go to previous page'));
-  expect(onChange.mock.calls).toEqual([[2]]);
+  expect(onValueChange.mock.calls).toEqual([[2]]);
   expect(getActive()).toBe('2');
 });
 
@@ -66,21 +66,23 @@ test('renders no page numbers and no crash when total is 0', () => {
 });
 
 test('a controlled page follows the prop only', async () => {
-  const onChange = vi.fn();
-  const { rerender } = render(<Pagination {...props} total={50} page={2} onChange={onChange} />);
+  const onValueChange = vi.fn();
+  const { rerender } = render(
+    <Pagination {...props} total={50} page={2} onValueChange={onValueChange} />,
+  );
   expect(getActive()).toBe('2');
   await userEvent.click(screen.getByText('4'));
   await userEvent.click(screen.getByLabelText('Go to next page'));
-  expect(onChange.mock.calls).toEqual([[4], [3]]);
+  expect(onValueChange.mock.calls).toEqual([[4], [3]]);
   expect(getActive()).toBe('2');
-  rerender(<Pagination {...props} total={50} page={5} onChange={onChange} />);
+  rerender(<Pagination {...props} total={50} page={5} onValueChange={onValueChange} />);
   expect(getActive()).toBe('5');
 });
 
 test('a parent that updates page moves one page per click', async () => {
   function Parent() {
     const [page, setPage] = useState(1);
-    return <Pagination {...props} total={50} page={page} onChange={setPage} />;
+    return <Pagination {...props} total={50} page={page} onValueChange={setPage} />;
   }
   render(<Parent />);
   await userEvent.click(screen.getByLabelText('Go to next page'));

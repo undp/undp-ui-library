@@ -25,7 +25,7 @@ const meta: Meta<DateTimePickerPropsAndCustomArgs> = {
       options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
       defaultValue: { summary: 'base' },
     },
-    placeHolder: {
+    placeholder: {
       control: { type: 'text' },
       defaultValue: { summary: 'Pick a date and time' },
     },
@@ -42,7 +42,7 @@ const meta: Meta<DateTimePickerPropsAndCustomArgs> = {
     variant: 'normal',
     inputSize: 'base',
     rounded: 'base',
-    placeHolder: 'Pick a date and time',
+    placeholder: 'Pick a date and time',
     disabledHours: [],
     disabledMinutes: [],
   },

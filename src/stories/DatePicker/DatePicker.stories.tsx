@@ -25,7 +25,7 @@ const meta: Meta<DatePickerPropsAndCustomArgs> = {
       options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
       defaultValue: { summary: 'base' },
     },
-    placeHolder: {
+    placeholder: {
       control: { type: 'text' },
       defaultValue: { summary: 'Pick a date' },
     },
@@ -38,7 +38,7 @@ const meta: Meta<DatePickerPropsAndCustomArgs> = {
     variant: 'normal',
     inputSize: 'base',
     rounded: 'base',
-    placeHolder: 'Pick a date',
+    placeholder: 'Pick a date',
     disablePopover: false,
   },
   render: ({ ...args }, { globals: { theme, direction, language } }) => {

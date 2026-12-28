@@ -11,7 +11,7 @@ type FileUploadProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   'value' | 'defaultValue'
 > & {
-  onFileChange?: (_d: File[]) => void;
+  onValueChange?: (_d: File[]) => void;
   defaultFiles?: File[];
   value?: File[];
   removeButtonLabel?: (fileName: string) => string;
@@ -29,7 +29,7 @@ const syncInputFiles = (input: HTMLInputElement | null, files: File[]) => {
 };
 
 function FileUpload({
-  onFileChange,
+  onValueChange,
   children,
   defaultFiles,
   value,
@@ -49,7 +49,7 @@ function FileUpload({
   const updateFiles = (next: File[]) => {
     if (!isControlled) setInternalFiles(next);
     syncInputFiles(inputRef.current, isControlled ? files : next);
-    onFileChange?.(next);
+    onValueChange?.(next);
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {

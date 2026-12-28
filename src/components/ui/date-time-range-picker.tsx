@@ -18,9 +18,9 @@ export function DateTimeRangePicker({
   inputSize?: 'sm' | 'base';
   rounded?: 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   classNames?: {
-    popOverTrigger?: string;
-    popOverContent?: string;
-    popOverTriggerIcon?: string;
+    popoverTrigger?: string;
+    popoverContent?: string;
+    popoverTriggerIcon?: string;
   };
   onValueChange?: (dates?: { startDate?: Date; endDate?: Date }) => void;
   defaultValue?: {
@@ -45,7 +45,7 @@ export function DateTimeRangePicker({
           setStartDate(nextStart);
           onValueChange?.({ startDate: nextStart, endDate: endDateValue });
         }}
-        placeHolder='Start date and time'
+        placeholder='Start date and time'
         rounded={rounded}
         disablePopover={disablePopover}
         variant={variant}
@@ -83,7 +83,7 @@ export function DateTimeRangePicker({
           setEndDate(nextEnd);
           onValueChange?.({ startDate: startDateValue, endDate: nextEnd });
         }}
-        placeHolder='End date and time'
+        placeholder='End date and time'
         rounded={rounded}
         disablePopover={disablePopover}
         variant={variant}

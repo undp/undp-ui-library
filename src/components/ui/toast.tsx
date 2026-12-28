@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 const ToastProvider = ToastPrimitives.Provider;
 
 const ToastContext = React.createContext<{
-  variant: 'default' | 'success' | 'warning' | 'destructive' | 'info' | null | undefined;
+  variant: 'default' | 'success' | 'warning' | 'error' | 'info' | null | undefined;
 } | null>(null);
 
 const ToastViewport = React.forwardRef<
@@ -35,7 +35,7 @@ const toastVariants = cva(
         success: 'border-t-4 border-success',
         warning: 'border-t-4 border-warning',
         info: 'border-t-4 border-info',
-        destructive: 'border-t-4 border-error',
+        error: 'border-t-4 border-error',
       },
     },
     defaultVariants: { variant: 'default' },
@@ -49,7 +49,7 @@ const toastTitleVariants = cva('', {
       success: 'text-success',
       warning: 'text-warning',
       info: 'text-info',
-      destructive: 'text-error',
+      error: 'text-error',
     },
   },
   defaultVariants: { variant: 'default' },
@@ -117,7 +117,7 @@ const ToastTitle = React.forwardRef<
   );
   let icon: React.ReactNode = null;
   switch (context?.variant) {
-    case 'destructive':
+    case 'error':
       icon = <CircleX className='h-4 w-4 stroke-error' strokeWidth={2} />;
       break;
     case 'success':

@@ -55,9 +55,9 @@ export function DateRangePicker({
     numberOfMonths?: number;
     disablePopover?: boolean;
     classNames?: {
-      popOverTrigger?: string;
-      popOverContent?: string;
-      popOverTriggerIcon?: string;
+      popoverTrigger?: string;
+      popoverContent?: string;
+      popoverTriggerIcon?: string;
     };
     onValueChange?: (range: { from: Date | undefined; to: Date | undefined }) => void;
     /** Controlled range. Pass `{ from: undefined, to: undefined }` to clear it. */
@@ -110,11 +110,11 @@ export function DateRangePicker({
         disabled={disablePopover}
         className={cn(
           datePickerVariants({ inputSize, variant, rounded }),
-          classNames?.popOverTrigger,
+          classNames?.popoverTrigger,
         )}
       >
         <CalendarIcon
-          className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}
+          className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {range.from ? (
           <div className='flex grow items-center gap-4'>
@@ -140,7 +140,7 @@ export function DateRangePicker({
           </div>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popOverContent)} align='start'>
+      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
         <Calendar
           mode='single'
           numberOfMonths={numberOfMonths}

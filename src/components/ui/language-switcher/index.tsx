@@ -4,7 +4,7 @@ import {
   LanguageSelectItem,
   LanguageSelectTrigger,
   LanguageSelectValue,
-} from './languageSelect';
+} from './language-select';
 
 function LanguageSwitcher(props: {
   options: {
