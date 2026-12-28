@@ -63,6 +63,7 @@ function FeatureShowcaseCard(props: {
     section: string;
     items: {
       headerImage: string;
+      headerImageAlt?: string;
       stripColor?: string;
       content: React.ReactNode;
     }[];
@@ -120,7 +121,7 @@ function FeatureShowcaseCard(props: {
                 <div className='flex h-full flex-col'>
                   <div className='h-[40vh] w-full overflow-hidden'>
                     <img
-                      alt='card header'
+                      alt={d.headerImageAlt ?? ''}
                       src={d.headerImage}
                       className='h-full w-full object-cover object-center'
                     />
@@ -166,7 +167,7 @@ function FeatureShowcaseCard(props: {
             <div className='flex gap-1'>
               <button
                 type='button'
-                aria-label='Go to next page'
+                aria-label='Go to previous page'
                 onClick={goToPrev}
                 disabled={!canPrev}
                 className='rounded-full bg-foreground-soft p-2 text-content-reverse disabled:bg-gray-400 rtl:scale-x-[-1]'

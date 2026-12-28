@@ -19,6 +19,7 @@ ResourceCard.displayName = 'ResourceCard';
 
 interface ResourceCardImageProps extends React.HTMLAttributes<HTMLDivElement> {
   imageSrc: string;
+  imageAlt?: string;
   hoverColor?: boolean;
   aspectRatio?: 'landscape' | 'portrait' | 'square';
   imageClassNames?: string;
@@ -38,7 +39,15 @@ const imgVariants = cva('relative w-full object-cover object-center opacity-100'
 
 const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProps>(
   (
-    { className, imageSrc, aspectRatio = 'portrait', hoverColor = true, imageClassNames, ...props },
+    {
+      className,
+      imageSrc,
+      imageAlt = '',
+      aspectRatio = 'portrait',
+      hoverColor = true,
+      imageClassNames,
+      ...props
+    },
     ref,
   ) => (
     <div
@@ -51,7 +60,7 @@ const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProp
     >
       <img
         src={imageSrc}
-        alt='resource cover'
+        alt={imageAlt}
         className={cn(imgVariants({ aspectRatio }), imageClassNames)}
       />
       {hoverColor ? (

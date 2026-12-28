@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { expect, test } from 'vitest';
 import { SegmentedControl } from './segmented-control';
 
@@ -21,4 +22,12 @@ test('selects the first option when the options arrive later', () => {
   rerender(<SegmentedControl options={options} classNames={classNames} />);
   expect(isActive('A')).toBe(true);
   expect(isActive('B')).toBe(false);
+});
+
+test('says which option is selected', async () => {
+  render(<SegmentedControl options={options} />);
+  expect(screen.getByRole('button', { name: 'A', pressed: true })).toBeTruthy();
+  await userEvent.click(screen.getByRole('button', { name: 'B', pressed: false }));
+  expect(screen.getByRole('button', { name: 'A', pressed: false })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'B', pressed: true })).toBeTruthy();
 });

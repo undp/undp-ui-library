@@ -128,8 +128,8 @@ const PageWideCardImage = React.forwardRef<
     src: string;
     alt?: string;
   }
->(({ className, ...props }, ref) => (
-  <img ref={ref} alt='card' {...props} className={cn('card-img object-cover', className)} />
+>(({ className, alt = '', ...props }, ref) => (
+  <img ref={ref} {...props} alt={alt} className={cn('card-img object-cover', className)} />
 ));
 PageWideCardImage.displayName = 'PageWideCardImage';
 

@@ -38,3 +38,19 @@ test('shows items that arrive later, and can become empty again', () => {
   rerender(<FeatureShowcaseCard sections={[]} />);
   expect(container.innerHTML).toBe('');
 });
+
+test('the two arrows have different names', () => {
+  render(<FeatureShowcaseCard sections={sections} />);
+  expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Go to next page' })).toBeTruthy();
+});
+
+test('images are decorative unless they get an alt text', () => {
+  const { rerender } = render(<FeatureShowcaseCard sections={sections} />);
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(screen.getByRole('presentation')).toBeTruthy();
+
+  const items = [{ ...sections[0].items[0], headerImageAlt: 'A school' }];
+  rerender(<FeatureShowcaseCard sections={[{ section: 'One', items }]} />);
+  expect(screen.getByRole('img', { name: 'A school' })).toBeTruthy();
+});

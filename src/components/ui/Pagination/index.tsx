@@ -97,6 +97,7 @@ function Pagination(props: {
               <PaginationEllipsis className={classNames?.ellipsis} />
             ) : (
               <PaginationLink
+                aria-current={page === currentPage ? 'page' : undefined}
                 onClick={() => goToPage(page)}
                 className={cn(
                   'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-surface-hover',

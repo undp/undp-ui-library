@@ -14,6 +14,7 @@ type FileUploadProps = Omit<
   onFileChange?: (_d: File[]) => void;
   defaultFiles?: File[];
   value?: File[];
+  removeButtonLabel?: (fileName: string) => string;
 };
 
 const syncInputFiles = (input: HTMLInputElement | null, files: File[]) => {
@@ -27,7 +28,14 @@ const syncInputFiles = (input: HTMLInputElement | null, files: File[]) => {
   input.files = dataTransfer.files;
 };
 
-function FileUpload({ onFileChange, children, defaultFiles, value, ...props }: FileUploadProps) {
+function FileUpload({
+  onFileChange,
+  children,
+  defaultFiles,
+  value,
+  removeButtonLabel = (fileName) => `Remove ${fileName}`,
+  ...props
+}: FileUploadProps) {
   const generatedId = useId();
   const idForHtml = props.id || generatedId;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -50,21 +58,36 @@ function FileUpload({ onFileChange, children, defaultFiles, value, ...props }: F
     updateFiles(props.multiple ? [...files, ...attachedFiles] : attachedFiles);
   };
 
+  // By default a label also focuses its input, which makes the page jump to the visually hidden input.
+  const handleLabelClick = (event: React.MouseEvent<HTMLLabelElement>) => {
+    const isInteractive = (event.target as Element).closest('a, button, input, select, textarea');
+    if (event.defaultPrevented || isInteractive) return;
+    event.preventDefault();
+    inputRef.current?.click();
+  };
+
   const handleRemoveFile = (file: File) => updateFiles(files.filter((f) => f !== file));
 
   return (
     <>
-      <div className={cn('mb-2.5 flex w-full flex-col items-center gap-4', props.className)}>
+      <div
+        className={cn('relative mb-2.5 flex w-full flex-col items-center gap-4', props.className)}
+      >
         <input
           {...props}
           ref={inputRef}
           id={idForHtml}
           type='file'
-          className='hidden'
+          className='peer sr-only'
           onChange={handleFileChange}
         />
 
-        <label htmlFor={idForHtml} className='flex w-full'>
+        {/** biome-ignore lint/a11y/useKeyWithClickEvents: the input handles the keyboard */}
+        <label
+          htmlFor={idForHtml}
+          onClick={handleLabelClick}
+          className='flex w-full peer-focus-visible:ring-2 peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-ring'
+        >
           {children || (
             <div className='flex w-full cursor-pointer flex-col items-center gap-2 rounded-base bg-surface px-4 py-6 text-content-primary hover:bg-surface-hover'>
               <Upload className='h-7 w-7' strokeWidth={1} />
@@ -90,6 +113,7 @@ function FileUpload({ onFileChange, children, defaultFiles, value, ...props }: F
                 <Button
                   variant='icon'
                   padding='none'
+                  aria-label={removeButtonLabel(file.name)}
                   onClick={() => handleRemoveFile(file)}
                   className='bg-transparent'
                 >

@@ -232,7 +232,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                     {autoScroll ? (
                       <button
                         type='button'
-                        aria-label={!isPaused ? 'Play' : 'Pause'}
+                        aria-label={isPaused ? 'Play' : 'Pause'}
                         style={styles?.playPauseButton}
                         className={cn(
                           'flex @3xl:h-12 h-9 @3xl:w-12 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-stroke-2xl bg-transparent hover:bg-surface-hover',

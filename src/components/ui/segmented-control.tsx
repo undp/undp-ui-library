@@ -563,6 +563,7 @@ function SegmentedControl(
         <button
           disabled={disabled || option.disabled}
           type='button'
+          aria-pressed={activeValue === option.value}
           key={option.value}
           onClick={() => handleSelect(option.value)}
           className={cn(

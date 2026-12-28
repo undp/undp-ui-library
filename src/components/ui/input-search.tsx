@@ -95,6 +95,7 @@ const Search = React.forwardRef<
         {showSearchButton === false ? null : (
           <Button
             type='submit'
+            aria-label={buttonChildren ? undefined : 'Search'}
             variant='icon'
             className={cn(
               'px-4',

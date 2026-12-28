@@ -117,6 +117,7 @@ const SidebarItem = React.forwardRef<
   return (
     <button
       type='button'
+      aria-current={value && selectedValue === value ? 'page' : undefined}
       {...props}
       ref={ref}
       className={cn(

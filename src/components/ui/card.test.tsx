@@ -3,7 +3,13 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
 import { CardHeader, CardImage } from './card';
-import { PageWideCardContainer, PageWideCardContent, PageWideCardHeader } from './card-page-wide';
+import {
+  PageWideCardContainer,
+  PageWideCardContent,
+  PageWideCardHeader,
+  PageWideCardImage,
+} from './card-page-wide';
+import { ResourceCardImage } from './resource-card';
 
 test('CardImage puts className on the wrapper and everything else on the img', async () => {
   const ref = createRef<HTMLImageElement>();
@@ -47,4 +53,16 @@ test('parts that do not use border, size or imageWidth do not accept them', () =
     <PageWideCardContainer key='container' border />,
   ];
   expect(elements).toHaveLength(4);
+});
+
+test.each([
+  ['CardImage', (alt?: string) => <CardImage src='/a.png' alt={alt} />],
+  ['PageWideCardImage', (alt?: string) => <PageWideCardImage src='/a.png' alt={alt} />],
+  ['ResourceCardImage', (alt?: string) => <ResourceCardImage imageSrc='/a.png' imageAlt={alt} />],
+])('%s is decorative unless it gets an alt text', (_name, element) => {
+  const { rerender } = render(element());
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(screen.getByRole('presentation')).toBeTruthy();
+  rerender(element('A cat'));
+  expect(screen.getByRole('img', { name: 'A cat' })).toBeTruthy();
 });

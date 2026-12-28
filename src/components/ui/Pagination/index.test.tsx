@@ -88,3 +88,14 @@ test('a parent that updates page moves one page per click', async () => {
   await userEvent.click(screen.getByText('5'));
   expect(getActive()).toBe('5');
 });
+
+test('only the current page has aria-current', async () => {
+  render(<Pagination {...props} total={30} />);
+  expect(screen.getAllByRole('button', { current: 'page' })).toEqual([
+    screen.getByRole('button', { name: '1' }),
+  ]);
+  await userEvent.click(screen.getByRole('button', { name: '2' }));
+  expect(screen.getAllByRole('button', { current: 'page' })).toEqual([
+    screen.getByRole('button', { name: '2' }),
+  ]);
+});

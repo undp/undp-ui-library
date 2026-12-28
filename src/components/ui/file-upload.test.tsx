@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { FileUpload } from './file-upload';
@@ -116,4 +117,48 @@ test('still works where DataTransfer does not exist', () => {
   pick(a);
   expect(onFileChange).toHaveBeenCalledWith([a]);
   expect(screen.getByText('a.txt')).toBeTruthy();
+});
+
+test('each remove button names its file', () => {
+  const { rerender } = render(<FileUpload defaultFiles={[a, b]}>Upload</FileUpload>);
+  expect(screen.getByRole('button', { name: 'Remove a.txt' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Remove b.txt' })).toBeTruthy();
+
+  rerender(
+    <FileUpload defaultFiles={[a, b]} removeButtonLabel={(fileName) => `Supprimer ${fileName}`}>
+      Upload
+    </FileUpload>,
+  );
+  expect(screen.getByRole('button', { name: 'Supprimer a.txt' })).toBeTruthy();
+});
+
+// jsdom has no Tailwind CSS, so this adds the only rule that matters for reaching the input.
+test('the input can be reached with the keyboard', async () => {
+  const style = document.head.appendChild(document.createElement('style'));
+  style.textContent = '.hidden { display: none; }';
+  render(<FileUpload>Upload</FileUpload>);
+  await userEvent.tab();
+  expect(document.activeElement).toBe(input());
+  style.remove();
+});
+
+test('clicking the area opens the picker once and does not move the focus', async () => {
+  const onLinkClick = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+  render(
+    <FileUpload>
+      Upload
+      <a href='/terms' onClick={onLinkClick}>
+        Terms
+      </a>
+    </FileUpload>,
+  );
+  const fileInput = screen.getByLabelText<HTMLInputElement>(/Upload/);
+  const click = vi.spyOn(fileInput, 'click');
+  await userEvent.click(screen.getByText('Upload'));
+  expect(click).toHaveBeenCalledTimes(1);
+  expect(document.activeElement).not.toBe(fileInput);
+
+  await userEvent.click(screen.getByRole('link'));
+  expect(onLinkClick).toHaveBeenCalledTimes(1);
+  expect(click).toHaveBeenCalledTimes(1);
 });

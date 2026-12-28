@@ -50,3 +50,14 @@ test('an item calls its own onClick, selects itself and does not submit a form',
   expect(onSubmit).not.toHaveBeenCalled();
   expect(onClick).toHaveBeenCalledTimes(1);
 });
+
+test('only the active item has aria-current', async () => {
+  setup({});
+  expect(screen.getAllByRole('button', { current: 'page' })).toEqual([
+    screen.getByRole('button', { name: 'A' }),
+  ]);
+  await userEvent.click(screen.getByRole('button', { name: 'B' }));
+  expect(screen.getAllByRole('button', { current: 'page' })).toEqual([
+    screen.getByRole('button', { name: 'B' }),
+  ]);
+});

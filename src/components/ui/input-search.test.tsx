@@ -96,3 +96,10 @@ test('Enter in a form calls onSearch once', async () => {
   await userEvent.type(screen.getByRole('textbox'), '{Enter}');
   expect(onSearch.mock.calls).toEqual([['abc']]);
 });
+
+test('the search button has a name', () => {
+  const { rerender } = render(<Search />);
+  expect(screen.getByRole('button', { name: 'Search' })).toBeTruthy();
+  rerender(<Search buttonChildren='Go' />);
+  expect(screen.getByRole('button', { name: 'Go' })).toBeTruthy();
+});

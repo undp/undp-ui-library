@@ -1,7 +1,6 @@
 import { X } from 'lucide-react';
 import { VisuallyHidden } from 'radix-ui';
-import React from 'react';
-
+import type { ReactNode } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -15,8 +14,8 @@ import { cn } from '@/lib/utils';
 function Modal(props: {
   title?: string;
   description?: string;
-  children?: React.ReactNode;
-  footer?: React.ReactNode;
+  children?: ReactNode;
+  footer?: ReactNode;
   open?: boolean;
   onClose?: () => void;
   className?: string;
@@ -44,8 +43,6 @@ function Modal(props: {
     showCloseButton = true,
     inPortal = false,
   } = props;
-  const descriptionId = React.useId();
-  const titleId = React.useId();
   return (
     <Dialog
       open={open}
@@ -64,12 +61,11 @@ function Modal(props: {
           className,
         )}
         overlayClassName={overlayClassName}
-        aria-describedby={description ? descriptionId : undefined}
-        aria-labelledby={title ? titleId : undefined}
       >
         {showCloseButton && (
           <button
             type='button'
+            aria-label='Close'
             onClick={() => {
               onClose?.();
             }}
@@ -82,24 +78,20 @@ function Modal(props: {
           </button>
         )}
 
-        {title || description ? (
-          <DialogHeader>
-            {title && (
-              <DialogTitle id={titleId} className={titleClassName}>
-                {title}
-              </DialogTitle>
-            )}
-            {description && (
-              <DialogDescription className={descriptionClassName} id={descriptionId}>
-                {description}
-              </DialogDescription>
-            )}
-          </DialogHeader>
-        ) : (
+        {!title && (
           <VisuallyHidden.Root>
-            <DialogTitle>This a modal</DialogTitle>
+            <DialogTitle>Dialog</DialogTitle>
           </VisuallyHidden.Root>
         )}
+
+        {title || description ? (
+          <DialogHeader>
+            {title && <DialogTitle className={titleClassName}>{title}</DialogTitle>}
+            {description && (
+              <DialogDescription className={descriptionClassName}>{description}</DialogDescription>
+            )}
+          </DialogHeader>
+        ) : null}
 
         {children}
 

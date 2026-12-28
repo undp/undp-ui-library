@@ -96,6 +96,8 @@ function HeaderMainNavUnit({
       <div {...props} className={cn('flex grow justify-end gap-8 md:hidden', className)}>
         <button
           type='button'
+          aria-label='Menu'
+          aria-expanded={showMenu}
           onClick={() => {
             setShowMenu(!showMenu);
           }}
