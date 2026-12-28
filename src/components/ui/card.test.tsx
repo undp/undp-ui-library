@@ -1,0 +1,50 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
+import { expect, test, vi } from 'vitest';
+import { CardHeader, CardImage } from './card';
+import { PageWideCardContainer, PageWideCardContent, PageWideCardHeader } from './card-page-wide';
+
+test('CardImage puts className on the wrapper and everything else on the img', async () => {
+  const ref = createRef<HTMLImageElement>();
+  const onClick = vi.fn();
+  const { container } = render(
+    <CardImage
+      ref={ref}
+      src='/a.png'
+      alt='A cat'
+      id='cat'
+      className='my-wrapper'
+      imageClassNames='my-image'
+      onClick={onClick}
+    />,
+  );
+  const wrapper = container.firstElementChild as HTMLElement;
+  const image = screen.getByAltText('A cat');
+  expect([...wrapper.attributes].map((attribute) => attribute.name)).toEqual(['class']);
+  expect(wrapper.classList.contains('my-wrapper')).toBe(true);
+  expect(image.tagName).toBe('IMG');
+  expect(image.id).toBe('cat');
+  expect(image.getAttribute('src')).toBe('/a.png');
+  expect(image.classList.contains('my-image')).toBe(true);
+  expect(image.classList.contains('my-wrapper')).toBe(false);
+  expect(ref.current).toBe(image);
+
+  await userEvent.click(image);
+  expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+// Checked by tsc: an unused @ts-expect-error is a type error.
+test('parts that do not use border, size or imageWidth do not accept them', () => {
+  const elements = [
+    // @ts-expect-error size is not used by CardHeader
+    <CardHeader key='header' size='sm' />,
+    // @ts-expect-error imageWidth is not used by PageWideCardContent
+    <PageWideCardContent key='content' imageWidth='sm' />,
+    // @ts-expect-error imageWidth is not used by PageWideCardHeader
+    <PageWideCardHeader key='wide-header' imageWidth='sm' />,
+    // @ts-expect-error border is not used by PageWideCardContainer
+    <PageWideCardContainer key='container' border />,
+  ];
+  expect(elements).toHaveLength(4);
+});

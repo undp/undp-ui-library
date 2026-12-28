@@ -112,19 +112,23 @@ const Switch = React.forwardRef<
       onCheckedChange,
       color,
       size = 'normal',
+      defaultChecked = false,
+      checked,
       ...props
     },
     ref,
   ) => {
-    const [value, setValue] = useState(props.defaultChecked || false);
+    const [internalValue, setInternalValue] = useState(defaultChecked);
+    const value = checked ?? internalValue;
     return (
       <div className='flex items-center gap-2'>
         <SwitchPrimitives.Root
           {...props}
+          checked={value}
           className={cn(switchVariants({ color, size }), className)}
           ref={ref}
           onCheckedChange={(d) => {
-            setValue(d);
+            setInternalValue(d);
             onCheckedChange?.(d);
           }}
         >

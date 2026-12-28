@@ -59,7 +59,13 @@ export function DatePicker({
     };
     placeHolder?: string;
   }) {
-  const [date, setDate] = React.useState<Date>();
+  const [date, setDate] = React.useState(selected);
+  const [prevSelected, setPrevSelected] = React.useState(selected);
+  // When the parent changes `selected`, follow it. This is what makes clearing work.
+  if (selected !== prevSelected) {
+    setPrevSelected(selected);
+    setDate(selected);
+  }
   const [open, setOpen] = React.useState(false);
   const displayDate = selected ?? date;
   return (

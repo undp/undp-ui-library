@@ -38,7 +38,7 @@ const PageWideCard = React.forwardRef<HTMLDivElement, CardProps>(
 );
 PageWideCard.displayName = 'PageWideCard';
 
-const PageWideCardContent = React.forwardRef<HTMLDivElement, CardProps>(
+const PageWideCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
@@ -49,16 +49,17 @@ const PageWideCardContent = React.forwardRef<HTMLDivElement, CardProps>(
 );
 PageWideCardContent.displayName = 'PageWideCardContent';
 
-const PageWideCardHeader = React.forwardRef<HTMLDivElement, CardProps>(({ ...props }, ref) => (
-  <div ref={ref} {...props} />
-));
+const PageWideCardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ ...props }, ref) => <div ref={ref} {...props} />,
+);
 PageWideCardHeader.displayName = 'PageWideCardHeader';
 
-const PageWideCardContainer = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} {...props} className={cn('flex flex-row items-stretch gap-6', className)} />
-  ),
-);
+const PageWideCardContainer = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div ref={ref} {...props} className={cn('flex flex-row items-stretch gap-6', className)} />
+));
 PageWideCardContainer.displayName = 'PageWideCardContainer';
 
 const PageWideCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(

@@ -109,9 +109,9 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
 );
 Card.displayName = 'Card';
 
-const CardHeader = React.forwardRef<HTMLDivElement, CardProps>(({ ...props }, ref) => (
-  <div ref={ref} {...props} />
-));
+const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ ...props }, ref) => <div ref={ref} {...props} />,
+);
 CardHeader.displayName = 'CardHeader';
 
 const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -182,15 +182,15 @@ const CardImage = React.forwardRef<
     imageClassNames?: string;
   }
 >(({ className, hoverColor = true, imageClassNames, ...props }, ref) => (
-  <div ref={ref} className={cn(`relative box-border w-full`, className)} {...props}>
+  <div className={cn(`relative box-border w-full`, className)}>
     <img
-      ref={ref}
       alt='card'
       {...props}
+      ref={ref}
       className={cn('h-64 w-full object-cover', imageClassNames)}
     />
     {hoverColor ? (
-      <div className='absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />
+      <div className='pointer-events-none absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />
     ) : null}
   </div>
 ));

@@ -1,4 +1,4 @@
-import { isAfter, isBefore, isSameDay } from 'date-fns';
+import { isAfter, isBefore, isSameDay, max, min } from 'date-fns';
 import { ArrowRight } from 'lucide-react';
 import { useState } from 'react';
 import type { Matcher } from 'react-day-picker';
@@ -35,13 +35,15 @@ export function DateTimeRangePicker({
 
   const startDateValue = startDate ?? defaultValue?.startDate;
   const endDateValue = endDate ?? defaultValue?.endDate;
+  const disabledDays = disabled === undefined ? [] : [disabled].flat();
 
   return (
     <div className='flex w-full items-center gap-2'>
       <DateTimePicker
-        onValueChange={(value: Date | undefined) => {
-          setStartDate(value);
-          onValueChange?.({ startDate: value ?? defaultValue?.startDate, endDate: endDateValue });
+        onValueChange={(value) => {
+          const nextStart = value && endDateValue ? min([value, endDateValue]) : value;
+          setStartDate(nextStart);
+          onValueChange?.({ startDate: nextStart, endDate: endDateValue });
         }}
         placeHolder='Start date and time'
         rounded={rounded}
@@ -50,31 +52,22 @@ export function DateTimeRangePicker({
         inputSize={inputSize}
         classNames={classNames}
         selected={startDateValue}
-        disabled={(date: Date) => {
-          const isAfterEndDate = endDateValue ? isAfter(date, endDateValue) : false;
-
-          if (typeof disabled === 'function') {
-            return disabled(date) || isAfterEndDate;
-          }
-
-          if (Array.isArray(disabled)) {
-            return (
-              disabled.some((matcher) => (typeof matcher === 'function' ? matcher(date) : false)) ||
-              isAfterEndDate
-            );
-          }
-
-          return isAfterEndDate;
-        }}
+        disabled={[
+          ...disabledDays,
+          (date: Date) => (endDateValue ? isAfter(date, endDateValue) : false),
+        ]}
         disabledHours={
-          endDateValue && endDateValue?.getDate() === startDateValue?.getDate()
+          startDateValue && endDateValue && isSameDay(startDateValue, endDateValue)
             ? Array.from({ length: 24 }, (_, i) => i).filter(
                 (hour) => hour > endDateValue.getHours(),
               )
             : []
         }
         disabledMinutes={
-          endDateValue && endDateValue?.getDate() === startDateValue?.getDate()
+          startDateValue &&
+          endDateValue &&
+          isSameDay(startDateValue, endDateValue) &&
+          startDateValue.getHours() === endDateValue.getHours()
             ? Array.from({ length: 60 }, (_, i) => i).filter(
                 (minute) => minute > endDateValue.getMinutes(),
               )
@@ -85,9 +78,10 @@ export function DateTimeRangePicker({
         <ArrowRight size={16} />
       </div>
       <DateTimePicker
-        onValueChange={(value: Date | undefined) => {
-          setEndDate(value);
-          onValueChange?.({ startDate: startDateValue, endDate: value ?? defaultValue?.endDate });
+        onValueChange={(value) => {
+          const nextEnd = value && startDateValue ? max([value, startDateValue]) : value;
+          setEndDate(nextEnd);
+          onValueChange?.({ startDate: startDateValue, endDate: nextEnd });
         }}
         placeHolder='End date and time'
         rounded={rounded}
@@ -96,24 +90,13 @@ export function DateTimeRangePicker({
         inputSize={inputSize}
         classNames={classNames}
         selected={endDateValue}
-        disabled={(date: Date) => {
-          const isBeforeStartDate = startDateValue
-            ? isBefore(date, startDateValue) && !isSameDay(date, startDateValue)
-            : false;
-
-          if (typeof disabled === 'function') {
-            return disabled(date) || isBeforeStartDate;
-          }
-
-          if (Array.isArray(disabled)) {
-            return (
-              disabled.some((matcher) => (typeof matcher === 'function' ? matcher(date) : false)) ||
-              isBeforeStartDate
-            );
-          }
-
-          return isBeforeStartDate;
-        }}
+        disabled={[
+          ...disabledDays,
+          (date: Date) =>
+            startDateValue
+              ? isBefore(date, startDateValue) && !isSameDay(date, startDateValue)
+              : false,
+        ]}
         disabledHours={
           startDateValue && endDateValue && isSameDay(startDateValue, endDateValue)
             ? Array.from({ length: 24 }, (_, i) => i).filter(

@@ -64,9 +64,6 @@ function Modal(props: {
           className,
         )}
         overlayClassName={overlayClassName}
-        onOpenChange={(state) => {
-          if (!state) onClose?.();
-        }}
         aria-describedby={description ? descriptionId : undefined}
         aria-labelledby={title ? titleId : undefined}
       >

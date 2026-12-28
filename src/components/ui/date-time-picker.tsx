@@ -68,10 +68,21 @@ export function DateTimePicker({
     disabled?: Matcher | Matcher[];
     placeHolder?: string;
   }) {
-  const [date, setDate] = useState<Date>();
-  const [hour, setHour] = useState(0);
-  const [minute, setMinute] = useState(0);
+  const [date, setDate] = useState(selected);
+  const [prevSelected, setPrevSelected] = useState(selected);
+  if (selected !== prevSelected) {
+    setPrevSelected(selected);
+    setDate(selected);
+  }
   const displayDate = selected ?? date;
+  const hour = displayDate?.getHours() ?? 0;
+  const minute = displayDate?.getMinutes() ?? 0;
+  const updateDate = (day: Date, nextHour: number, nextMinute: number) => {
+    const nextDate = new Date(day);
+    nextDate.setHours(nextHour, nextMinute, 0, 0);
+    setDate(nextDate);
+    onValueChange?.(nextDate);
+  };
   return (
     <Popover>
       <PopoverTrigger
@@ -96,18 +107,12 @@ export function DateTimePicker({
         <div className='flex items-stretch gap-0'>
           <Calendar
             mode='single'
+            defaultMonth={displayDate}
             selected={displayDate}
             onSelect={(selectedDate, triggerDate, modifiers, event) => {
               if (!selectedDate) return;
-              const newDate = new Date(selectedDate);
-              const currentHour = date?.getHours() ?? hour;
-              const currentMinute = date?.getMinutes() ?? minute;
-              newDate.setHours(currentHour, currentMinute);
-              setHour(currentHour);
-              setMinute(currentMinute);
-              setDate(newDate);
               onSelect?.(selectedDate, triggerDate, modifiers, event);
-              onValueChange?.(newDate);
+              updateDate(selectedDate, hour, minute);
             }}
             disabled={disabled}
             {...props}
@@ -133,13 +138,7 @@ export function DateTimePicker({
                         i === hour &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      onClick={() => {
-                        setHour(i);
-                        const updated = new Date(displayDate ?? new Date());
-                        updated.setHours(i);
-                        setDate(updated);
-                        onValueChange?.(updated);
-                      }}
+                      onClick={() => updateDate(displayDate ?? new Date(), i, minute)}
                       disabled={disabledHours.includes(i)}
                     >
                       {String(i).padStart(2, '0')}
@@ -160,13 +159,7 @@ export function DateTimePicker({
                         i === minute &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      onClick={() => {
-                        setMinute(i);
-                        const updated = new Date(displayDate ?? new Date());
-                        updated.setMinutes(i);
-                        setDate(updated);
-                        onValueChange?.(updated);
-                      }}
+                      onClick={() => updateDate(displayDate ?? new Date(), hour, i)}
                       disabled={disabledMinutes.includes(i)}
                     >
                       {String(i).padStart(2, '0')}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import {
   PaginationContent,
@@ -11,21 +11,26 @@ import {
 } from './pagination';
 
 const getPageNumbers = (currentPageNo: number, totalPages: number) => {
-  const pages: (number | 'ellipsis')[] = [];
+  const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [];
 
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
-  // Always show first page
   pages.push(1);
 
   if (currentPageNo <= 3) {
-    pages.push(2, 3, 4, 'ellipsis');
+    pages.push(2, 3, 4, 'ellipsis-end');
   } else if (currentPageNo >= totalPages - 2) {
-    pages.push('ellipsis', totalPages - 3, totalPages - 2, totalPages - 1);
+    pages.push('ellipsis-start', totalPages - 3, totalPages - 2, totalPages - 1);
   } else {
-    pages.push('ellipsis', currentPageNo - 1, currentPageNo, currentPageNo + 1, 'ellipsis');
+    pages.push(
+      'ellipsis-start',
+      currentPageNo - 1,
+      currentPageNo,
+      currentPageNo + 1,
+      'ellipsis-end',
+    );
   }
 
   // Always show last page
@@ -36,6 +41,8 @@ const getPageNumbers = (currentPageNo: number, totalPages: number) => {
 
 function Pagination(props: {
   defaultPage?: number;
+  /** Controlled current page. Update it in `onChange`. */
+  page?: number;
   total: number;
   pageSize: number;
   onChange: (page: number) => void;
@@ -48,16 +55,24 @@ function Pagination(props: {
     active?: string;
   };
 }) {
-  const { defaultPage = 1, total, pageSize, onChange, className, classNames } = props;
+  const {
+    defaultPage = 1,
+    page: controlledPage,
+    total,
+    pageSize,
+    onChange,
+    className,
+    classNames,
+  } = props;
   const totalPages = Math.ceil(total / pageSize);
-  const [currentPage, setCurrentPage] = useState(defaultPage);
-  const [pageNumbers, setPageNumbers] = useState<(number | 'ellipsis')[]>(
-    getPageNumbers(defaultPage, totalPages),
-  );
+  const [internalPage, setInternalPage] = useState(defaultPage);
+  const currentPage = Math.max(1, Math.min(controlledPage ?? internalPage, totalPages));
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
+  const goToPage = (nextPage: number) => {
+    setInternalPage(nextPage);
+    onChange(nextPage);
+  };
 
-  useEffect(() => {
-    setPageNumbers(getPageNumbers(currentPage, totalPages));
-  }, [currentPage, totalPages]);
   return (
     <PaginationUnit className={cn('select-none', className, classNames?.control)}>
       <PaginationContent>
@@ -65,8 +80,7 @@ function Pagination(props: {
           <PaginationPrevious
             onClick={() => {
               if (currentPage > 1) {
-                onChange(currentPage - 1);
-                setCurrentPage(currentPage - 1);
+                goToPage(currentPage - 1);
               }
             }}
             className={cn(
@@ -79,14 +93,11 @@ function Pagination(props: {
 
         {pageNumbers.map((page) => (
           <PaginationItem key={page}>
-            {page === 'ellipsis' ? (
+            {typeof page !== 'number' ? (
               <PaginationEllipsis className={classNames?.ellipsis} />
             ) : (
               <PaginationLink
-                onClick={() => {
-                  setCurrentPage(page);
-                  onChange(page);
-                }}
+                onClick={() => goToPage(page)}
                 className={cn(
                   'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-surface-hover',
                   classNames?.list,
@@ -106,8 +117,7 @@ function Pagination(props: {
           <PaginationNext
             onClick={() => {
               if (currentPage < totalPages) {
-                onChange(currentPage + 1);
-                setCurrentPage(currentPage + 1);
+                goToPage(currentPage + 1);
               }
             }}
             className={cn(

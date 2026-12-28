@@ -77,12 +77,85 @@ test('shows defaultValue and includes it when only the start changes', async () 
   expect(screen.getByText('Mar 25, 2026 18:30')).toBeTruthy();
   await userEvent.click(screen.getByText('Mar 3, 2026 10:00'));
   await clickDay(march(10));
-  expect(onChange.mock.calls).toEqual([[{ startDate: march(10), endDate: march(25, 18, 30) }]]);
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(10, 10), endDate: march(25, 18, 30) }]]);
 });
 
 test('includes defaultValue when only the end changes', async () => {
   const { onChange } = setup({ startDate: march(3, 10), endDate: march(25, 18, 30) });
   await userEvent.click(screen.getByText('Mar 25, 2026 18:30'));
   await clickDay(march(20));
-  expect(onChange.mock.calls).toEqual([[{ startDate: march(3, 10), endDate: march(20) }]]);
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(3, 10), endDate: march(20, 18, 30) }]]);
+});
+
+const isDisabled = (column: 'HH' | 'MM', value: string) => {
+  const list = screen.getByText(column).parentElement as HTMLElement;
+  return (within(list).getByText(value) as HTMLButtonElement).disabled;
+};
+
+test('the start time is not limited by an end on the same day of another month', async () => {
+  setup({ startDate: march(10, 8), endDate: new Date(2026, 3, 10, 12, 30) });
+  await userEvent.click(screen.getByText('Mar 10, 2026 08:00'));
+  expect(isDisabled('HH', '20')).toBe(false);
+  expect(isDisabled('MM', '45')).toBe(false);
+});
+
+test('the start minutes are only limited in the same hour as the end', async () => {
+  setup({ startDate: march(10, 8), endDate: march(10, 12, 30) });
+  await userEvent.click(screen.getByText('Mar 10, 2026 08:00'));
+  expect(isDisabled('HH', '13')).toBe(true);
+  expect(isDisabled('HH', '12')).toBe(false);
+  expect(isDisabled('MM', '45')).toBe(false);
+
+  await clickHour('12');
+  expect(isDisabled('MM', '45')).toBe(true);
+  expect(isDisabled('MM', '30')).toBe(false);
+});
+
+test('a start day that would put the start after the end uses the end instead', async () => {
+  const { onChange } = setup({ startDate: march(5, 15), endDate: march(10, 9) });
+  await userEvent.click(screen.getByText('Mar 5, 2026 15:00'));
+  await clickDay(march(10));
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(10, 9), endDate: march(10, 9) }]]);
+});
+
+test('a start hour that would put the start after the end uses the end instead', async () => {
+  const { onChange } = setup({ startDate: march(10, 8, 45), endDate: march(10, 9, 30) });
+  await userEvent.click(screen.getByText('Mar 10, 2026 08:45'));
+  await clickHour('09');
+  expect(onChange.mock.calls).toEqual([
+    [{ startDate: march(10, 9, 30), endDate: march(10, 9, 30) }],
+  ]);
+});
+
+test('an end day that would put the end before the start uses the start instead', async () => {
+  const { onChange } = setup({ startDate: march(5, 15) });
+  await userEvent.click(screen.getByText('End date and time'));
+  await clickDay(march(5));
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(5, 15), endDate: march(5, 15) }]]);
+});
+
+test.each([
+  ['an object', { before: march(8) }],
+  ['an array of objects', [{ before: march(8) }]],
+  ['a function', (date: Date) => date < march(8)],
+])('disabled accepts %s in both pickers', async (_name, disabled) => {
+  const isDayDisabled = (date: Date) =>
+    document.querySelector<HTMLButtonElement>(`button[data-day="${date.toLocaleDateString()}"]`)
+      ?.disabled;
+  render(
+    <DateTimeRangePicker
+      disabled={disabled}
+      defaultValue={{ startDate: march(9), endDate: march(20) }}
+    />,
+  );
+  await userEvent.click(screen.getByText('Mar 9, 2026 00:00'));
+  expect(isDayDisabled(march(7))).toBe(true);
+  expect(isDayDisabled(march(12))).toBe(false);
+  expect(isDayDisabled(march(21))).toBe(true);
+
+  await userEvent.keyboard('{Escape}');
+  await userEvent.click(screen.getByText('Mar 20, 2026 00:00'));
+  expect(isDayDisabled(march(7))).toBe(true);
+  expect(isDayDisabled(march(12))).toBe(false);
+  expect(isDayDisabled(march(21))).toBe(false);
 });
