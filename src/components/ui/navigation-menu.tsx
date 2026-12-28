@@ -99,11 +99,11 @@ function NavigationMenuViewport({
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
   return (
-    <div className={cn('absolute top-full left-0 isolate z-50 flex justify-center')}>
+    <div className='absolute top-full left-0 isolate z-50 flex justify-center'>
       <NavigationMenuPrimitive.Viewport
         data-slot='navigation-menu-viewport'
         className={cn(
-          'data-open:zoom-in-90 data-closed:zoom-out-90 relative mt-0 h-(--radix-navigation-menu-viewport-height) w-full origin-top-center overflow-hidden rounded-base bg-surface text-content-primary shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] duration-100 data-closed:animate-out data-open:animate-in md:w-(--radix-navigation-menu-viewport-width)',
+          'data-open:zoom-in-90 data-closed:zoom-out-90 relative mt-0 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-base bg-surface text-content-primary shadow-[0_3px_6px_0_rgba(0,0,0,0.16)] duration-100 data-closed:animate-out data-open:animate-in md:w-(--radix-navigation-menu-viewport-width)',
           className,
         )}
         {...props}

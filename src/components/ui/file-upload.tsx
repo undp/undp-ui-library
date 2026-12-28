@@ -101,7 +101,7 @@ function FileUpload({
       {files.length > 0 ? (
         <>
           <Label>File(s) uploaded</Label>
-          <div className='justify-left mt-1 flex w-full flex-wrap gap-2.5'>
+          <div className='mt-1 flex w-full flex-wrap justify-start gap-2.5'>
             {files?.map((file) => (
               <Badge
                 key={`${file.name}-${file.lastModified}`}

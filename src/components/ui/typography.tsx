@@ -31,7 +31,7 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
       extrabold: 'font-extrabold',
     },
     decoration: {
-      normal: 'normal',
+      normal: '',
       italic: 'italic',
       underline: 'underline',
       'line-through': 'line-through',
@@ -511,7 +511,7 @@ const Blockquote = React.forwardRef<
 ));
 
 const linkVariant = cva(
-  'undp-link light font-inherit text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
+  'undp-link text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
   {
     variants: {
       variant: {

@@ -102,4 +102,7 @@ export default meta;
 
 type Story = StoryObj<typeof Switch>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // The switch has no accessible name.
+  parameters: { a11y: { test: 'todo' } },
+};

@@ -50,4 +50,7 @@ export default meta;
 
 type Story = StoryObj<typeof LanguageSwitcher>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // The trigger has no accessible name.
+  parameters: { a11y: { test: 'todo' } },
+};

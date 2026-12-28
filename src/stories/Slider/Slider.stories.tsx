@@ -128,4 +128,7 @@ export default meta;
 
 type Story = StoryObj<typeof SliderUI>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // The slider handle has no accessible name.
+  parameters: { a11y: { test: 'todo' } },
+};

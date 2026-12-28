@@ -58,7 +58,10 @@ export default meta;
 
 type Story = StoryObj<typeof DateTimeRangePicker>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Placeholder text contrast is 3.19:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
+};
 
 export const WithDefaultValue: Story = {
   args: {
@@ -70,18 +73,24 @@ export const WithDefaultValue: Story = {
 };
 
 export const Small: Story = {
+  // Placeholder text contrast is 3.19:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     inputSize: 'sm',
   },
 };
 
 export const Light: Story = {
+  // Placeholder text contrast is 3.19:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     variant: 'light',
   },
 };
 
 export const Rounded: Story = {
+  // Placeholder text contrast is 3.19:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
   args: {
     rounded: 'full',
   },

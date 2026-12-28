@@ -143,7 +143,7 @@ function FeatureShowcaseCard(props: {
                   <button
                     type='button'
                     key={d.section}
-                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === d.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-base font-bold`}
+                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === d.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-bold text-base`}
                     onClick={() =>
                       emblaApi?.scrollTo(items.findIndex((el) => el.section === d.section))
                     }

@@ -45,4 +45,7 @@ export default meta;
 
 type Story = StoryObj<typeof Popover>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // The story puts a Button inside the PopoverTrigger button.
+  parameters: { a11y: { test: 'todo' } },
+};

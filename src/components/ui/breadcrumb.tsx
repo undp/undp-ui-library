@@ -39,44 +39,42 @@ const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWitho
 );
 BreadcrumbItem.displayName = 'BreadcrumbItem';
 
-const BreadcrumbLink = React.forwardRef<
-  HTMLAnchorElement,
-  React.ComponentPropsWithoutRef<'a'>
->(({ className, ...props }, ref) => {
-  const context = React.useContext(BreadcrumbContext);
-  const Comp = 'a';
+const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<'a'>>(
+  ({ className, ...props }, ref) => {
+    const context = React.useContext(BreadcrumbContext);
+    const Comp = 'a';
 
-  const combinedClasses = cn(
-    'transition-all',
-    context?.variant === 'reverse'
-      ? 'text-content-reverse hover:opacity-80'
-      : 'text-primary hover:text-primary-hover',
-    className,
-  );
+    const combinedClasses = cn(
+      'transition-all',
+      context?.variant === 'reverse'
+        ? 'text-content-reverse hover:opacity-80'
+        : 'text-primary hover:text-primary-hover',
+      className,
+    );
 
-  return <Comp ref={ref} className={combinedClasses} {...props} />;
-});
+    return <Comp ref={ref} className={combinedClasses} {...props} />;
+  },
+);
 BreadcrumbLink.displayName = 'BreadcrumbLink';
 
-const BreadcrumbPage = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<'span'>
->(({ className, ...props }, ref) => {
-  const context = React.useContext(BreadcrumbContext);
-  return (
-    <span
-      {...props}
-      ref={ref}
-      aria-disabled='true'
-      aria-current='page'
-      className={cn(
-        'text-xs',
-        context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',
-        className,
-      )}
-    />
-  );
-});
+const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
+  ({ className, ...props }, ref) => {
+    const context = React.useContext(BreadcrumbContext);
+    return (
+      <span
+        {...props}
+        ref={ref}
+        aria-disabled='true'
+        aria-current='page'
+        className={cn(
+          'text-xs',
+          context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',
+          className,
+        )}
+      />
+    );
+  },
+);
 BreadcrumbPage.displayName = 'BreadcrumbPage';
 
 function BreadcrumbSeparator() {
@@ -95,11 +93,8 @@ function BreadcrumbSeparator() {
 }
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
 
-function BreadcrumbEllipsis({
-  className,
-  ...props
-}: React.ComponentProps<'span'>) {
-    const context = React.useContext(BreadcrumbContext);
+function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
+  const context = React.useContext(BreadcrumbContext);
   return (
     <span
       {...props}

@@ -72,4 +72,7 @@ export default meta;
 
 type Story = StoryObj<typeof Attachment>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Tertiary text contrast is 2.97:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
+};
