@@ -26,7 +26,7 @@ const pageSectionVariants = cva(
         primary: 'bg-primary text-content-reverse',
         secondary: 'bg-secondary text-content-reverse',
         tertiary: 'bg-tertiary text-content-reverse',
-        quaternary: 'bg-quaternary text-content-reverse',
+        quaternary: 'bg-quaternary text-content-primary',
       } satisfies Record<
         | 'transparent'
         | 'background-soft'

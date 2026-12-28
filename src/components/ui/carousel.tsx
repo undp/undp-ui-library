@@ -1,6 +1,9 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: For carousel makes sense that outer div is not button but a div */
+/** biome-ignore-all lint/a11y/noNoninteractiveTabindex: The carousel needs focus so the arrow keys work */
+/** biome-ignore-all lint/a11y/useSemanticElements: The ref type is a div */
 import { cva, type VariantProps } from 'class-variance-authority';
 import useEmblaCarousel from 'embla-carousel-react';
+import { Direction } from 'radix-ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +20,8 @@ interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   ({ className, showScroll = true, children, ...props }, ref) => {
     const [scrollProgress, setScrollProgress] = useState(0);
-    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start' });
+    const direction = Direction.useDirection();
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start', direction });
     const [cursor, setCursor] = React.useState(
       'url(https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/arrow-right.svg)',
     );
@@ -45,25 +49,34 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       <>
         <div
           ref={emblaRef}
-          className={cn('mr-auto mb-0 ml-auto flex w-full overflow-x-hidden', className)}
+          role='region'
+          aria-roledescription='carousel'
+          aria-label='Carousel'
+          tabIndex={0}
+          className={cn(
+            'mr-auto mb-0 ml-auto flex w-full overflow-x-hidden focus-visible:outline-2 focus-visible:outline-foreground',
+            className,
+          )}
           {...props}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              emblaApi?.scrollNext();
-            }
-            if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              emblaApi?.scrollPrev();
-            }
+            props.onKeyDown?.(e);
+            if (e.target !== e.currentTarget) return;
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            e.preventDefault();
+            if ((e.key === 'ArrowRight') === (direction === 'ltr')) emblaApi?.scrollNext();
+            else emblaApi?.scrollPrev();
           }}
           onClick={(e) => {
+            props.onClick?.(e);
             if (!emblaApi) return;
             if ((e.target as HTMLElement).closest(INTERACTIVE)) return;
-            if (isRightHalf(e)) emblaApi.scrollNext();
+            if (isRightHalf(e) === (direction === 'ltr')) emblaApi.scrollNext();
             else emblaApi.scrollPrev();
           }}
-          onMouseMove={(e) => setCursor(isRightHalf(e) ? ARROW_RIGHT : ARROW_LEFT)}
+          onMouseMove={(e) => {
+            props.onMouseMove?.(e);
+            setCursor(isRightHalf(e) ? ARROW_RIGHT : ARROW_LEFT);
+          }}
         >
           <div
             ref={ref}
