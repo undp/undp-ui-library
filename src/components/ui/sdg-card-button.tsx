@@ -20,6 +20,7 @@ const SDGCardButton = React.forwardRef<
   return (
     <div className='@container w-full'>
       <Comp
+        type='button'
         {...props}
         ref={ref}
         style={{

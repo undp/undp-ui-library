@@ -74,20 +74,20 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
   },
 });
 
-export function Spinner({
-  size,
-  color,
-  show = true,
-  children,
-  className,
-}: VariantProps<typeof loaderVariants> & {
+interface SpinnerProps
+  extends Omit<React.ComponentProps<'span'>, 'color'>,
+    VariantProps<typeof loaderVariants> {
   show?: boolean;
-  className?: string;
-  children?: React.ReactNode;
-}) {
+}
+
+export function Spinner({ size, color, show = true, children, className, ...props }: SpinnerProps) {
   return (
-    <span className={cn('flex-col items-center justify-center', show ? 'flex' : 'hidden')}>
-      <div className={cn(loaderVariants({ color, size }), className)} />
+    <span
+      role='status'
+      {...props}
+      className={cn('flex-col items-center justify-center', show ? 'flex' : 'hidden')}
+    >
+      <span className={cn(loaderVariants({ color, size }), className)} />
       {children}
     </span>
   );
