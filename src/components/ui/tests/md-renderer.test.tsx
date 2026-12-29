@@ -52,3 +52,93 @@ test('separate renderers keep their own classes', () => {
   expect(screen.getByText('One').classList.contains('p-one')).toBe(true);
   expect(screen.getByText('Two').classList.contains('p-one')).toBe(false);
 });
+
+const EVERY_ELEMENT = `# One
+
+## Two
+
+### Three
+
+#### Four
+
+##### Five
+
+###### Six
+
+Text with a [link](https://www.undp.org/) and \`inline code\`
+
+> Quote
+
+- Bullet
+
+1. Number
+
+---
+
+\`\`\`
+const a = 1;
+\`\`\`
+
+| Country | HDI |
+| --- | --- |
+| Kenya | 0.6 |
+`;
+
+const TAGS = [
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'p',
+  'a',
+  'code',
+  'blockquote',
+  'ul',
+  'ol',
+  'li',
+  'hr',
+  'pre',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+] as const;
+
+test('every element gets its own class from classNames, and no other', () => {
+  const classNames = Object.fromEntries(TAGS.map((tag) => [tag, `my-${tag}`]));
+  const { container } = render(<MarkdownRenderer text={EVERY_ELEMENT} classNames={classNames} />);
+  for (const tag of TAGS) {
+    const elements = [...container.querySelectorAll(tag)];
+    expect(elements.length, tag).toBeGreaterThan(0);
+    expect([...container.querySelectorAll(`.my-${tag}`)], tag).toEqual(elements);
+  }
+});
+
+test('keeps what the markdown says: links, lists, code and tables', () => {
+  render(<MarkdownRenderer text={EVERY_ELEMENT} />);
+  expect(screen.getByRole('link', { name: 'link' }).getAttribute('href')).toBe(
+    'https://www.undp.org/',
+  );
+  expect(screen.getByText('inline code').tagName).toBe('CODE');
+  expect(screen.getByText('const a = 1;').closest('pre')).not.toBeNull();
+  expect(screen.getByText('Bullet').closest('ul')).not.toBeNull();
+  expect(screen.getByText('Number').closest('ol')).not.toBeNull();
+  expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual([
+    'Country',
+    'HDI',
+  ]);
+  expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['Kenya', '0.6']);
+});
+
+test('size changes the space below a code block', () => {
+  const { container, rerender } = render(<MarkdownRenderer text={EVERY_ELEMENT} />);
+  const classList = container.querySelector('pre')?.classList;
+  expect(classList?.contains('mb-3')).toBe(true);
+  rerender(<MarkdownRenderer text={EVERY_ELEMENT} size='base-responsive' />);
+  expect(classList?.contains('mb-3')).toBe(false);
+  expect(classList?.contains('mb-responsive')).toBe(true);
+});
