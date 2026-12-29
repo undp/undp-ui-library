@@ -10,6 +10,10 @@ const switchVariants = cva(
   'peer inline-flex h-[30px] w-[60px] bg-surface-hard shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-ring disabled:cursor-not-allowed disabled:opacity-disabled',
   {
     variants: {
+      /**
+       * Background when the switch is on, such as `primary`, `success` or `sdg-5`.
+       * @default primary
+       */
       color: {
         primary: 'data-[state=checked]:bg-primary',
         secondary: 'data-[state=checked]:bg-secondary',
@@ -66,6 +70,10 @@ const switchVariants = cva(
         >,
         string
       >,
+      /**
+       * Size of the switch.
+       * @default base
+       */
       size: {
         sm: 'h-[20px] w-[40px]',
         base: 'h-[30px] w-[60px]',
@@ -101,12 +109,22 @@ const thumbVariant = cva(
   },
 );
 
+/**
+ * Turns one setting on or off, with an effect right away.
+ *
+ * For something people confirm with a button, such as in a form, use `Checkbox`. To choose between two or more options with a name, use `SegmentedControl`.
+ *
+ * It has no label of its own: use a `Label` with the `id` of the switch in its `htmlFor`, or an `aria-label`. Use `defaultChecked` if the switch can keep its own state, and `checked` with `onCheckedChange` if you keep the state yourself.
+ */
 const Switch = React.forwardRef<
   React.ComponentRef<typeof SwitchPrimitives.Root>,
   React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> &
     VariantProps<typeof switchVariants> & {
+      /** Shows the text of the current state next to the switch. */
       showValue?: boolean;
+      /** Shows a tick in the switch when it is on, and a cross when it is off. */
       showIcon?: boolean;
+      /** Text for `showValue`: first when the switch is on, then when it is off. */
       values?: [string, string];
     }
 >(

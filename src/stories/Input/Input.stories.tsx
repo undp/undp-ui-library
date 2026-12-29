@@ -1,60 +1,82 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, Input, Label, P } from '@/index';
 
-import { Input } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Input>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Input',
   component: Input,
   tags: ['autodocs'],
-  argTypes: {
-    className: { control: { type: 'text' } },
-    size: {
-      control: { type: 'inline-radio' },
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    borderWeight: {
-      control: { type: 'inline-radio' },
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
-    rounded: {
-      control: { type: 'select' },
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: 'base',
-    },
-  },
-  args: {
-    size: 'base',
-    borderWeight: 'normal',
-    rounded: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Input
-          {...args}
-          placeholder='Text here...'
-          onChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d.target.value);
-          }}
-        />
-      </div>
-    );
-  },
-};
+  args: { id: 'project-name', placeholder: 'For example: Mangrove restoration', onChange: fn() },
+  render: (args) => (
+    <div className='flex flex-col gap-2'>
+      <Label htmlFor={args.id}>Project name</Label>
+      <Input {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof Input>;
 
 export default meta;
 
-type Story = StoryObj<typeof Input>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use the `light` border and the `sm` size where a field should stand out less, such as in a row of filters. */
+export const LightAndSmall: Story = {
+  args: { borderWeight: 'light', size: 'sm' },
+};
+
+/** Use `disabled` for a field that people can't fill in yet, and `readOnly` for text that they can still select and copy. */
+export const DisabledAndReadOnly: Story = {
+  render: () => (
+    <div className='flex flex-col gap-4'>
+      <div className='flex flex-col gap-2'>
+        <Label htmlFor='district'>District (choose a country first)</Label>
+        <Input id='district' disabled />
+      </div>
+      <div className='flex flex-col gap-2'>
+        <Label htmlFor='reference'>Reference number</Label>
+        <Input id='reference' readOnly defaultValue='REF-EXAMPLE-01' />
+      </div>
+    </div>
+  ),
+};
+
+/** Use `aria-invalid`, the `border-error` class and a message that says how to correct the text. */
+export const WithError: Story = {
+  render: function Render() {
+    const [email, setEmail] = useState('amina.example.org');
+    const [hasError, setHasError] = useState(true);
+    return (
+      <form
+        noValidate
+        className='flex flex-col items-start gap-4'
+        onSubmit={(event) => {
+          event.preventDefault();
+          setHasError(!email.includes('@'));
+        }}
+      >
+        <div className='flex w-full flex-col gap-2'>
+          <Label htmlFor='email'>Email address</Label>
+          <Input
+            id='email'
+            type='email'
+            autoComplete='email'
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={hasError ? 'border-error' : undefined}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? 'email-error' : undefined}
+          />
+          {hasError && (
+            <P id='email-error' size='sm' marginBottom='none' className='text-error'>
+              Enter an email address with an @, such as name@example.org.
+            </P>
+          )}
+        </div>
+        <Button type='submit'>Subscribe</Button>
+      </form>
+    );
+  },
+};

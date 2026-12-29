@@ -15,7 +15,11 @@ const meta = {
     color: {
       control: 'select',
       options: COLORS,
-      table: { type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') } },
+      description: 'Colour of the border and the tick, such as `primary`, `error` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
     checked: { control: 'inline-radio', options: [false, true, 'indeterminate'] },
     defaultChecked: { control: false },

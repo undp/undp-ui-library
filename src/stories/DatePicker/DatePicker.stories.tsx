@@ -1,67 +1,54 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, DatePicker } from '@/index';
 
-import { DatePicker } from '@/index';
-
-type DatePickerPropsAndCustomArgs = React.ComponentProps<typeof DatePicker>;
-
-const meta: Meta<DatePickerPropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Date Picker',
   component: DatePicker,
   tags: ['autodocs'],
-  argTypes: {
-    borderWeight: {
-      control: { type: 'select' },
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    rounded: {
-      control: { type: 'select' },
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-    placeholder: {
-      control: { type: 'text' },
-      defaultValue: { summary: 'Pick a date' },
-    },
-    disablePopover: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: 'false' },
-    },
-  },
-  args: {
-    borderWeight: 'normal',
-    size: 'base',
-    rounded: 'base',
-    placeholder: 'Pick a date',
-    disablePopover: false,
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <div className='w-64'>
-          <DatePicker {...args} />
-        </div>
-      </div>
-    );
-  },
-};
+  argTypes: { value: { control: false }, defaultValue: { control: false } },
+  args: { onValueChange: fn() },
+  render: (args) => (
+    <div className='w-64'>
+      <DatePicker {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof DatePicker>;
 
 export default meta;
 
-type Story = StoryObj<typeof DatePicker>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   // Placeholder text contrast is 3.19:1, below 4.5:1.
   parameters: { a11y: { test: 'todo' } },
+};
+
+/** Use `disablePopover` to show a day that people can't change. */
+export const Disabled: Story = {
+  args: { disablePopover: true, defaultValue: new Date(2026, 8, 25) },
+};
+
+/** Use `value` with `onValueChange` when something else can change the day too, such as a button that clears it. */
+export const WithClearButton: Story = {
+  render: function Render() {
+    const [deadline, setDeadline] = useState<Date | undefined>(new Date(2026, 8, 25));
+    return (
+      <fieldset className='flex items-center gap-4'>
+        <legend className='mb-2 text-content-primary text-sm'>Deadline for applications</legend>
+        <div className='w-64'>
+          <DatePicker placeholder='No deadline' value={deadline} onValueChange={setDeadline} />
+        </div>
+        <Button
+          variant='text'
+          endIcon='none'
+          disabled={!deadline}
+          onClick={() => setDeadline(undefined)}
+        >
+          Clear
+        </Button>
+      </fieldset>
+    );
+  },
 };

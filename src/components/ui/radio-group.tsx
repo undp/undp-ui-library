@@ -10,6 +10,10 @@ const radioVariants = cva(
   'peer aspect-square h-4 w-4 bg-background rounded-full text-content-primary focus:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled',
   {
     variants: {
+      /**
+       * Colour of the border and the dot, such as `primary`, `error` or `sdg-5`.
+       * @default primary
+       */
       color: {
         primary: 'border-primary group-hover:border-primary-light',
         secondary: 'border-secondary group-hover:border-secondary-light',
@@ -69,6 +73,10 @@ const radioVariants = cva(
         >,
         string
       >,
+      /**
+       * Thickness of the border and size of the dot.
+       * @default normal
+       */
       borderWeight: {
         light: 'border',
         normal: 'border-2',
@@ -156,6 +164,13 @@ const RadioGroupContext = React.createContext<VariantProps<typeof radioVariants>
   borderWeight: undefined,
 });
 
+/**
+ * Lets people choose one option from a short list, where they can read all options at once.
+ *
+ * For a few short options that change a view, use `SegmentedControl`. For a long list, use `DropdownSelect`. To choose more than one option, use `CheckboxGroup`.
+ *
+ * Put a `RadioGroupItem` in it for each option, and give the group an `aria-label` or `aria-labelledby`. Use `defaultValue` if the group can keep its own state, and `value` with `onValueChange` if you keep the state yourself. The options are in a row: add the class `flex-col` to put them below each other.
+ */
 const RadioGroup = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root> &
@@ -180,10 +195,13 @@ const RadioGroup = React.forwardRef<
 });
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
 
+/** One option in a `RadioGroup`. The group sets its colour and border. */
 const RadioGroupItem = React.forwardRef<
   React.ComponentRef<typeof RadioGroupPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Item> & {
+    /** Text next to the radio button. A click on it also selects the option. */
     label: string;
+    /** Classes for the parts: `radio` for the round button and `label` for the text. `className` goes to the element around them. */
     classNames?: {
       radio?: string;
       label?: string;

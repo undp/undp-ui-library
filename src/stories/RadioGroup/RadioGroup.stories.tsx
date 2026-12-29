@@ -1,108 +1,87 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Input, Label, P, RadioGroup, RadioGroupItem } from '@/index';
+import { colorGroups } from '@/lib/colors';
 
-import { RadioGroup, RadioGroupItem } from '@/index';
+const { brand, status, accent, sdg, categorical } = colorGroups;
+const COLORS = ['surface', 'foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof RadioGroup>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Radio Group',
   component: RadioGroup,
+  subcomponents: { RadioGroupItem },
   tags: ['autodocs'],
   argTypes: {
-    className: { control: { type: 'text' } },
     color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-        'error',
-        'warning',
-        'info',
-        'success',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
+      control: 'select',
+      options: COLORS,
+      description: 'Colour of the border and the dot, such as `primary`, `error` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
-    borderWeight: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
+    children: { control: false },
   },
   args: {
-    color: 'primary',
-    borderWeight: 'normal',
+    'aria-label': 'File format',
+    defaultValue: 'pdf',
+    onValueChange: fn(),
+    children: (
+      <>
+        <RadioGroupItem value='pdf' label='PDF' />
+        <RadioGroupItem value='word' label='Word' />
+        <RadioGroupItem value='excel' label='Excel' />
+      </>
+    ),
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
+} satisfies Meta<typeof RadioGroup>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+/** Put the options below each other when the text is long. Use `disabled` on an option that people can't choose. */
+export const Vertical: Story = {
+  render: () => (
+    <div className='flex flex-col gap-2'>
+      <P id='updates-label' marginBottom='none'>
+        How often do you want to receive updates?
+      </P>
+      <RadioGroup aria-labelledby='updates-label' className='flex-col' defaultValue='month'>
+        <RadioGroupItem value='week' label='Every week, with all news from your region' />
+        <RadioGroupItem value='month' label='Every month, with the most important news' />
+        <RadioGroupItem value='day' label='Every day (not available yet)' disabled />
+      </RadioGroup>
+    </div>
+  ),
+};
+
+/** Use `value` with `onValueChange` when the choice changes something else, such as a field that is only needed for one option. */
+export const OtherOption: Story = {
+  render: function Render() {
+    const [organization, setOrganization] = useState('other');
     return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
+      <div className='flex flex-col gap-4'>
         <RadioGroup
-          {...args}
-          onValueChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
+          aria-label='Type of organization'
+          value={organization}
+          onValueChange={setOrganization}
         >
-          <RadioGroupItem label='Radio 1' value='Radio_1' />
-          <RadioGroupItem label='Radio 2' value='Radio_2' />
+          <RadioGroupItem value='government' label='Government' />
+          <RadioGroupItem value='ngo' label='Non-governmental organization' />
+          <RadioGroupItem value='other' label='Other' />
         </RadioGroup>
+        {organization === 'other' && (
+          <div className='flex flex-col gap-2'>
+            <Label htmlFor='other-organization'>What type of organization is it?</Label>
+            <Input id='other-organization' />
+          </div>
+        )}
       </div>
     );
   },
 };
-
-export default meta;
-
-type Story = StoryObj<typeof RadioGroup>;
-
-export const Default: Story = {};

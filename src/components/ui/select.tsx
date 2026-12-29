@@ -129,11 +129,26 @@ interface SelectPropsDataType<
   IsMulti extends boolean = boolean,
   Group extends GroupBase<Option> = GroupBase<Option>,
 > extends Props<Option, IsMulti, Group> {
+  /** With `isMulti`, cuts off long names of selected options in the field. */
   truncateLabel?: boolean;
+  /**
+   * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+   * @default normal
+   */
   borderWeight?: 'light' | 'normal';
+  /**
+   * Height of the field. The text stays the same size.
+   * @default base
+   */
   size?: 'sm' | 'base';
+  /** With `isMulti`, how many selected options the field shows before it says "+2". Without it, the field shows all of them. */
   maxTagCount?: number;
+  /**
+   * Colour of the arrow and the tick or checkbox of selected options.
+   * @default primary
+   */
   color?: VariantProps<typeof iconVariants>['color'];
+  /** With `isMulti`, shows a checkbox for every option. `false` shows a tick for the selected options only. */
   showCheck?: boolean;
 }
 
@@ -187,6 +202,13 @@ function MultiValueRemove(props: any) {
   );
 }
 
+/**
+ * Lets people choose from a list that opens below the field. Use it for a long list, or where there is little space.
+ *
+ * For a few options, use `RadioGroup`, `CheckboxGroup` or `SegmentedControl`, because people see those without a click. For a menu with actions, use `DropdownMenu`.
+ *
+ * Put the options in `options`, or in groups of `{ label, options }`. `value`, `defaultValue` and `onChange` use the whole option, not only its `value`. Set `inputId` and use it in the `htmlFor` of a `Label`, or set an `aria-label`. It is built on react-select and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
+ */
 function DropdownSelect<
   Option extends BaseOption = BaseOption,
   IsMulti extends boolean = boolean,

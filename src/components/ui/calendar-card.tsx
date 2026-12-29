@@ -38,6 +38,13 @@ function CalendarWeekNumber({
   );
 }
 
+/**
+ * Shows a month on the page, where people choose one day, several days or a range of days.
+ *
+ * For a field that opens a calendar, use `DatePicker` or `DateRangePicker`.
+ *
+ * Set `mode` to `single`, `multiple` or `range`. Without it, people can't choose a day. Then use `selected` with `onSelect`. It is built on react-day-picker and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
+ */
 function Calendar({
   className,
   classNames,
@@ -48,6 +55,7 @@ function Calendar({
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
+  /** Look of the buttons to the previous and the next month. It takes the variants of `Button`. */
   buttonVariant?: React.ComponentProps<typeof Button>['variant'];
 }) {
   const defaultClassNames = getDefaultClassNames();
@@ -147,6 +155,7 @@ function Calendar({
   );
 }
 
+/** The button of one day. Use it in `components.DayButton` of a `Calendar` to add something to each day. */
 function CalendarDayButton({
   className,
   day,

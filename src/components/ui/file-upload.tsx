@@ -11,9 +11,13 @@ type FileUploadProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   'value' | 'defaultValue'
 > & {
+  /** Runs with all chosen files, each time people add or remove one. */
   onValueChange?: (_d: File[]) => void;
+  /** Files that are in the list at the start, if the component can keep its own state. */
   defaultFiles?: File[];
+  /** Files that are in the list now. Use it with `onValueChange` if you keep the state yourself, for example to refuse files that are too large. */
   value?: File[];
+  /** Name of the remove button of a file for screen readers. Use it to translate the text. */
   removeButtonLabel?: (fileName: string) => string;
 };
 
@@ -28,6 +32,13 @@ const syncInputFiles = (input: HTMLInputElement | null, files: File[]) => {
   input.files = dataTransfer.files;
 };
 
+/**
+ * Lets people choose files from their device, and shows the files with a button to remove them.
+ *
+ * To show a file that people can open or download, use `Attachment`.
+ *
+ * It doesn't send the files: do that in `onValueChange`, or put it in a form and set a `name`. Set `multiple` for more than one file, and `accept` for the types of file people can choose. Use `children` to replace the grey area. Its text is the name of the field for screen readers.
+ */
 function FileUpload({
   onValueChange,
   children,

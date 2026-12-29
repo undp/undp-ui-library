@@ -1,135 +1,67 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { P, SliderUI } from '@/index';
 
-import { SliderUI } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof SliderUI>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Slider',
   component: SliderUI,
   tags: ['autodocs'],
-  argTypes: {
-    color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'error',
-        'warning',
-        'info',
-        'success',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-      ],
-      defaultValue: 'primary',
-    },
-    min: {
-      control: { type: 'number' },
-      defaultValue: { summary: 1 },
-    },
-    max: {
-      control: { type: 'number' },
-      defaultValue: { summary: 100 },
-    },
-    step: {
-      control: { type: 'number' },
-      defaultValue: { summary: 1 },
-    },
-    className: { control: { type: 'text' } },
-    classNames: { control: { type: 'object' } },
-    showHandleValue: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: false },
-    },
-    disabled: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: false },
-    },
-    range: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: false },
-    },
-  },
+  argTypes: { range: { control: 'boolean' } },
   args: {
-    min: 1,
-    max: 100,
-    step: 1,
-    showHandleValue: false,
-    disabled: false,
-    range: false,
-    color: 'primary',
+    ariaLabelForHandle: 'Opacity of the map layer in percent',
+    defaultValue: 40,
+    onChange: fn(),
+    onChangeComplete: fn(),
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <SliderUI
-          {...args}
-          onChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log('Change:', d);
-          }}
-          onChangeComplete={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log('Change completed:', d);
-          }}
-        />
-      </div>
-    );
-  },
-};
+} satisfies Meta<typeof SliderUI>;
 
 export default meta;
 
-type Story = StoryObj<typeof SliderUI>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // The slider handle has no accessible name.
   parameters: { a11y: { test: 'todo' } },
+};
+
+/** Use `marks` and `step` when people can only choose a few numbers. `step={null}` allows only the marks. */
+export const WithMarks: Story = {
+  // The contrast of the marks after the handle is 2.84:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
+  args: {
+    ariaLabelForHandle: 'Year',
+    min: 2015,
+    max: 2030,
+    step: null,
+    marks: { 2015: '2015', 2020: '2020', 2025: '2025', 2030: '2030' },
+    defaultValue: 2020,
+  },
+};
+
+/** Use `disabled` when the number can't be changed now. */
+export const Disabled: Story = {
+  args: { disabled: true },
+};
+
+/** Use `range` with `value` and `onChange` to filter between a lowest and a highest number. */
+export const YearRange: Story = {
+  render: function Render() {
+    const [years, setYears] = useState([2005, 2020]);
+    return (
+      <div className='flex flex-col gap-2'>
+        <SliderUI
+          range
+          showHandleValue
+          min={1990}
+          max={2025}
+          ariaLabelForHandle={['First year', 'Last year']}
+          value={years}
+          onChange={(next) => setYears([next].flat())}
+        />
+        <P marginBottom='none'>
+          Showing data from {years[0]} to {years[1]}
+        </P>
+      </div>
+    );
+  },
 };

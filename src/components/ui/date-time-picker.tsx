@@ -14,10 +14,18 @@ const dateTimePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
+      /**
+       * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+       * @default normal
+       */
       borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -27,6 +35,10 @@ const dateTimePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
+      /**
+       * Height of the field. The text stays the same size.
+       * @default base
+       */
       size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
@@ -40,6 +52,13 @@ const dateTimePickerVariants = cva(
   },
 );
 
+/**
+ * A field that opens a calendar with a list of hours and minutes, where people choose a day and a time.
+ *
+ * For a day without a time, use `DatePicker`. For a start and an end, use `DateTimeRangePicker`.
+ *
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. The panel stays open until people click outside it, and times use the 24-hour clock.
+ */
 export function DateTimePicker({
   value,
   defaultValue,
@@ -56,18 +75,30 @@ export function DateTimePicker({
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof dateTimePickerVariants> & {
+    /**
+     * Turns off the field, so that people can't open the calendar.
+     * @default false
+     */
     disablePopover?: boolean;
+    /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
       popoverTrigger?: string;
       popoverContent?: string;
       popoverTriggerIcon?: string;
     };
+    /** The chosen day and time. Use it with `onValueChange` if you keep the state yourself. `undefined` clears the field. */
     value?: Date;
+    /** The chosen day and time at the start, if the field can keep its own state. */
     defaultValue?: Date;
+    /** Runs each time people click a day, an hour or a minute. The time is 00:00 until people choose one, and the day is today if they choose a time first. */
     onValueChange?: (date?: Date) => void;
+    /** Hours that people can't choose, from 0 to 23. They are the same for every day. */
     disabledHours?: number[];
+    /** Minutes that people can't choose, from 0 to 59. They are the same for every hour. */
     disabledMinutes?: number[];
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disablePopover`. */
     disabled?: Matcher | Matcher[];
+    /** Text in the field while no day is chosen. */
     placeholder?: string;
   }) {
   const [date, setDate] = useState(value ?? defaultValue);

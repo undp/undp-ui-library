@@ -1,108 +1,78 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Label, P, Switch } from '@/index';
+import { colorGroups } from '@/lib/colors';
 
-import { Switch } from '@/index';
+const { brand, status, accent, sdg, categorical } = colorGroups;
+const COLORS = ['foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Switch>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Switch',
   component: Switch,
   tags: ['autodocs'],
   argTypes: {
     color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-
-        'error',
-        'warning',
-        'info',
-        'success',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-      ],
-      defaultValue: { summary: 'primary' },
+      control: 'select',
+      options: COLORS,
+      description: 'Background when the switch is on, such as `primary`, `success` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
-    size: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    className: { control: { type: 'text' } },
   },
-  args: {
-    color: 'primary',
-    size: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Switch
-          {...args}
-          onChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
-        />
-      </div>
-    );
-  },
-};
+  args: { 'aria-label': 'Email notifications', onCheckedChange: fn() },
+} satisfies Meta<typeof Switch>;
 
 export default meta;
 
-type Story = StoryObj<typeof Switch>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // The switch has no accessible name.
   parameters: { a11y: { test: 'todo' } },
+};
+
+/** Use a `Label` next to the switch, so that people can see what it changes and can also click the text. */
+export const WithLabel: Story = {
+  render: () => (
+    <div className='flex flex-col gap-4'>
+      <div className='flex items-center gap-4'>
+        <Switch id='newsletter' defaultChecked />
+        <Label htmlFor='newsletter'>Monthly newsletter</Label>
+      </div>
+      <div className='flex items-center gap-4'>
+        <Switch id='security' defaultChecked disabled />
+        <Label htmlFor='security'>Security messages (always on)</Label>
+      </div>
+    </div>
+  ),
+};
+
+/** Use `showValue` with your own words when on and off don't say enough. */
+export const ShowValue: Story = {
+  args: { 'aria-label': 'Public project page', showValue: true, values: ['Public', 'Private'] },
+};
+
+/** Use `checked` with `onCheckedChange` when the switch changes something on the page. */
+export const ChangesThePage: Story = {
+  render: function Render() {
+    const [showSource, setShowSource] = useState(true);
+    return (
+      <div className='flex flex-col gap-4'>
+        <div className='flex items-center gap-4'>
+          <Switch id='source' size='sm' checked={showSource} onCheckedChange={setShowSource} />
+          <Label htmlFor='source'>Show the source</Label>
+        </div>
+        <P marginBottom='none'>
+          The Human Development Index combines health, education and standard of living.
+        </P>
+        {showSource && (
+          <P size='sm' marginBottom='none'>
+            Source: Human Development Report Office
+          </P>
+        )}
+      </div>
+    );
+  },
 };

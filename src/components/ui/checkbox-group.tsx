@@ -5,12 +5,28 @@ import { Checkbox, type CheckboxVariantProps } from './checkbox';
 
 interface CheckboxGroupProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onValueChange' | 'color'> {
+  /** Values that are selected at the start, if the group can keep its own state. */
   defaultValue?: string[];
+  /** Values that are selected now. Use it with `onValueChange` if you keep the state yourself. */
   value?: string[];
+  /** Runs with all selected values, in the order in which people selected them. */
   onValueChange?: (value: string[]) => void;
+  /**
+   * Colour of the border and the tick of every checkbox.
+   * @default primary
+   */
   color?: CheckboxVariantProps['color'];
+  /**
+   * How round the corners of the boxes are.
+   * @default base
+   */
   rounded?: CheckboxVariantProps['rounded'];
+  /**
+   * Thickness of the border and the tick.
+   * @default normal
+   */
   borderWeight?: CheckboxVariantProps['borderWeight'];
+  /** Classes for the parts of every checkbox: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around the checkboxes. */
   classNames?: {
     label?: string;
     checkbox?: string;
@@ -39,6 +55,13 @@ const CheckboxGroupContext = React.createContext<{
   classNames: undefined,
 });
 
+/**
+ * Lets people choose any number of options from a short list.
+ *
+ * For one option, use `Checkbox`. To choose only one of the options, use `RadioGroup` or `SegmentedControl`. For a long list, use `DropdownSelect` with `isMulti`.
+ *
+ * Put a `CheckboxGroupItem` in it for each option. Set `role="group"` with an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about. The options are in a row: add the class `flex-col` to put them below each other.
+ */
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (
     {
@@ -109,15 +132,19 @@ CheckboxGroup.displayName = 'CheckboxGroup';
 
 interface CheckboxGroupItemProps
   extends Omit<React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>, 'value'> {
+  /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
   label?: string;
+  /** Classes for the parts of this checkbox, on top of the ones from the group: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around them. */
   classNames?: {
     label?: string;
     checkbox?: string;
     icon?: string;
   };
+  /** What the group adds to its list of values when people select this option. It must be different for each option. */
   value: string;
 }
 
+/** One option in a `CheckboxGroup`. The group decides if it is selected and which colour and border it has. */
 const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   CheckboxGroupItemProps

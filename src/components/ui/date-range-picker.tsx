@@ -13,10 +13,18 @@ const datePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
+      /**
+       * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+       * @default normal
+       */
       borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -26,6 +34,10 @@ const datePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
+      /**
+       * Height of the field. The text stays the same size.
+       * @default base
+       */
       size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
@@ -39,6 +51,13 @@ const datePickerVariants = cva(
   },
 );
 
+/**
+ * A field that opens a calendar, where people choose a first and a last day.
+ *
+ * For one day, use `DatePicker`. For days with times, use `DateTimeRangePicker`.
+ *
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself.
+ */
 export function DateRangePicker({
   onValueChange,
   value,
@@ -52,19 +71,27 @@ export function DateRangePicker({
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
+    /** How many months the calendar shows next to each other. Use 1 where there is little space. */
     numberOfMonths?: number;
+    /**
+     * Turns off the field, so that people can't open the calendar.
+     * @default false
+     */
     disablePopover?: boolean;
+    /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
       popoverTrigger?: string;
       popoverContent?: string;
       popoverTriggerIcon?: string;
     };
+    /** Runs after each click. After the first click `to` is `undefined`, so check that both days are there before you use the range. If the second day is earlier, the two days change places. */
     onValueChange?: (range: { from: Date | undefined; to: Date | undefined }) => void;
     /** Controlled range. Pass `{ from: undefined, to: undefined }` to clear it. */
     value?: {
       from: Date | undefined;
       to: Date | undefined;
     };
+    /** The chosen range at the start, if the field can keep its own state. */
     defaultValue?: {
       from: Date | undefined;
       to: Date | undefined;

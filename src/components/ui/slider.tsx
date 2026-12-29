@@ -130,14 +130,24 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
 });
 
 interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof Slider>, 'classNames'> {
+  /** Classes for the element around the slider. */
   className?: string;
+  /** Classes for the parts: `slider` for the slider itself, `rail` for the whole line, `track` for the selected part of the line and `handle` for the round handle. */
   classNames?: {
     slider?: string;
     track?: string;
     rail?: string;
     handle?: string;
   };
+  /**
+   * Shows the current number above each handle.
+   * @default false
+   */
   showHandleValue?: boolean;
+  /**
+   * Colour of the handle and the selected part of the line.
+   * @default primary
+   */
   color?: VariantProps<typeof trackVariants>['color'];
 }
 
@@ -172,6 +182,13 @@ const getActiveDotColor = (color: SliderProps['color']) => {
   return `var(--accent-${color}-hover, var(--primary-hover))`;
 };
 
+/**
+ * Lets people choose a number, or with `range` a lowest and a highest number, by moving a handle.
+ *
+ * Use it when people try out values and the exact number matters less. For an exact number, use `Input` with `type="number"`.
+ *
+ * Always set `ariaLabelForHandle`, because the handle has no name for screen readers. With `range`, pass a list with one name for each handle. The numbers go from 0 to 100, unless you set `min` and `max`. Use `defaultValue` if the slider can keep its own state, and `value` with `onChange` if you keep the state yourself. It is built on rc-slider.
+ */
 function SliderUI({ classNames, ...sliderProps }: SliderProps) {
   const { min = 0, max = 100, disabled, className, color, showHandleValue = false } = sliderProps;
   return (

@@ -39,10 +39,18 @@ const segmentedButtonVariants = cva('inline-flex rounded-base bg-surface', {
 
 const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-not-allowed', {
   variants: {
+    /**
+     * Look of the control: `normal` has a dark border and fills the selected option with colour. `light` has a grey background and colours the text of the selected option.
+     * @default normal
+     */
     variant: {
       normal: '',
       light: '',
     },
+    /**
+     * Colour of the selected option.
+     * @default primary
+     */
     color: {
       primary: '',
       secondary: '',
@@ -99,6 +107,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       >,
       string
     >,
+    /**
+     * How round the corners are.
+     * @default base
+     */
     rounded: {
       base: 'rounded-base',
       sm: 'rounded-sm',
@@ -541,23 +553,42 @@ const buttonUnselectedVariants = cva(
   },
 );
 
+/**
+ * Shows a few short options next to each other, and lets people choose one. Use it to change a view or a filter right away.
+ *
+ * For options with longer text, or in a form, use `RadioGroup`. For more options, use `DropdownSelect`. To turn one thing on or off, use `Switch`. To move between parts of a page, use `Tabs`.
+ *
+ * Use `defaultValue` if the control can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Without either, the first option is selected.
+ */
 function SegmentedControl(
   props: {
+    /** The options, in the order in which they are shown. `label` is what people see, `value` is what `onValueChange` gets, and `disabled` turns off one option. */
     options: {
       label: React.ReactNode;
       value: string;
       disabled?: boolean;
     }[];
+    /** Value of the option that is selected at the start, if the control can keep its own state. */
     defaultValue?: string;
+    /** Value of the option that is selected now. Use it with `onValueChange` if you keep the state yourself. */
     value?: string;
+    /** Runs with the value of the option that people click. */
     onValueChange?: (d: string) => void;
+    /** Classes for the element around the options. */
     className?: string;
+    /**
+     * Space between the options and the edge of the control. It only changes the `light` variant.
+     * @default base
+     */
     size?: 'sm' | 'base';
+    /** Turns off all options. */
     disabled?: boolean;
+    /** Inline styles for the parts: `items` for every option and `active` for the selected one. */
     styles?: {
       active?: React.CSSProperties;
       items?: React.CSSProperties;
     };
+    /** Classes for the parts: `control` for the element around the options, `items` for every option and `active` for the selected one. */
     classNames?: {
       control?: string;
       items?: string;
