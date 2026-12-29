@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils';
 function PaginationUnit({ className, ...props }: React.ComponentProps<'nav'>) {
   return (
     <nav
-      {...props}
       aria-label='pagination'
+      {...props}
       className={cn('mx-auto flex w-full justify-center', className)}
     />
   );
@@ -52,8 +52,8 @@ PaginationLink.displayName = 'PaginationLink';
 function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink
-      {...props}
       aria-label='Go to previous page'
+      {...props}
       className={cn(
         'rounded-full bg-surface p-2 hover:bg-surface-hover rtl:scale-x-[-1]',
         className,
@@ -68,8 +68,8 @@ PaginationPrevious.displayName = 'PaginationPrevious';
 function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
     <PaginationLink
-      {...props}
       aria-label='Go to next page'
+      {...props}
       className={cn(
         'rounded-full bg-surface p-2 hover:bg-surface-hover rtl:scale-x-[-1]',
         className,
@@ -83,11 +83,7 @@ PaginationNext.displayName = 'PaginationNext';
 
 function PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
   return (
-    <span
-      {...props}
-      aria-hidden
-      className={cn('flex h-9 w-9 items-center justify-center', className)}
-    >
+    <span {...props} className={cn('flex h-9 w-9 items-center justify-center', className)}>
       <MoreHorizontal className='h-4 w-4 text-content-primary' />
       <span className='sr-only'>More pages</span>
     </span>

@@ -134,7 +134,7 @@ const FeaturedCard = React.forwardRef<HTMLDivElement, FeaturedCardProps>(
         style={
           {
             ...style,
-            '--bg-image': `url(${bgImage})`,
+            '--bg-image': `url("${bgImage}")`,
           } as React.CSSProperties
         }
         {...props}

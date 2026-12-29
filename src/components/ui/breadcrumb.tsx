@@ -98,8 +98,6 @@ function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'
   return (
     <span
       {...props}
-      role='presentation'
-      aria-hidden='true'
       className={cn(
         'flex h-9 w-9 items-center justify-center',
         context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',

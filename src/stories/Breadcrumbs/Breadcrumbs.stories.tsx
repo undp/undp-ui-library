@@ -35,7 +35,9 @@ const meta: Meta<PagePropsAndCustomArgs> = {
               <BreadcrumbLink href='/docs/components'>Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
-            <BreadcrumbEllipsis />
+            <BreadcrumbItem>
+              <BreadcrumbEllipsis />
+            </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbPage>Breadcrumb</BreadcrumbPage>

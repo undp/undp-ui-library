@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, Minus } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Label } from './label';
@@ -174,11 +174,16 @@ const Checkbox = React.forwardRef<
 >(({ className, classNames, label, color, rounded, borderWeight, ...props }, ref) => {
   const generatedId = useId();
   const id = props.id || generatedId;
-  const Icon = props.checked === 'indeterminate' ? Minus : Check;
+  const [internalChecked, setInternalChecked] = useState(props.defaultChecked);
+  const Icon = (props.checked ?? internalChecked) === 'indeterminate' ? Minus : Check;
   return (
     <div className={cn('group flex flex-row items-center gap-2', className)}>
       <CheckboxPrimitive.Root
         {...props}
+        onCheckedChange={(checked) => {
+          setInternalChecked(checked);
+          props.onCheckedChange?.(checked);
+        }}
         ref={ref}
         className={cn(checkBoxVariants({ color, borderWeight, rounded }), classNames?.checkbox)}
         id={id}

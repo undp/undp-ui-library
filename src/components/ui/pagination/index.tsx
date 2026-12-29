@@ -88,6 +88,7 @@ function Pagination(props: {
               classNames?.navigation,
               currentPage <= 1 && 'pointer-events-none cursor-not-allowed opacity-35',
             )}
+            aria-disabled={currentPage <= 1}
           />
         </PaginationItem>
 
@@ -126,6 +127,7 @@ function Pagination(props: {
               classNames?.navigation,
               currentPage >= totalPages && 'pointer-events-none cursor-not-allowed opacity-35',
             )}
+            aria-disabled={currentPage >= totalPages}
           />
         </PaginationItem>
       </PaginationContent>

@@ -99,16 +99,9 @@ StatCard.displayName = 'StatCard';
 
 const StatCardValue = React.forwardRef<
   HTMLHeadingElement,
-  {
-    className?: string;
-    color?: 'default' | 'reverse';
-    hoverColor?: 'default' | 'reverse';
-    children?: React.ReactNode;
-  }
->(({ className, color = 'default', hoverColor = 'default', children }, ref) => (
-  <Metric ref={ref} className={className} color={color} hoverColor={hoverColor}>
-    {children}
-  </Metric>
+  React.ComponentPropsWithoutRef<typeof Metric>
+>(({ color = 'default', hoverColor = 'default', ...props }, ref) => (
+  <Metric ref={ref} color={color} hoverColor={hoverColor} {...props} />
 ));
 StatCardValue.displayName = 'StatCardValue';
 

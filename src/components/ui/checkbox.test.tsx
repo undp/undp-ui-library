@@ -45,3 +45,34 @@ test('className goes to the wrapper, ref and other props to the checkbox', () =>
   expect(container.firstElementChild?.classList.contains('my-root')).toBe(true);
   expect(container.querySelector('label')).toBeNull();
 });
+
+test('shows a dash when it is indeterminate and a tick when it is checked', () => {
+  const { container, rerender } = render(<Checkbox label='All' checked='indeterminate' />);
+  expect(screen.getByRole('checkbox').getAttribute('aria-checked')).toBe('mixed');
+  expect(container.querySelector('.lucide-minus')).not.toBeNull();
+  expect(container.querySelector('.lucide-check')).toBeNull();
+  rerender(<Checkbox label='All' checked />);
+  expect(container.querySelector('.lucide-minus')).toBeNull();
+  expect(container.querySelector('.lucide-check')).not.toBeNull();
+});
+
+test('defaultChecked can start with a dash, and a click or a form reset changes the icon', async () => {
+  const onCheckedChange = vi.fn();
+  const { container } = render(
+    <form>
+      <Checkbox label='All' defaultChecked='indeterminate' onCheckedChange={onCheckedChange} />
+      <button type='reset'>Reset</button>
+    </form>,
+  );
+  const icons = () => [
+    container.querySelector('.lucide-minus') !== null,
+    container.querySelector('.lucide-check') !== null,
+  ];
+  expect(icons()).toEqual([true, false]);
+  await userEvent.click(screen.getByRole('checkbox'));
+  expect(onCheckedChange.mock.calls).toEqual([[true]]);
+  expect(icons()).toEqual([false, true]);
+  await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+  expect(screen.getByRole('checkbox').getAttribute('aria-checked')).toBe('mixed');
+  expect(icons()).toEqual([true, false]);
+});
