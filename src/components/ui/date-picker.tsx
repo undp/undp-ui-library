@@ -56,7 +56,7 @@ const datePickerVariants = cva(
  *
  * For a first and a last day, use `DateRangePicker`. For a day with a time, use `DateTimePicker`. To show the calendar on the page, use `Calendar`.
  *
- * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself.
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Give the field a `Label`, with the `id` of the field in its `htmlFor`, or an `aria-label`. Screen readers also say the chosen day.
  */
 export function DatePicker({
   value,
@@ -66,11 +66,17 @@ export function DatePicker({
   classNames,
   borderWeight,
   size,
+  id,
+  'aria-label': ariaLabel,
   rounded,
   placeholder = 'Pick a date',
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
+    /** Use it in the `htmlFor` of a `Label`. */
+    id?: string;
+    /** Name of the field for screen readers, if it has no `Label`. */
+    'aria-label'?: string;
     /**
      * Turns off the field, so that people can't open the calendar.
      * @default false
@@ -100,9 +106,16 @@ export function DatePicker({
   }
   const [open, setOpen] = React.useState(false);
   const displayDate = value ?? date;
+  const generatedId = React.useId();
+  const triggerId = id ?? generatedId;
+  const valueId = `${triggerId}-value`;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
+        id={triggerId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
+        aria-describedby={id && !ariaLabel ? valueId : undefined}
         disabled={disablePopover}
         className={cn(
           datePickerVariants({ size, borderWeight, rounded }),
@@ -113,12 +126,20 @@ export function DatePicker({
           className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {displayDate ? (
-          <p className='p-0 font-body text-content-primary'>{format(displayDate, 'MMM d, yyyy')}</p>
+          <p id={valueId} className='p-0 font-body text-content-primary'>
+            {format(displayDate, 'MMM d, yyyy')}
+          </p>
         ) : (
-          <p className='p-0 font-body text-content-placeholder'>{placeholder}</p>
+          <p id={valueId} className='p-0 font-body text-content-placeholder'>
+            {placeholder}
+          </p>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
+      <PopoverContent
+        aria-labelledby={triggerId}
+        className={cn('w-auto p-0', classNames?.popoverContent)}
+        align='start'
+      >
         <Calendar
           defaultMonth={displayDate}
           {...props}

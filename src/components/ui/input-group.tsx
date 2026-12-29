@@ -197,7 +197,7 @@ const inputGroupTextVariants = cva(
     variants: {
       /**
        * Colour of the text. Use `reverse` on a dark addon.
-       * @default tertiary
+       * @default secondary
        */
       variant: {
         primary: 'text-content-primary',
@@ -213,7 +213,7 @@ const inputGroupTextVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'tertiary',
+      variant: 'secondary',
     },
   },
 );

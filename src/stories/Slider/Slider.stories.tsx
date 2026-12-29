@@ -20,14 +20,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  parameters: { a11y: { test: 'todo' } },
-};
+export const Default: Story = {};
 
 /** Use `marks` and `step` when people can only choose a few numbers. `step={null}` allows only the marks. */
 export const WithMarks: Story = {
-  // The contrast of the marks after the handle is 2.84:1, below 4.5:1.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     ariaLabelForHandle: 'Year',
     min: 2015,

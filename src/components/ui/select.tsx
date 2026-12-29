@@ -182,7 +182,9 @@ function SelectOption<Option, IsMulti extends boolean, Group extends GroupBase<O
       <div className='flex items-center justify-between gap-2'>
         {props.label}
         {showCheck && isMulti ? (
-          <Checkbox checked={props.isSelected} color={color ?? undefined} />
+          <span inert>
+            <Checkbox checked={props.isSelected} color={color ?? undefined} />
+          </span>
         ) : (
           props.isSelected && (
             <Check strokeWidth={2} className={cn(iconVariants({ color }), 'h-6 w-6 shrink-0')} />
@@ -194,11 +196,16 @@ function SelectOption<Option, IsMulti extends boolean, Group extends GroupBase<O
 }
 
 function MultiValueRemove(props: any) {
-  const { innerProps } = props;
+  const { css, ...innerProps } = props.innerProps;
   return (
-    <div {...innerProps} className='rounded p-1.5 text-content-secondary hover:text-error'>
+    <button
+      {...innerProps}
+      type='button'
+      tabIndex={-1}
+      className='rounded bg-transparent p-1.5 text-content-secondary hover:text-error'
+    >
       <X size={14} />
-    </div>
+    </button>
   );
 }
 

@@ -7,6 +7,7 @@ import { DatePicker } from '../date-picker';
 import { DateRangePicker } from '../date-range-picker';
 import { DateTimePicker } from '../date-time-picker';
 import { DateTimeRangePicker } from '../date-time-range-picker';
+import { Label } from '../label';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -114,4 +115,48 @@ test.each([
   expect(onValueChange.mock.calls).toEqual([[thisMonth(10)]]);
   expect(oldProps.onSelect).not.toHaveBeenCalled();
   expect(screen.getByText(format(thisMonth(10), dateFormat))).toBeTruthy();
+});
+
+test.each([
+  ['DatePicker', <DatePicker key='1' id='day' defaultValue={thisMonth(5)} />],
+  [
+    'DateRangePicker',
+    <DateRangePicker key='2' id='day' defaultValue={{ from: thisMonth(5), to: thisMonth(5) }} />,
+  ],
+  ['DateTimePicker', <DateTimePicker key='3' id='day' defaultValue={thisMonth(5)} />],
+])('%s: a Label names the field and the panel, and the date is the description', async (_name, picker) => {
+  render(
+    <>
+      <Label htmlFor='day'>Deadline</Label>
+      {picker}
+    </>,
+  );
+  const field = screen.getByRole('button', { name: 'Deadline' });
+  const description = document.getElementById(field.getAttribute('aria-describedby') ?? '');
+  expect(description?.textContent).toContain(format(thisMonth(5), 'MMM d, yyyy'));
+  await userEvent.click(field);
+  expect(screen.getByRole('dialog', { name: 'Deadline' })).toBeTruthy();
+});
+
+test.each([
+  ['DatePicker', <DatePicker key='1' aria-label='Deadline' defaultValue={thisMonth(5)} />],
+  [
+    'DateRangePicker',
+    <DateRangePicker
+      key='2'
+      aria-label='Deadline'
+      defaultValue={{ from: thisMonth(5), to: thisMonth(5) }}
+    />,
+  ],
+  ['DateTimePicker', <DateTimePicker key='3' aria-label='Deadline' defaultValue={thisMonth(5)} />],
+])('%s: aria-label comes before the date in the name', (_name, picker) => {
+  render(picker);
+  const date = format(thisMonth(5), 'MMM d, yyyy');
+  expect(screen.getByRole('button', { name: new RegExp(`^Deadline ${date}`) })).toBeTruthy();
+});
+
+test('DateTimeRangePicker says which date is the start and which is the end', () => {
+  render(<DateTimeRangePicker defaultValue={{ startDate: thisMonth(5), endDate: thisMonth(6) }} />);
+  expect(screen.getByRole('button', { name: /^Start date and time .* 00:00$/ })).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^End date and time .* 00:00$/ })).toBeTruthy();
 });

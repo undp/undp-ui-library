@@ -130,3 +130,10 @@ test('the server gives the same ids on every render, unless instanceId is passed
   expect(getHtml()).toBe(getHtml());
   expect(getHtml('country')).toContain('react-select-country-input');
 });
+
+test('screen readers get a named button to remove a value, and the checkboxes are only there to see', () => {
+  render(<DropdownSelect isMulti menuIsOpen options={options} value={[options[0]]} />);
+  const remove = screen.getByRole('button', { name: 'Remove Apple' });
+  expect(remove.hasAttribute('css')).toBe(false);
+  expect(screen.getAllByRole('checkbox').every((box) => box.closest('[inert]'))).toBe(true);
+});

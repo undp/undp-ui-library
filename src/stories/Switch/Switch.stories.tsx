@@ -29,9 +29,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  parameters: { a11y: { test: 'todo' } },
-};
+export const Default: Story = {};
 
 /** Use a `Label` next to the switch, so that people can see what it changes and can also click the text. */
 export const WithLabel: Story = {

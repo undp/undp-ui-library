@@ -57,7 +57,7 @@ export const WithUnits: Story = {
         <Label htmlFor='budget'>Budget in US dollars</Label>
         <InputGroup>
           <InputGroupAddon variant='background'>
-            <InputGroupText variant='primary'>USD</InputGroupText>
+            <InputGroupText>USD</InputGroupText>
           </InputGroupAddon>
           <InputGroupInput id='budget' type='number' min={0} defaultValue={50000} />
         </InputGroup>
@@ -92,7 +92,7 @@ export const WithTextarea: Story = {
           onChange={(event) => setComment(event.target.value)}
         />
         <InputGroupAddon align='block-end' variant='background' className='justify-between'>
-          <InputGroupText variant='primary'>
+          <InputGroupText>
             {comment.length} of {LIMIT} characters
           </InputGroupText>
           <InputGroupButton size='icon-sm' aria-label='Send comment' onClick={() => setComment('')}>

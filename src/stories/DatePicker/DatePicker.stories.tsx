@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { Button, DatePicker } from '@/index';
+import { Button, DatePicker, Label } from '@/index';
 
 const meta = {
   title: 'Components/Date Picker',
   component: DatePicker,
   tags: ['autodocs'],
   argTypes: { value: { control: false }, defaultValue: { control: false } },
-  args: { onValueChange: fn() },
+  args: { id: 'deadline-field', onValueChange: fn() },
   render: (args) => (
-    <div className='w-64'>
+    <div className='flex w-64 flex-col gap-2'>
+      <Label htmlFor={args.id}>Start date</Label>
       <DatePicker {...args} />
     </div>
   ),
@@ -35,10 +36,15 @@ export const WithClearButton: Story = {
   render: function Render() {
     const [deadline, setDeadline] = useState<Date | undefined>(new Date(2026, 8, 25));
     return (
-      <fieldset className='flex items-center gap-4'>
-        <legend className='mb-2 text-content-primary text-sm'>Deadline for applications</legend>
-        <div className='w-64'>
-          <DatePicker placeholder='No deadline' value={deadline} onValueChange={setDeadline} />
+      <div className='flex items-end gap-4'>
+        <div className='flex w-64 flex-col gap-2'>
+          <Label htmlFor='deadline'>Deadline for applications</Label>
+          <DatePicker
+            id='deadline'
+            placeholder='No deadline'
+            value={deadline}
+            onValueChange={setDeadline}
+          />
         </div>
         <Button
           variant='text'
@@ -48,7 +54,7 @@ export const WithClearButton: Story = {
         >
           Clear
         </Button>
-      </fieldset>
+      </div>
     );
   },
 };

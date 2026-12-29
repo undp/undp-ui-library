@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
@@ -57,7 +57,7 @@ const dateTimePickerVariants = cva(
  *
  * For a day without a time, use `DatePicker`. For a start and an end, use `DateTimeRangePicker`.
  *
- * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. The panel stays open until people click outside it, and times use the 24-hour clock.
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Give the field a `Label`, with the `id` of the field in its `htmlFor`, or an `aria-label`. Screen readers also say the chosen day and time. The panel stays open until people click outside it, and times use the 24-hour clock.
  */
 export function DateTimePicker({
   value,
@@ -68,6 +68,8 @@ export function DateTimePicker({
   classNames,
   borderWeight,
   size,
+  id,
+  'aria-label': ariaLabel,
   onValueChange,
   disabledHours = [],
   disabledMinutes = [],
@@ -75,6 +77,10 @@ export function DateTimePicker({
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof dateTimePickerVariants> & {
+    /** Use it in the `htmlFor` of a `Label`. */
+    id?: string;
+    /** Name of the field for screen readers, if it has no `Label`. */
+    'aria-label'?: string;
     /**
      * Turns off the field, so that people can't open the calendar.
      * @default false
@@ -116,9 +122,16 @@ export function DateTimePicker({
     setDate(nextDate);
     onValueChange?.(nextDate);
   };
+  const generatedId = useId();
+  const triggerId = id ?? generatedId;
+  const valueId = `${triggerId}-value`;
   return (
     <Popover>
       <PopoverTrigger
+        id={triggerId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
+        aria-describedby={id && !ariaLabel ? valueId : undefined}
         disabled={disablePopover}
         className={cn(
           dateTimePickerVariants({ size, borderWeight, rounded }),
@@ -129,14 +142,20 @@ export function DateTimePicker({
           className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {displayDate ? (
-          <p className='p-0 font-body text-content-primary'>
+          <p id={valueId} className='p-0 font-body text-content-primary'>
             {format(displayDate, 'MMM d, yyyy HH:mm')}
           </p>
         ) : (
-          <p className='p-0 font-body text-content-placeholder'>{placeholder}</p>
+          <p id={valueId} className='p-0 font-body text-content-placeholder'>
+            {placeholder}
+          </p>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
+      <PopoverContent
+        aria-labelledby={triggerId}
+        className={cn('w-auto p-0', classNames?.popoverContent)}
+        align='start'
+      >
         <div className='flex items-stretch gap-0'>
           <Calendar
             defaultMonth={displayDate}

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { format, subDays } from 'date-fns';
 import { ArrowRight, CalendarIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
@@ -56,7 +56,7 @@ const datePickerVariants = cva(
  *
  * For one day, use `DatePicker`. For days with times, use `DateTimeRangePicker`.
  *
- * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself.
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Give the field a `Label`, with the `id` of the field in its `htmlFor`, or an `aria-label`. Screen readers also say the chosen days.
  */
 export function DateRangePicker({
   onValueChange,
@@ -66,6 +66,8 @@ export function DateRangePicker({
   classNames,
   borderWeight,
   size,
+  id,
+  'aria-label': ariaLabel,
   rounded,
   numberOfMonths = 2,
   ...props
@@ -73,6 +75,10 @@ export function DateRangePicker({
   VariantProps<typeof datePickerVariants> & {
     /** How many months the calendar shows next to each other. Use 1 where there is little space. */
     numberOfMonths?: number;
+    /** Use it in the `htmlFor` of a `Label`. */
+    id?: string;
+    /** Name of the field for screen readers, if it has no `Label`. */
+    'aria-label'?: string;
     /**
      * Turns off the field, so that people can't open the calendar.
      * @default false
@@ -131,9 +137,16 @@ export function DateRangePicker({
     setInternalRange(nextRange);
     onValueChange?.(nextRange);
   };
+  const generatedId = useId();
+  const triggerId = id ?? generatedId;
+  const valueId = `${triggerId}-value`;
   return (
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger
+        id={triggerId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
+        aria-describedby={id && !ariaLabel ? valueId : undefined}
         disabled={disablePopover}
         className={cn(
           datePickerVariants({ size, borderWeight, rounded }),
@@ -144,7 +157,7 @@ export function DateRangePicker({
           className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {range.from ? (
-          <div className='flex grow items-center gap-4'>
+          <div id={valueId} className='flex grow items-center gap-4'>
             <p className='grow p-0 text-left font-body text-content-primary'>
               {format(range.from, 'MMM d, yyyy')}
             </p>
@@ -160,14 +173,18 @@ export function DateRangePicker({
             )}
           </div>
         ) : (
-          <div className='flex grow items-center gap-4'>
+          <div id={valueId} className='flex grow items-center gap-4'>
             <p className='grow p-0 text-left font-body text-content-placeholder'>Start date</p>
             <ArrowRight size={14} className='text-content-primary' />
             <p className='grow p-0 text-left font-body text-content-placeholder'>End date</p>
           </div>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popoverContent)} align='start'>
+      <PopoverContent
+        aria-labelledby={triggerId}
+        className={cn('w-auto p-0', classNames?.popoverContent)}
+        align='start'
+      >
         <Calendar
           defaultMonth={range.from}
           mode='single'

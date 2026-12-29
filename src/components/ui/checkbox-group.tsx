@@ -60,7 +60,7 @@ const CheckboxGroupContext = React.createContext<{
  *
  * For one option, use `Checkbox`. To choose only one of the options, use `RadioGroup` or `SegmentedControl`. For a long list, use `DropdownSelect` with `isMulti`.
  *
- * Put a `CheckboxGroupItem` in it for each option. Set `role="group"` with an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about. The options are in a row: add the class `flex-col` to put them below each other.
+ * Put a `CheckboxGroupItem` in it for each option. Set an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about. The options are in a row: add the class `flex-col` to put them below each other.
  */
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (
@@ -117,7 +117,9 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 
     return (
       <CheckboxGroupContext.Provider value={contextValue}>
+        {/** biome-ignore lint/a11y/useSemanticElements: a fieldset would change the element and its ref */}
         <div
+          role='group'
           {...props}
           className={cn('flex flex-row flex-wrap gap-x-4 gap-y-2', className)}
           ref={ref}

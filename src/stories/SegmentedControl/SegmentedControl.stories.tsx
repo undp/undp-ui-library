@@ -13,7 +13,7 @@ const meta = {
   title: 'Components/Segmented Control',
   component: SegmentedControl,
   tags: ['autodocs'],
-  args: { options: OPTIONS, defaultValue: 'chart', onValueChange: fn() },
+  args: { 'aria-label': 'View', options: OPTIONS, defaultValue: 'chart', onValueChange: fn() },
 } satisfies Meta<typeof SegmentedControl>;
 
 export default meta;
@@ -30,6 +30,7 @@ export const Light: Story = {
 /** Use `disabled` on an option that exists but has nothing to show now. */
 export const DisabledOption: Story = {
   args: {
+    'aria-label': 'Level of detail',
     options: [
       { label: 'Country', value: 'country' },
       { label: 'Province', value: 'province' },
@@ -48,6 +49,7 @@ export const SwitchView: Story = {
     return (
       <div className='flex flex-col items-start gap-4'>
         <SegmentedControl
+          aria-label='View'
           options={[
             { label: 'List', value: 'list' },
             { label: 'Tags', value: 'tags' },

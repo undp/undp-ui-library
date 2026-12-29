@@ -9,6 +9,8 @@ import {
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+const ORDINAL_ENDING = /(\d)(st|nd|rd|th)\b/;
+
 function CalendarRoot({ rootRef, ...props }: React.ComponentProps<CustomComponents['Root']>) {
   return <div data-slot='calendar' ref={rootRef} {...props} />;
 }
@@ -190,6 +192,7 @@ function CalendarDayButton({
         className,
       )}
       {...props}
+      aria-label={props['aria-label']?.replace(ORDINAL_ENDING, '$1')}
       color={undefined}
     />
   );

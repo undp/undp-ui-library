@@ -24,19 +24,19 @@ test('a click selects a day and passes it to onSelect', async () => {
     );
   };
   render(<Example />);
-  await userEvent.click(getDay(/January 15th/));
+  await userEvent.click(getDay(/January 15,/));
   expect(onSelect.mock.calls).toEqual([[new Date(2024, 0, 15)]]);
-  expect(getDay(/January 15th/).dataset.selectedSingle).toBe('true');
-  expect(getDay(/January 16th/).dataset.selectedSingle).not.toBe('true');
+  expect(getDay(/January 15,/).dataset.selectedSingle).toBe('true');
+  expect(getDay(/January 16,/).dataset.selectedSingle).not.toBe('true');
 });
 
 test('the arrow keys move the focus to another day', async () => {
   render(<Calendar mode='single' defaultMonth={month} />);
-  await userEvent.click(getDay(/January 15th/));
+  await userEvent.click(getDay(/January 15,/));
   await userEvent.keyboard('{ArrowRight}');
-  expect(document.activeElement).toBe(getDay(/January 16th/));
+  expect(document.activeElement).toBe(getDay(/January 16,/));
   await userEvent.keyboard('{ArrowDown}');
-  expect(document.activeElement).toBe(getDay(/January 23rd/));
+  expect(document.activeElement).toBe(getDay(/January 23,/));
 });
 
 test('marks the start, middle and end of a range', () => {
@@ -47,7 +47,7 @@ test('marks the start, middle and end of a range', () => {
       selected={{ from: new Date(2024, 0, 10), to: new Date(2024, 0, 12) }}
     />,
   );
-  const marks = [/January 10th/, /January 11th/, /January 12th/].map((name) => {
+  const marks = [/January 10,/, /January 11,/, /January 12,/].map((name) => {
     const { rangeStart, rangeMiddle, rangeEnd, selectedSingle } = getDay(name).dataset;
     return [rangeStart, rangeMiddle, rangeEnd, selectedSingle];
   });
@@ -68,16 +68,16 @@ test('a disabled day cannot be selected', async () => {
       onSelect={onSelect}
     />,
   );
-  expect(getDay(/January 15th/).disabled).toBe(true);
-  await userEvent.click(getDay(/January 15th/));
+  expect(getDay(/January 15,/).disabled).toBe(true);
+  await userEvent.click(getDay(/January 15,/));
   expect(onSelect).not.toHaveBeenCalled();
 });
 
 test('shows days of other months, unless showOutsideDays is false', () => {
   const { rerender } = render(<Calendar mode='single' month={month} />);
-  expect(screen.queryByRole('button', { name: /February 1st/ })).not.toBeNull();
+  expect(screen.queryByRole('button', { name: /February 1,/ })).not.toBeNull();
   rerender(<Calendar mode='single' month={month} showOutsideDays={false} />);
-  expect(screen.queryByRole('button', { name: /February 1st/ })).toBeNull();
+  expect(screen.queryByRole('button', { name: /February 1,/ })).toBeNull();
 });
 
 test('className goes to the calendar, and classNames only replaces the parts it names', () => {

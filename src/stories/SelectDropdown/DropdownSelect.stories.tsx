@@ -35,8 +35,6 @@ export const Default: Story = {
 
 /** Use `isMulti` when people can choose more than one option, and `maxTagCount` to keep the field small. */
 export const MultipleOptions: Story = {
-  // The remove button of a selected option is a div with an aria-label but without a role.
-  parameters: { a11y: { test: 'todo' } },
   args: {
     inputId: 'countries',
     isMulti: true,

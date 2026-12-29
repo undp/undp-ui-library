@@ -71,3 +71,8 @@ test('a controlled value only changes with the prop', async () => {
   rerender(ui(['a']));
   expect(screen.getByRole('checkbox', { checked: true })).toBeTruthy();
 });
+
+test('is a group that aria-label can name', () => {
+  render(<CheckboxGroup aria-label='Languages' />);
+  expect(screen.getByRole('group', { name: 'Languages' })).toBeTruthy();
+});

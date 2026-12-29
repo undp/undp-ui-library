@@ -8,7 +8,7 @@ const meta: Meta<typeof Calendar> = {
   component: Calendar,
   subcomponents: { CalendarDayButton },
   tags: ['autodocs'],
-  // Weekday and outside day contrast is 3.05:1, and the names of the day cells do not match their text.
+  // Weekday and outside day contrast is 3.05:1, below 4.5:1.
   parameters: { a11y: { test: 'todo' } },
   args: { mode: 'single' },
 };

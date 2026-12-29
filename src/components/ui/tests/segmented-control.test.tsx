@@ -31,3 +31,8 @@ test('says which option is selected', async () => {
   expect(screen.getByRole('button', { name: 'A', pressed: false })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'B', pressed: true })).toBeTruthy();
 });
+
+test('aria-label names the group', () => {
+  render(<SegmentedControl aria-label='View' options={options} />);
+  expect(screen.getByRole('group', { name: 'View' })).toBeTruthy();
+});

@@ -73,6 +73,7 @@ export function DateTimeRangePicker({
           onValueChange?.({ startDate: nextStart, endDate: endDateValue });
         }}
         placeholder='Start date and time'
+        aria-label={startDateValue && 'Start date and time'}
         rounded={rounded}
         disablePopover={disablePopover}
         borderWeight={borderWeight}
@@ -111,6 +112,7 @@ export function DateTimeRangePicker({
           onValueChange?.({ startDate: startDateValue, endDate: nextEnd });
         }}
         placeholder='End date and time'
+        aria-label={endDateValue && 'End date and time'}
         rounded={rounded}
         disablePopover={disablePopover}
         borderWeight={borderWeight}

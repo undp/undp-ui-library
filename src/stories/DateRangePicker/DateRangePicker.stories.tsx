@@ -2,16 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { differenceInCalendarDays } from 'date-fns';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { DateRangePicker, P } from '@/index';
+import { DateRangePicker, Label, P } from '@/index';
 
 const meta = {
   title: 'Components/Date Range Picker',
   component: DateRangePicker,
   tags: ['autodocs'],
   argTypes: { value: { control: false }, defaultValue: { control: false } },
-  args: { onValueChange: fn() },
+  args: { id: 'mission-field', onValueChange: fn() },
   render: (args) => (
-    <div className='w-96 max-w-full'>
+    <div className='flex w-96 max-w-full flex-col gap-2'>
+      <Label htmlFor={args.id}>Reporting period</Label>
       <DateRangePicker {...args} />
     </div>
   ),
@@ -42,15 +43,17 @@ export const TripLength: Story = {
       to: new Date(2026, 8, 18),
     });
     return (
-      <fieldset className='w-96 max-w-full'>
-        <legend className='mb-2 text-content-primary text-sm'>Days of the mission</legend>
-        <DateRangePicker value={trip} onValueChange={setTrip} />
+      <div className='w-96 max-w-full'>
+        <Label htmlFor='mission' className='mb-2'>
+          Days of the mission
+        </Label>
+        <DateRangePicker id='mission' value={trip} onValueChange={setTrip} />
         <P marginBottom='none' className='mt-4' role='status'>
           {trip.from && trip.to
             ? `${differenceInCalendarDays(trip.to, trip.from) + 1} days`
             : 'Choose the last day.'}
         </P>
-      </fieldset>
+      </div>
     );
   },
 };

@@ -558,7 +558,7 @@ const buttonUnselectedVariants = cva(
  *
  * For options with longer text, or in a form, use `RadioGroup`. For more options, use `DropdownSelect`. To turn one thing on or off, use `Switch`. To move between parts of a page, use `Tabs`.
  *
- * Use `defaultValue` if the control can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Without either, the first option is selected.
+ * Use `defaultValue` if the control can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Without either, the first option is selected. Set an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about.
  */
 function SegmentedControl(
   props: {
@@ -576,6 +576,10 @@ function SegmentedControl(
     onValueChange?: (d: string) => void;
     /** Classes for the element around the options. */
     className?: string;
+    /** Name of the control for screen readers, such as "View". */
+    'aria-label'?: string;
+    /** The `id` of the text on the page that names the control. Use it instead of `aria-label`. */
+    'aria-labelledby'?: string;
     /**
      * Space between the options and the edge of the control. It only changes the `light` variant.
      * @default base
@@ -628,7 +632,11 @@ function SegmentedControl(
   const activeValue = selected ?? options[0]?.value;
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset would change the element
     <div
+      role='group'
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
       className={cn(
         segmentedButtonVariants({ size, variant, rounded }),
         className,

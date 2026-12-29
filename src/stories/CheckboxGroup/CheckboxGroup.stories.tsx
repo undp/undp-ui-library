@@ -9,7 +9,6 @@ const meta: Meta<typeof CheckboxGroup> = {
   subcomponents: { CheckboxGroupItem },
   tags: ['autodocs'],
   args: {
-    role: 'group',
     'aria-label': 'Languages',
     defaultValue: ['en'],
     onValueChange: fn(),
@@ -38,7 +37,6 @@ export const Vertical: Story = {
         Which documents do you want to receive?
       </P>
       <CheckboxGroup
-        role='group'
         aria-labelledby='documents-label'
         className='flex-col'
         defaultValue={['summary']}
@@ -65,7 +63,6 @@ export const FilterWithClearButton: Story = {
     return (
       <div className='flex flex-col items-start gap-4'>
         <CheckboxGroup
-          role='group'
           aria-label='Regions'
           className='flex-col'
           value={regions}
