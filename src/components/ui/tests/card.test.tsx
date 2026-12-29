@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
-import { CardHeader, CardImage } from '../card';
+import { Card, CardHeader, CardImage } from '../card';
 import {
   PageWideCardContainer,
   PageWideCardContent,
@@ -65,4 +65,20 @@ test.each([
   expect(screen.getByRole('presentation')).toBeTruthy();
   rerender(element('A cat'));
   expect(screen.getByRole('img', { name: 'A cat' })).toBeTruthy();
+});
+
+test('hoverColor={false} removes every hover class, and keeps the colours', () => {
+  const { rerender } = render(<Card backgroundColor='sdg-1'>Card</Card>);
+  const { classList } = screen.getByText('Card');
+  expect(classList.contains('hover:bg-sdg-1-hover')).toBe(true);
+  expect(classList.contains('group')).toBe(true);
+  rerender(
+    <Card backgroundColor='sdg-1' hoverColor={false}>
+      Card
+    </Card>,
+  );
+  expect([...classList].filter((name) => name === 'group' || name.includes('hover'))).toEqual([]);
+  expect(classList.contains('bg-sdg-1')).toBe(true);
+  expect(classList.contains('text-content-reverse')).toBe(true);
+  expect(screen.getByText('Card').getAttributeNames()).toEqual(['class']);
 });

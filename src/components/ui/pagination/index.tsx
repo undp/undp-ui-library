@@ -39,14 +39,28 @@ const getPageNumbers = (currentPageNo: number, totalPages: number) => {
   return pages;
 };
 
+/**
+ * Splits a long list or table into pages, with buttons for the page numbers, the previous page and the next page.
+ *
+ * It only shows the buttons. Use the page number from `onValueChange` to show the right items yourself.
+ */
 function Pagination(props: {
+  /**
+   * Page to start on, if the component can keep the current page itself. Use `page` if you need to change the page from outside.
+   * @default 1
+   */
   defaultPage?: number;
-  /** Controlled current page. Update it in `onValueChange`. */
+  /** Current page, if you keep it yourself. Update it in `onValueChange`. */
   page?: number;
+  /** Number of items in the whole list, not the number of pages. */
   total: number;
+  /** Number of items on one page. */
   pageSize: number;
+  /** Called with the new page number, starting at 1. */
   onValueChange: (page: number) => void;
+  /** Classes for the `nav` element around all buttons. */
   className?: string;
+  /** Classes for the parts: `list` for the page number buttons, `active` for the current page, `navigation` for the previous and next buttons, `ellipsis` for the dots, and `control` for the `nav` element, just like `className`. */
   classNames?: {
     control?: string;
     list?: string;

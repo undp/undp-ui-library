@@ -11,15 +11,34 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows content on top of the page, and blocks the page until people close it.
+ *
+ * For content that slides in from the side, use `Drawer`. For something small next to the element people clicked, use `Popover`. For a short hint, use `Tooltip`.
+ *
+ * It has no trigger of its own: keep the open state yourself, and set `open` to `false` in `onClose`. Always give it a `title`, because screen readers use it as the name.
+ */
 function Modal(props: {
+  /** Heading at the top, and the name that screen readers read out. Without it, they only hear "Dialog". */
   title?: string;
+  /** Short text under the title. Screen readers read it out when the modal opens. */
   description?: string;
+  /** Content between the description and the footer. */
   children?: ReactNode;
+  /** Content at the bottom, such as the buttons to save or cancel. */
   footer?: ReactNode;
+  /** Shows the modal. It only opens and closes with this prop. */
   open?: boolean;
+  /** Called when people click the close button or outside the modal, or press Escape. Set `open` to `false` here. */
   onClose?: () => void;
+  /** Classes for the modal itself, for example to change its width. */
   className?: string;
+  /**
+   * Shows the round close button in the corner. If you hide it, add another way to close the modal.
+   * @default true
+   */
   showCloseButton?: boolean;
+  /** Classes for the parts: `title`, `description` and `footer`, `overlay` for the layer behind the modal, and `closeButton` for the round button in the corner. */
   classNames?: {
     title?: string;
     description?: string;
@@ -27,6 +46,10 @@ function Modal(props: {
     overlay?: string;
     closeButton?: string;
   };
+  /**
+   * Adds the modal at the end of the page. With `false`, it stays where you put it in the page.
+   * @default true
+   */
   inPortal?: boolean;
 }) {
   const {

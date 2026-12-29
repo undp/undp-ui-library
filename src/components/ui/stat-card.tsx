@@ -8,6 +8,10 @@ const cardVariants = cva(
   'group bg-surface box-border items-stretch p-8 transition-all duration-400',
   {
     variants: {
+      /**
+       * Background of the card on hover. Use `none` to turn it off, and also set `hoverColor='none'` on `StatCardValue` to turn off the hover effect of the number.
+       * @default default
+       */
       hoverColor: {
         default: 'hover:bg-card-hover-color',
         primary: 'hover:bg-primary',

@@ -17,6 +17,10 @@ const buttonVariants = cva(
         link: 'bg-transparent text-content-primary [&_.button-end-icon]:text-(--btn)',
         'link-reverse': 'bg-transparent text-content-reverse [&_.button-end-icon]:text-(--btn)',
       },
+      /**
+       * Colour of the background. In `outline` and `text` it is the colour of the text, and in the link variants of the icon after the text. The `icon` variant uses `surface-md` by default.
+       * @default primary
+       */
       color: {
         primary:
           '[--btn:var(--color-primary)] [--btn-hover:var(--color-primary-hover)] [--btn-ink:var(--color-content-reverse)]',
@@ -128,12 +132,20 @@ const buttonVariants = cva(
         'older-adult':
           '[--btn:var(--color-categorical-older-adult)] [--btn-hover:var(--color-categorical-older-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
       } satisfies Record<ColorName, string>,
+      /**
+       * Text size. The space around the text is set by `padding`.
+       * @default base
+       */
       size: {
         base: 'text-base leading-xs',
         xs: 'text-xs leading-xs',
         sm: 'text-sm leading-xs',
         xl: 'text-xl leading-xs',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -143,6 +155,10 @@ const buttonVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
+      /**
+       * Space around the content. Use `none` to line up a `text` or `link` button with the text around it.
+       * @default base
+       */
       padding: {
         base: 'py-4 px-6 data-[variant=icon]:py-6',
         sm: 'px-4 py-2 data-[variant=icon]:py-4',
@@ -164,17 +180,36 @@ type ButtonVariants = VariantProps<typeof buttonVariants>;
 type EndIcon = 'arrow' | 'arrow-2' | 'download' | 'external-link' | 'none';
 
 type ButtonIconProps =
-  | { variant: 'icon'; endIcon?: 'none' }
+  | {
+      /**
+       * How much the button stands out. Use `primary` for the main action, `outline` for a less important one and `text` for the least important one. `link` and `link-reverse` are for links, on a light and on a dark background. `icon` is for a button with only an icon.
+       */
+      variant: 'icon';
+      /**
+       * Icon after the text. `primary`, `link` and `link-reverse` show `arrow` unless you set `none`. `arrow-2` only works with the two link variants, and `icon` never shows an end icon.
+       */
+      endIcon?: 'none';
+    }
   | { variant: 'link' | 'link-reverse'; endIcon?: EndIcon }
   | { variant?: 'primary' | 'outline' | 'text' | null; endIcon?: Exclude<EndIcon, 'arrow-2'> };
 
 export type ButtonProps = React.ComponentProps<'button'> &
   Omit<ButtonVariants, 'variant'> &
-  ButtonIconProps & { asChild?: boolean };
+  ButtonIconProps & {
+    /** Gives the look of the button to the element inside it, such as a link, instead of adding a `<button>`. */
+    asChild?: boolean;
+  };
 
 const hasDefaultArrow = (variant: ButtonVariants['variant']) =>
   variant === 'primary' || variant === 'link' || variant === 'link-reverse';
 
+/**
+ * Starts an action, such as saving a form or opening a modal.
+ *
+ * To go to another page, use `asChild` with a link inside, so that it stays a real link. To choose one of a few options, use `SegmentedControl`.
+ *
+ * It doesn't submit a form unless you set `type='submit'`. A button with only an icon needs an `aria-label`.
+ */
 function Button({
   className,
   variant = 'primary',

@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import {
   Button,
   Card,
@@ -10,128 +8,35 @@ import {
   CardImage,
   CardTag,
   CardTitle,
+  Grid,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Card>;
+const IMAGE =
+  'https://plus.unsplash.com/premium_photo-1738857914575-3d3b2fb7064e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof Card> = {
   title: 'UI/Cards/Basic',
   component: Card,
+  subcomponents: { CardHeader, CardTag, CardImage, CardTitle, CardDescription, CardFooter },
   tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: { type: 'inline-radio' },
-      options: ['with-image', 'without-image'],
-      defaultValue: { summary: 'with-image' },
-    },
-    backgroundColor: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'surface',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'error',
-        'info',
-        'warning',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'white' },
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['xs', 'sm', 'base', 'lg', 'xl', 'full'],
-      defaultValue: { summary: 'full' },
-    },
-    border: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: true },
-    },
-  },
-  args: {
-    variant: 'with-image',
-    backgroundColor: 'background',
-    size: 'full',
-    border: true,
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Card {...args}>
-          <CardHeader>
-            <CardTag>Tag here</CardTag>
-            {args.variant === 'with-image' ? (
-              <CardImage src='https://plus.unsplash.com/premium_photo-1738857914575-3d3b2fb7064e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' />
-            ) : null}
-            <CardTitle>Card title</CardTitle>
-            <CardDescription>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu
-              sagittis facilisis. Class aptent taciti sociosqu ad litora torquent per conubia
-              nostra, per inceptos himenaeos.
-            </CardDescription>
-          </CardHeader>
-          <CardFooter>
-            <Button variant='link' padding='none'>
-              Read more
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
-    );
-  },
+  args: { hoverColor: false },
+  render: (args) => (
+    <Card {...args}>
+      <CardHeader>
+        <CardTag>Climate</CardTag>
+        <CardImage src={IMAGE} />
+        <CardTitle>Preparing cities for extreme heat</CardTitle>
+        <CardDescription>
+          How local governments, health workers and residents plan for hotter summers together.
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button asChild variant='link' padding='none'>
+          <a href='https://www.undp.org/'>Read the story</a>
+        </Button>
+      </CardFooter>
+    </Card>
+  ),
 };
 
 export default meta;
@@ -139,3 +44,102 @@ export default meta;
 type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {};
+
+/** Use `without-image` for items that have no good image, so that the title sits closer to the tag. */
+export const WithoutImage: Story = {
+  render: () => (
+    <Card hoverColor={false} variant='without-image' size='base'>
+      <CardHeader>
+        <CardTag>Job</CardTag>
+        <CardTitle>Programme analyst, Nairobi</CardTitle>
+        <CardDescription>Support the energy projects of the country office.</CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button variant='outline'>Apply</Button>
+        <Button variant='text'>Save for later</Button>
+      </CardFooter>
+    </Card>
+  ),
+};
+
+const STORIES = [
+  {
+    tag: 'Climate',
+    title: 'Preparing cities for extreme heat',
+    description: 'How local governments and residents plan for hotter summers together.',
+  },
+  {
+    tag: 'Energy',
+    title: 'Solar power for rural clinics',
+    description:
+      'With reliable electricity, health workers can keep vaccines cold, use medical equipment and treat patients after dark.',
+  },
+  {
+    tag: 'Governance',
+    title: 'More women in local councils',
+    description: 'Training and mentoring for first-time candidates.',
+  },
+];
+
+/** Use a `Grid` for a list of cards. The cards in a row get the same height, with the links at the bottom. */
+export const InGrid: Story = {
+  render: () => (
+    <Grid>
+      {STORIES.map(({ tag, title, description }) => (
+        <Card key={title} hoverColor={false}>
+          <CardHeader>
+            <CardTag>{tag}</CardTag>
+            <CardImage src={IMAGE} />
+            <CardTitle>{title}</CardTitle>
+            <CardDescription>{description}</CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Button asChild variant='link' padding='none'>
+              <a href='https://www.undp.org/' aria-label={`Read the story: ${title}`}>
+                Read the story
+              </a>
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </Grid>
+  ),
+};
+
+/** Use `backgroundColor` to show what a card belongs to, such as one of the SDGs. The text gets a colour that goes with it. */
+export const BackgroundColor: Story = {
+  render: () => (
+    <Card hoverColor={false} variant='without-image' backgroundColor='sdg-16' size='base'>
+      <CardHeader>
+        <CardTag>SDG 16</CardTag>
+        <CardTitle>Peace, justice and strong institutions</CardTitle>
+        <CardDescription>
+          Projects that help people take part in decisions and get access to justice.
+        </CardDescription>
+      </CardHeader>
+      <CardFooter>
+        <Button asChild variant='link-reverse' padding='none' color='background'>
+          <a href='https://www.undp.org/'>See the projects</a>
+        </Button>
+      </CardFooter>
+    </Card>
+  ),
+};
+
+/** Keep `hoverColor` on when the whole card is one link, so that people see that they can click anywhere on it. */
+export const WholeCardIsLink: Story = {
+  render: () => (
+    <a href='https://www.undp.org/' className='block w-1/2'>
+      <Card>
+        <CardHeader>
+          <CardTag>Climate</CardTag>
+          <CardImage src={IMAGE} />
+          <CardTitle>Preparing cities for extreme heat</CardTitle>
+          <CardDescription>
+            How local governments and residents plan for hotter summers together.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+    </a>
+  ),
+};

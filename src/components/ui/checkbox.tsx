@@ -10,6 +10,10 @@ const checkBoxVariants = cva(
   'peer h-4 w-4 shrink-0 rounded bg-background focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled',
   {
     variants: {
+      /**
+       * Colour of the border and the tick, such as `primary`, `error` or `sdg-5`.
+       * @default primary
+       */
       color: {
         primary: 'border-primary group-hover:border-primary-light',
         secondary: 'border-secondary group-hover:border-secondary-light',
@@ -69,10 +73,18 @@ const checkBoxVariants = cva(
         >,
         string
       >,
+      /**
+       * Thickness of the border and the tick.
+       * @default normal
+       */
       borderWeight: {
         light: 'border',
         normal: 'border-2',
       },
+      /**
+       * How round the corners of the box are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -160,11 +172,20 @@ const checkVariants = cva('h-4 w-4', {
     borderWeight: 'normal',
   },
 });
+/**
+ * Lets people turn one option on or off, or accept something, usually before they submit a form.
+ *
+ * For several options that belong together, use `CheckboxGroup`. For a setting that changes right away, use `Switch`. To choose only one option, use `RadioGroup` or `SegmentedControl`.
+ *
+ * Use `defaultChecked` if the checkbox can keep its own state. Use `checked` with `onCheckedChange` if you keep the state yourself. The value `indeterminate` shows a dash, for example when only some items of a list are selected.
+ */
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> &
     VariantProps<typeof checkBoxVariants> & {
+      /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
       label?: string;
+      /** Classes for the parts: `label` for the text, `checkbox` for the box and `icon` for the tick or dash. `className` goes to the element around them. */
       classNames?: {
         label?: string;
         checkbox?: string;

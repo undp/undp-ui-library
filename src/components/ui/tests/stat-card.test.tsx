@@ -50,3 +50,13 @@ test.each(parts)('%s: className, ref and other props go to its element', (_name,
   expect(element.classList.contains('my-part')).toBe(true);
   expect(element.dataset.test).toBe('yes');
 });
+
+test("hoverColor='none' turns off the hover effect of the card and the number", () => {
+  render(
+    <StatCard hoverColor='none' data-testid='card'>
+      <StatCardValue hoverColor='none'>42</StatCardValue>
+    </StatCard>,
+  );
+  const elements = [screen.getByTestId('card'), screen.getByRole('heading', { name: '42' })];
+  expect(elements.filter(({ className }) => className.includes('hover'))).toEqual([]);
+});

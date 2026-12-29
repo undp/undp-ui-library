@@ -4,12 +4,20 @@ import * as React from 'react';
 import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
-const cardVariants = cva('flex flex-col justify-between items-stretch group', {
+const cardVariants = cva('flex flex-col justify-between items-stretch', {
   variants: {
+    /**
+     * Space under `CardTag`: use `with-image` if a `CardImage` comes after it, and `without-image` if the title does.
+     * @default with-image
+     */
     variant: {
       'with-image': '[&_.card-tag]:pb-[26px]',
       'without-image': '[&_.card-tag]:pb-4',
     },
+    /**
+     * Background of the card. It also sets a text colour.
+     * @default background
+     */
     backgroundColor: {
       transparent: 'bg-transparent text-content-primary',
       background: 'bg-background hover:bg-surface text-content-primary',
@@ -84,6 +92,10 @@ const cardVariants = cva('flex flex-col justify-between items-stretch group', {
         >,
       string
     >,
+    /**
+     * Width compared to the space around it, from a quarter (`xs`) to all of it (`full`). In a `Grid`, keep `full`.
+     * @default full
+     */
     size: {
       xs: 'w-1/4',
       sm: 'w-1/3',
@@ -103,29 +115,49 @@ const cardVariants = cva('flex flex-col justify-between items-stretch group', {
 interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
+  /** Shows a line at the top of the card. */
   border?: boolean;
+  /**
+   * Changes the background when people hover over the card, except with `transparent`. `false` turns off every hover effect, also the one of `CardImage`. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
+   */
+  hoverColor?: boolean;
 }
 
+/**
+ * Shows one item, such as a project or a story, with a tag, image, title, description and links.
+ *
+ * For a card with an image behind the text, use `FeaturedCard`. For a publication that is one big link, use `ResourceCard`. For one item across the whole page, use `PageWideCard`. For a number, use `StatCard`.
+ *
+ * Put `CardTag`, `CardImage`, `CardTitle` and `CardDescription` in `CardHeader`, and the buttons in `CardFooter`. In cards of the same height, the footers then line up at the bottom. The card itself isn't a link.
+ */
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, border = true, size, variant, backgroundColor, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn(
-        cardVariants({ size, backgroundColor, variant }),
-        border === false ? '' : 'border-foreground border-t-2',
-        className,
-      )}
-      {...props}
-    />
-  ),
+  (
+    { className, border = true, hoverColor = true, size, variant, backgroundColor, ...props },
+    ref,
+  ) => {
+    const classes = cardVariants({ size, backgroundColor, variant });
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          hoverColor ? ['group', classes] : classes.replace(/hover:\S+/g, ''),
+          border === false ? '' : 'border-foreground border-t-2',
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
 );
 Card.displayName = 'Card';
 
+/** Holds everything above the footer: the tag, image, title and description. */
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ ...props }, ref) => <div ref={ref} {...props} />,
 );
 CardHeader.displayName = 'CardHeader';
 
+/** Holds the buttons or links, at the bottom of the card. */
 const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
@@ -137,6 +169,7 @@ const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 CardFooter.displayName = 'CardFooter';
 
+/** Small text in capitals at the top, such as the topic or type of the item. */
 const CardTag = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -153,6 +186,7 @@ const CardTag = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHe
 );
 CardTag.displayName = 'CardTag';
 
+/** Title of the card. It is a `div`, so put a heading element inside if it should be in the heading structure of the page. */
 const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -169,6 +203,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
 );
 CardTitle.displayName = 'CardTitle';
 
+/** Short text under the title. */
 const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -182,12 +217,19 @@ const CardDescription = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 );
 CardDescription.displayName = 'CardDescription';
 
+/** Image across the full width of the card, cropped to a fixed height. */
 const CardImage = React.forwardRef<
   HTMLImageElement,
   React.HTMLAttributes<HTMLImageElement> & {
+    /** Address of the image. */
     src: string;
+    /** Describes the image for screen readers. Leave it out if the image is only decoration. */
     alt?: string;
+    /**
+     * Shows a colour over the image when people hover over the card. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
+     */
     hoverColor?: boolean;
+    /** Classes for the parts: `image` for the image. `className` goes to the element around it. */
     classNames?: {
       image?: string;
     };

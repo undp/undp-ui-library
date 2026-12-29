@@ -1,52 +1,109 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, Input, Label, Modal, P } from '@/index';
 
-import { Modal, P } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Modal>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Modal',
   component: Modal,
   tags: ['autodocs'],
-  argTypes: {
-    title: { control: { type: 'text' } },
-    description: { control: { type: 'text' } },
-    open: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: true },
-    },
-    className: { control: { type: 'text' } },
-    classNames: { control: { type: 'object' } },
-    showCloseButton: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: true },
-    },
-  },
+  argTypes: { open: { control: false }, children: { control: false }, footer: { control: 'text' } },
   args: {
-    title: 'Modal title',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.',
-    footer: <P>This is footer</P>,
+    title: 'About this indicator',
+    description: 'Human Development Index',
+    children: (
+      <P marginBottom='none'>
+        The index combines three areas: a long and healthy life, access to knowledge, and a decent
+        standard of living.
+      </P>
+    ),
+    onClose: fn(),
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
+  render: function Render(args) {
+    const [open, setOpen] = useState(false);
     return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Modal {...args}>
-          <P>Modal content as ReactNode</P>
-        </Modal>
-      </div>
+      <>
+        <Button onClick={() => setOpen(true)}>About this indicator</Button>
+        <Modal
+          {...args}
+          open={open}
+          onClose={() => {
+            setOpen(false);
+            args.onClose?.();
+          }}
+        />
+      </>
+    );
+  },
+} satisfies Meta<typeof Modal>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+/** Use a small modal to ask people to confirm something that can't be undone. */
+export const Confirmation: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
+    return (
+      <>
+        <Button variant='outline' color='error' onClick={() => setOpen(true)}>
+          Delete project
+        </Button>
+        <Modal
+          open={open}
+          onClose={close}
+          className='max-w-xl'
+          title='Delete this project?'
+          description="The project and its documents will be removed. You can't undo this."
+          footer={
+            <div className='flex flex-wrap gap-4'>
+              <Button color='error' endIcon='none' onClick={close}>
+                Delete project
+              </Button>
+              <Button variant='outline' onClick={close}>
+                Keep project
+              </Button>
+            </div>
+          }
+        />
+      </>
     );
   },
 };
 
-export default meta;
-
-type Story = StoryObj<typeof Modal>;
-
-export const Default: Story = {};
+/** Use a modal for a short form, so that people can go on where they were after they save it. */
+export const WithForm: Story = {
+  render: function Render() {
+    const [open, setOpen] = useState(false);
+    const [contact, setContact] = useState('Country office, Nairobi');
+    return (
+      <>
+        <P>Contact: {contact}</P>
+        <Button onClick={() => setOpen(true)}>Edit contact</Button>
+        <Modal
+          open={open}
+          onClose={() => setOpen(false)}
+          className='max-w-2xl'
+          title='Edit contact'
+        >
+          <form
+            className='flex flex-col items-start gap-4'
+            onSubmit={(event) => {
+              event.preventDefault();
+              setContact(String(new FormData(event.currentTarget).get('contact')));
+              setOpen(false);
+            }}
+          >
+            <Label htmlFor='contact'>Name or office</Label>
+            <Input id='contact' name='contact' defaultValue={contact} required />
+            <Button type='submit'>Save contact</Button>
+          </form>
+        </Modal>
+      </>
+    );
+  },
+};

@@ -136,17 +136,25 @@ const H1 = React.forwardRef<
   </h1>
 ));
 
+const metricHover =
+  'hover:text-(--hover-color) group-hover:text-(--hover-color) group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px]';
+
 const metricVariant = cva(
-  'mt-0 mr-0 ml-0 p-0 text-left tracking-[0.05rem] font-bold font-heading text-shadow-none text-transparent [-webkit-text-stroke:2px_var(--outline-color)] hover:text-(--hover-color) group-hover:text-(--hover-color) rtl:text-right group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px] transition-all duration-100',
+  'mt-0 mr-0 ml-0 p-0 text-left tracking-[0.05rem] font-bold font-heading text-shadow-none text-transparent [-webkit-text-stroke:2px_var(--outline-color)] rtl:text-right transition-all duration-100',
   {
     variants: {
       color: {
         default: '[--outline-color:var(--content-primary)]',
         reverse: '[--outline-color:var(--content-reverse)]',
       },
+      /**
+       * Colour that fills the number on hover. Use `none` to turn the hover effect off.
+       * @default default
+       */
       hoverColor: {
-        default: '[--hover-color:var(--content-primary)]',
-        reverse: '[--hover-color:var(--content-reverse)]',
+        default: `[--hover-color:var(--content-primary)] ${metricHover}`,
+        reverse: `[--hover-color:var(--content-reverse)] ${metricHover}`,
+        none: '',
       },
       size: {
         base: 'text-h2-responsive',
