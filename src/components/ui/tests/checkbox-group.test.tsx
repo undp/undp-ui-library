@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { expect, test } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { expect, test, vi } from 'vitest';
 import { CheckboxGroup, CheckboxGroupItem } from '../checkbox-group';
 
 test('passes rounded to its items, also when it changes', () => {
@@ -36,4 +37,37 @@ test('an item adds its classNames to the ones from the group', () => {
   expect(screen.getByText('A').classList.contains('text-sm')).toBe(true);
   expect(screen.getByText('A').classList.contains('italic')).toBe(true);
   expect(container.querySelector('svg')?.classList.contains('opacity-50')).toBe(true);
+});
+
+test('clicks add and remove values, starting from defaultValue', async () => {
+  const onValueChange = vi.fn();
+  render(
+    <CheckboxGroup defaultValue={['a']} onValueChange={onValueChange}>
+      <CheckboxGroupItem value='a' label='A' />
+      <CheckboxGroupItem value='b' label='B' />
+    </CheckboxGroup>,
+  );
+  const getChecked = () =>
+    screen.getAllByRole('checkbox').map((box) => box.getAttribute('aria-checked'));
+  expect(getChecked()).toEqual(['true', 'false']);
+  await userEvent.click(screen.getByText('B'));
+  expect(getChecked()).toEqual(['true', 'true']);
+  await userEvent.click(screen.getByRole('checkbox', { name: 'A' }));
+  expect(getChecked()).toEqual(['false', 'true']);
+  expect(onValueChange.mock.calls).toEqual([[['a', 'b']], [['b']]]);
+});
+
+test('a controlled value only changes with the prop', async () => {
+  const onValueChange = vi.fn();
+  const ui = (value: string[]) => (
+    <CheckboxGroup value={value} onValueChange={onValueChange}>
+      <CheckboxGroupItem value='a' label='A' />
+    </CheckboxGroup>
+  );
+  const { rerender } = render(ui([]));
+  await userEvent.click(screen.getByText('A'));
+  expect(onValueChange).toHaveBeenCalledWith(['a']);
+  expect(screen.getByRole('checkbox', { checked: false })).toBeTruthy();
+  rerender(ui(['a']));
+  expect(screen.getByRole('checkbox', { checked: true })).toBeTruthy();
 });
