@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { SegmentedControl } from '../segmented-control';
 
 const options = [
@@ -35,4 +35,18 @@ test('says which option is selected', async () => {
 test('aria-label names the group', () => {
   render(<SegmentedControl aria-label='View' options={options} />);
   expect(screen.getByRole('group', { name: 'View' })).toBeTruthy();
+});
+
+test('a controlled value only changes with the prop', async () => {
+  const onValueChange = vi.fn();
+  const props = { options, classNames, onValueChange };
+  const { rerender } = render(<SegmentedControl {...props} value='a' />);
+  await userEvent.click(screen.getByRole('button', { name: 'B' }));
+  expect(onValueChange.mock.calls).toEqual([['b']]);
+  expect(isActive('A')).toBe(true);
+
+  rerender(<SegmentedControl {...props} value='b' />);
+  expect(isActive('B')).toBe(true);
+  rerender(<SegmentedControl {...props} />);
+  expect(isActive('A')).toBe(true);
 });

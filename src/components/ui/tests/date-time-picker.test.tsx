@@ -70,6 +70,19 @@ test('picking a time first uses the current date', async () => {
   expect(screen.getByText('14:00')).toBeTruthy();
 });
 
+test('picking a time first skips the days in disabledDates', async () => {
+  const onChange = vi.fn();
+  render(
+    <DateTimePicker
+      disabledDates={[new Date(2026, 2, 15), { dayOfWeek: [1] }]}
+      onValueChange={onChange}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button'));
+  await clickTime('HH', '14');
+  expect(onChange.mock.calls).toEqual([[new Date(2026, 2, 17, 14, 0)]]);
+});
+
 test('the panel shows the time and month of value and follows it', async () => {
   const { rerender } = render(<DateTimePicker value={new Date(2026, 6, 8, 16, 45)} />);
   await userEvent.click(screen.getByRole('button'));
@@ -91,5 +104,25 @@ test('each click keeps the other parts of value', async () => {
     [new Date(2026, 6, 20, 16, 45)],
     [new Date(2026, 6, 8, 3, 45)],
     [new Date(2026, 6, 8, 16, 10)],
+  ]);
+});
+
+test('a disabled hour or minute is never chosen for the user', async () => {
+  const onChange = vi.fn();
+  render(
+    <DateTimePicker
+      onValueChange={onChange}
+      disabledHours={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
+      disabledMinutes={[0, 1, 2, 3, 4]}
+    />,
+  );
+  await userEvent.click(screen.getByRole('button'));
+  await clickDay(new Date(2026, 2, 10));
+  await clickTime('MM', '30');
+  await clickDay(new Date(2026, 2, 11));
+  expect(onChange.mock.calls).toEqual([
+    [new Date(2026, 2, 10, 9, 5)],
+    [new Date(2026, 2, 10, 9, 30)],
+    [new Date(2026, 2, 11, 9, 30)],
   ]);
 });

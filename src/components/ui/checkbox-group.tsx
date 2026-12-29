@@ -133,7 +133,10 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 CheckboxGroup.displayName = 'CheckboxGroup';
 
 interface CheckboxGroupItemProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>, 'value'> {
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+    'value' | 'checked' | 'defaultChecked'
+  > {
   /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
   label?: string;
   /** Classes for the parts of this checkbox, on top of the ones from the group: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around them. */
@@ -150,7 +153,7 @@ interface CheckboxGroupItemProps
 const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   CheckboxGroupItemProps
->(({ value, classNames, ...props }, ref) => {
+>(({ value, classNames, onCheckedChange, ...props }, ref) => {
   const {
     selectedValues,
     onValueChange,
@@ -174,7 +177,10 @@ const CheckboxGroupItem = React.forwardRef<
       rounded={rounded}
       borderWeight={borderWeight}
       checked={selectedValues.includes(value)}
-      onCheckedChange={(checked) => onValueChange(value, checked === true)}
+      onCheckedChange={(checked) => {
+        onValueChange(value, checked === true);
+        onCheckedChange?.(checked);
+      }}
     />
   );
 });

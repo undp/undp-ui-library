@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { format } from 'date-fns';
+import { addDays, format, startOfDay } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import { useId, useState } from 'react';
-import type { Matcher, PropsSingle } from 'react-day-picker';
+import { dateMatchModifiers, type Matcher, type PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -52,6 +52,24 @@ const dateTimePickerVariants = cva(
   },
 );
 
+const getNextAllowed = (value: number, count: number, disabled: number[]) =>
+  Array.from({ length: count }, (_, i) => (value + i) % count).find((i) => !disabled.includes(i)) ??
+  value;
+
+const getNextAllowedDay = (disabledDates: Matcher | Matcher[] = []) => {
+  const today = startOfDay(new Date());
+  return (
+    Array.from({ length: 366 }, (_, i) => addDays(today, i)).find(
+      (day) => !dateMatchModifiers(day, disabledDates),
+    ) ?? today
+  );
+};
+
+const scrollToSelected = (list: HTMLDivElement | null) => {
+  const selected = list?.querySelector<HTMLElement>('[aria-pressed="true"]');
+  if (list && selected) list.scrollTop = selected.offsetTop - list.clientHeight / 2;
+};
+
 /**
  * A field that opens a calendar with a list of hours and minutes, where people choose a day and a time.
  *
@@ -62,8 +80,8 @@ const dateTimePickerVariants = cva(
 export function DateTimePicker({
   value,
   defaultValue,
-  disablePopover,
   rounded,
+  disabledDates,
   disabled,
   classNames,
   borderWeight,
@@ -85,7 +103,7 @@ export function DateTimePicker({
      * Turns off the field, so that people can't open the calendar.
      * @default false
      */
-    disablePopover?: boolean;
+    disabled?: boolean;
     /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
       popoverTrigger?: string;
@@ -96,14 +114,14 @@ export function DateTimePicker({
     value?: Date;
     /** The chosen day and time at the start, if the field can keep its own state. */
     defaultValue?: Date;
-    /** Runs each time people click a day, an hour or a minute. The time is 00:00 until people choose one, and the day is today if they choose a time first. */
+    /** Runs each time people click a day, an hour or a minute. The time is 00:00, or the first allowed time after it, until people choose one, and the day is today, or the first allowed day after it, if they choose a time first. */
     onValueChange?: (date?: Date) => void;
     /** Hours that people can't choose, from 0 to 23. They are the same for every day. */
     disabledHours?: number[];
     /** Minutes that people can't choose, from 0 to 59. They are the same for every hour. */
     disabledMinutes?: number[];
-    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disablePopover`. */
-    disabled?: Matcher | Matcher[];
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disabled`. */
+    disabledDates?: Matcher | Matcher[];
     /** Text in the field while no day is chosen. */
     placeholder?: string;
   }) {
@@ -118,7 +136,12 @@ export function DateTimePicker({
   const minute = displayDate?.getMinutes() ?? 0;
   const updateDate = (day: Date, nextHour: number, nextMinute: number) => {
     const nextDate = new Date(day);
-    nextDate.setHours(nextHour, nextMinute, 0, 0);
+    nextDate.setHours(
+      getNextAllowed(nextHour, 24, disabledHours),
+      getNextAllowed(nextMinute, 60, disabledMinutes),
+      0,
+      0,
+    );
     setDate(nextDate);
     onValueChange?.(nextDate);
   };
@@ -132,7 +155,7 @@ export function DateTimePicker({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
         aria-describedby={id && !ariaLabel ? valueId : undefined}
-        disabled={disablePopover}
+        disabled={disabled}
         className={cn(
           dateTimePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
@@ -159,7 +182,7 @@ export function DateTimePicker({
         <div className='flex items-stretch gap-0'>
           <Calendar
             defaultMonth={displayDate}
-            disabled={disabled}
+            disabled={disabledDates}
             {...props}
             mode='single'
             selected={displayDate}
@@ -175,7 +198,10 @@ export function DateTimePicker({
             </p>
             <div className='relative min-h-0 w-33.75 flex-1 pb-1'>
               <div className='absolute inset-0 flex min-h-0 w-fit gap-0.5'>
-                <div className='undp-scrollbar flex min-h-0 flex-col items-center gap-1.5 overflow-y-auto overflow-x-hidden px-4'>
+                <div
+                  ref={scrollToSelected}
+                  className='undp-scrollbar flex min-h-0 flex-col items-center gap-1.5 overflow-y-auto overflow-x-hidden px-4'
+                >
                   <p className='sticky top-0 mb-0 bg-surface font-bold text-content-primary text-sm'>
                     HH
                   </p>
@@ -189,14 +215,20 @@ export function DateTimePicker({
                         i === hour &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      onClick={() => updateDate(displayDate ?? new Date(), i, minute)}
+                      aria-pressed={i === hour}
+                      onClick={() =>
+                        updateDate(displayDate ?? getNextAllowedDay(disabledDates), i, minute)
+                      }
                       disabled={disabledHours.includes(i)}
                     >
                       {String(i).padStart(2, '0')}
                     </button>
                   ))}
                 </div>
-                <div className='overflow-x-hidden! undp-scrollbar flex min-h-0 flex-col items-center gap-1.5 overflow-y-auto px-4'>
+                <div
+                  ref={scrollToSelected}
+                  className='overflow-x-hidden! undp-scrollbar flex min-h-0 flex-col items-center gap-1.5 overflow-y-auto px-4'
+                >
                   <p className='sticky top-0 mb-0 bg-surface font-bold text-content-primary text-sm'>
                     MM
                   </p>
@@ -210,7 +242,10 @@ export function DateTimePicker({
                         i === minute &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      onClick={() => updateDate(displayDate ?? new Date(), hour, i)}
+                      aria-pressed={i === minute}
+                      onClick={() =>
+                        updateDate(displayDate ?? getNextAllowedDay(disabledDates), hour, i)
+                      }
                       disabled={disabledMinutes.includes(i)}
                     >
                       {String(i).padStart(2, '0')}

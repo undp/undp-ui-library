@@ -76,3 +76,16 @@ test('is a group that aria-label can name', () => {
   render(<CheckboxGroup aria-label='Languages' />);
   expect(screen.getByRole('group', { name: 'Languages' })).toBeTruthy();
 });
+
+test('onCheckedChange of an item runs together with onValueChange of the group', async () => {
+  const onCheckedChange = vi.fn();
+  const onValueChange = vi.fn();
+  render(
+    <CheckboxGroup onValueChange={onValueChange}>
+      <CheckboxGroupItem value='a' label='A' onCheckedChange={onCheckedChange} />
+    </CheckboxGroup>,
+  );
+  await userEvent.click(screen.getByRole('checkbox'));
+  expect(onValueChange.mock.calls).toEqual([[['a']]]);
+  expect(onCheckedChange.mock.calls).toEqual([[true]]);
+});

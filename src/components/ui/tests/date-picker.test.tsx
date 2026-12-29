@@ -28,11 +28,11 @@ test.each([
   ['DateRangePicker', DateRangePicker],
   ['DateTimePicker', DateTimePicker],
   ['DateTimeRangePicker', DateTimeRangePicker],
-])('%s keeps the deprecated props out of the DOM', (_name, Picker) => {
-  const consoleError = vi.spyOn(console, 'error');
-  const { container } = render(<Picker disablePopover />);
-  expect(container.innerHTML.toLowerCase()).not.toContain('disablepopover');
-  expect(consoleError).not.toHaveBeenCalled();
+])('%s: disabled turns off the whole field', (_name, Picker) => {
+  render(<Picker disabled />);
+  for (const field of screen.getAllByRole<HTMLButtonElement>('button')) {
+    expect(field.disabled).toBe(true);
+  }
 });
 
 const clickDay = async (date: Date) => {
@@ -159,4 +159,20 @@ test('DateTimeRangePicker says which date is the start and which is the end', ()
   render(<DateTimeRangePicker defaultValue={{ startDate: thisMonth(5), endDate: thisMonth(6) }} />);
   expect(screen.getByRole('button', { name: /^Start date and time .* 00:00$/ })).toBeTruthy();
   expect(screen.getByRole('button', { name: /^End date and time .* 00:00$/ })).toBeTruthy();
+});
+
+test.each([
+  ['DatePicker', DatePicker],
+  ['DateRangePicker', DateRangePicker],
+  ['DateTimePicker', DateTimePicker],
+  ['DateTimeRangePicker', DateTimeRangePicker],
+])('%s: a day in disabledDates cannot be chosen', async (_name, Picker) => {
+  const onValueChange = vi.fn();
+  render(<Picker disabledDates={thisMonth(10)} onValueChange={onValueChange} />);
+  await clickDay(thisMonth(10));
+  expect(onValueChange).not.toHaveBeenCalled();
+  await userEvent.click(
+    document.querySelector(`button[data-day="${thisMonth(11).toLocaleDateString()}"]`) as Element,
+  );
+  expect(onValueChange).toHaveBeenCalledTimes(1);
 });

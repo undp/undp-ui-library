@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { fn } from 'storybook/test';
-import { DateTimeRangePicker } from '@/index';
+import { Button, DateTimeRangePicker } from '@/index';
 
 const meta = {
   title: 'Components/Date Time Range Picker',
   component: DateTimeRangePicker,
   tags: ['autodocs'],
-  argTypes: { defaultValue: { control: false } },
+  argTypes: { value: { control: false }, defaultValue: { control: false } },
   args: { onValueChange: fn() },
 } satisfies Meta<typeof DateTimeRangePicker>;
 
@@ -29,10 +30,10 @@ export const WithDefaultValue: Story = {
   },
 };
 
-/** Use `disabled` for days that people can't choose, such as weekends. */
+/** Use `disabledDates` for days that people can't choose, such as weekends. */
 export const WeekdaysOnly: Story = {
   args: {
-    disabled: { dayOfWeek: [0, 6] },
+    disabledDates: { dayOfWeek: [0, 6] },
     defaultValue: {
       startDate: new Date(2026, 8, 14, 9, 0),
       endDate: new Date(2026, 8, 16, 16, 0),
@@ -64,5 +65,23 @@ export const Rounded: Story = {
   parameters: { a11y: { test: 'todo' } },
   args: {
     rounded: 'full',
+  },
+};
+
+/** Use `value` with `onValueChange` when something else can change the dates too, such as a button that clears them. */
+export const WithClearButton: Story = {
+  render: function Render() {
+    const [dates, setDates] = useState<{ startDate?: Date; endDate?: Date } | undefined>({
+      startDate: new Date(2026, 8, 14, 9, 0),
+      endDate: new Date(2026, 8, 16, 16, 0),
+    });
+    return (
+      <div className='flex flex-col items-start gap-4'>
+        <DateTimeRangePicker value={dates} onValueChange={setDates} />
+        <Button variant='outline' endIcon='none' onClick={() => setDates({})}>
+          Clear dates
+        </Button>
+      </div>
+    );
   },
 };

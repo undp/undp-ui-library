@@ -162,3 +162,11 @@ test('clicking the area opens the picker once and does not move the focus', asyn
   expect(onLinkClick).toHaveBeenCalledTimes(1);
   expect(click).toHaveBeenCalledTimes(1);
 });
+
+test('files cannot be removed when it is disabled', () => {
+  const onValueChange = vi.fn();
+  render(<FileUpload disabled defaultFiles={[a]} onValueChange={onValueChange} />);
+  removeFirst();
+  expect(onValueChange).not.toHaveBeenCalled();
+  expect(screen.getByText('a.txt')).toBeTruthy();
+});

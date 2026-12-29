@@ -138,13 +138,13 @@ test.each([
   ['an object', { before: march(8) }],
   ['an array of objects', [{ before: march(8) }]],
   ['a function', (date: Date) => date < march(8)],
-])('disabled accepts %s in both pickers', async (_name, disabled) => {
+])('disabledDates accepts %s in both pickers', async (_name, disabledDates) => {
   const isDayDisabled = (date: Date) =>
     document.querySelector<HTMLButtonElement>(`button[data-day="${date.toLocaleDateString()}"]`)
       ?.disabled;
   render(
     <DateTimeRangePicker
-      disabled={disabled}
+      disabledDates={disabledDates}
       defaultValue={{ startDate: march(9), endDate: march(20) }}
     />,
   );
@@ -158,4 +158,27 @@ test.each([
   expect(isDayDisabled(march(7))).toBe(true);
   expect(isDayDisabled(march(12))).toBe(false);
   expect(isDayDisabled(march(21))).toBe(false);
+});
+
+test('days before the start cannot be chosen as the end', async () => {
+  const { onChange } = setup({ startDate: march(10, 9), endDate: march(20, 17) });
+  await userEvent.click(screen.getByText('Mar 20, 2026 17:00'));
+  await clickDay(march(5));
+  expect(onChange).not.toHaveBeenCalled();
+  await clickDay(march(10));
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(10, 9), endDate: march(10, 17) }]]);
+});
+
+test('a controlled value only changes with the prop, and {} clears it', async () => {
+  const onChange = vi.fn();
+  const value = { startDate: march(3, 10), endDate: march(25, 18, 30) };
+  const { rerender } = render(<DateTimeRangePicker value={value} onValueChange={onChange} />);
+  await userEvent.click(screen.getByText('Mar 3, 2026 10:00'));
+  await clickDay(march(5));
+  expect(onChange.mock.calls).toEqual([[{ startDate: march(5, 10), endDate: march(25, 18, 30) }]]);
+  expect(screen.getByText('Mar 3, 2026 10:00')).toBeTruthy();
+
+  rerender(<DateTimeRangePicker value={{}} onValueChange={onChange} />);
+  expect(screen.getByText('Start date and time')).toBeTruthy();
+  expect(screen.getByText('End date and time')).toBeTruthy();
 });

@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import * as React from 'react';
-import type { PropsSingle } from 'react-day-picker';
+import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -62,9 +62,10 @@ export function DatePicker({
   value,
   defaultValue,
   onValueChange,
-  disablePopover,
+  disabled,
   classNames,
   borderWeight,
+  disabledDates,
   size,
   id,
   'aria-label': ariaLabel,
@@ -81,13 +82,15 @@ export function DatePicker({
      * Turns off the field, so that people can't open the calendar.
      * @default false
      */
-    disablePopover?: boolean;
+    disabled?: boolean;
     /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
       popoverTrigger?: string;
       popoverContent?: string;
       popoverTriggerIcon?: string;
     };
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disabled`. */
+    disabledDates?: Matcher | Matcher[];
     /** Text in the field while no day is chosen. */
     placeholder?: string;
     /** The chosen day. Use it with `onValueChange` if you keep the state yourself. `undefined` clears the field. */
@@ -116,7 +119,7 @@ export function DatePicker({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
         aria-describedby={id && !ariaLabel ? valueId : undefined}
-        disabled={disablePopover}
+        disabled={disabled}
         className={cn(
           datePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
@@ -142,6 +145,7 @@ export function DatePicker({
       >
         <Calendar
           defaultMonth={displayDate}
+          disabled={disabledDates}
           {...props}
           mode='single'
           selected={displayDate}

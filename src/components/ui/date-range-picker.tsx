@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { format, subDays } from 'date-fns';
 import { ArrowRight, CalendarIcon } from 'lucide-react';
 import { useId, useState } from 'react';
-import type { PropsSingle } from 'react-day-picker';
+import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -62,7 +62,7 @@ export function DateRangePicker({
   onValueChange,
   value,
   defaultValue,
-  disablePopover,
+  disabled,
   classNames,
   borderWeight,
   size,
@@ -70,6 +70,7 @@ export function DateRangePicker({
   'aria-label': ariaLabel,
   rounded,
   numberOfMonths = 2,
+  disabledDates,
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
@@ -83,13 +84,15 @@ export function DateRangePicker({
      * Turns off the field, so that people can't open the calendar.
      * @default false
      */
-    disablePopover?: boolean;
+    disabled?: boolean;
     /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
       popoverTrigger?: string;
       popoverContent?: string;
       popoverTriggerIcon?: string;
     };
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disabled`. */
+    disabledDates?: Matcher | Matcher[];
     /** Runs after each click. After the first click `to` is `undefined`, so check that both days are there before you use the range. If the second day is earlier, the two days change places. */
     onValueChange?: (range: { from: Date | undefined; to: Date | undefined }) => void;
     /** Controlled range. Pass `{ from: undefined, to: undefined }` to clear it. */
@@ -147,7 +150,7 @@ export function DateRangePicker({
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
         aria-describedby={id && !ariaLabel ? valueId : undefined}
-        disabled={disablePopover}
+        disabled={disabled}
         className={cn(
           datePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
@@ -196,6 +199,7 @@ export function DateRangePicker({
               range.from && range.to ? { from: range.from, to: subDays(range.to, 1) } : undefined,
             range_end: range.to ? [range.to] : [],
           }}
+          disabled={disabledDates}
           onSelect={(date) => {
             handleSelect(date);
           }}

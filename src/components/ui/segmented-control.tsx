@@ -617,7 +617,7 @@ function SegmentedControl(
   const [selected, setSelected] = useState(value || defaultValue || options[0]?.value);
 
   const handleSelect = (value: string) => {
-    setSelected(value);
+    if (!props.value) setSelected(value);
     onValueChange?.(value);
   };
 
@@ -629,7 +629,7 @@ function SegmentedControl(
     setSelectedEffect(value);
   }, [value]);
 
-  const activeValue = selected ?? options[0]?.value;
+  const activeValue = value || selected || options[0]?.value;
 
   return (
     // biome-ignore lint/a11y/useSemanticElements: a fieldset would change the element

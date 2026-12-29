@@ -95,7 +95,12 @@ export const WithTextarea: Story = {
           <InputGroupText>
             {comment.length} of {LIMIT} characters
           </InputGroupText>
-          <InputGroupButton size='icon-sm' aria-label='Send comment' onClick={() => setComment('')}>
+          <InputGroupButton
+            size='icon-sm'
+            aria-label='Send comment'
+            disabled={!comment}
+            onClick={() => setComment('')}
+          >
             <Send />
           </InputGroupButton>
         </InputGroupAddon>

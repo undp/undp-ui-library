@@ -26,9 +26,9 @@ export const Default: Story = {
   parameters: { a11y: { test: 'todo' } },
 };
 
-/** Use `disablePopover` to show a day that people can't change. */
+/** Use `disabled` to show a day that people can't change. */
 export const Disabled: Story = {
-  args: { disablePopover: true, defaultValue: new Date(2026, 8, 25) },
+  args: { disabled: true, defaultValue: new Date(2026, 8, 25) },
 };
 
 /** Use `value` with `onValueChange` when something else can change the day too, such as a button that clears it. */
@@ -57,4 +57,9 @@ export const WithClearButton: Story = {
       </div>
     );
   },
+};
+
+/** Use `disabledDates` for days that people can't choose, such as weekends. */
+export const WeekdaysOnly: Story = {
+  args: { disabledDates: { dayOfWeek: [0, 6] }, defaultValue: new Date(2026, 8, 25) },
 };

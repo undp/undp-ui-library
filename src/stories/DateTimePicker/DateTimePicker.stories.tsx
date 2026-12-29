@@ -29,11 +29,11 @@ export const Default: Story = {
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
 const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 
-/** Use `disabled`, `disabledHours` and `disabledMinutes` for an appointment that is only possible at some times. */
+/** Use `disabledDates`, `disabledHours` and `disabledMinutes` for an appointment that is only possible at some times. */
 export const OfficeHours: Story = {
   args: {
     defaultValue: new Date(2026, 8, 16, 10, 0),
-    disabled: { dayOfWeek: [0, 6] },
+    disabledDates: { dayOfWeek: [0, 6] },
     disabledHours: HOURS.filter((hour) => hour < 9 || hour > 16),
     disabledMinutes: MINUTES.filter((minute) => minute % 15 !== 0),
   },

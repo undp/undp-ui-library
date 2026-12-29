@@ -118,13 +118,17 @@ function FileUpload({
                 key={`${file.name}-${file.lastModified}`}
                 color='surface'
                 variant='primary'
-                className='flex max-w-full gap-4 border border-stroke bg-surface pr-4 pl-4'
+                className={cn(
+                  'flex max-w-full gap-4 border border-stroke bg-surface pr-4 pl-4',
+                  props.disabled ? 'opacity-50' : '',
+                )}
               >
                 <span className='truncate text-base text-content-primary'>{file.name}</span>
                 <Button
                   variant='icon'
                   padding='none'
                   aria-label={removeButtonLabel(file.name)}
+                  disabled={props.disabled}
                   onClick={() => handleRemoveFile(file)}
                   className='bg-transparent'
                 >

@@ -9,15 +9,16 @@ import { DateTimePicker } from './date-time-picker';
  *
  * For days without times, use `DateRangePicker`. For one day with a time, use `DateTimePicker`.
  *
- * It keeps its own state: read the dates in `onValueChange`. People can't choose an end before the start.
+ * Use `defaultValue` if the fields can keep their own state, and `value` with `onValueChange` if you keep the state yourself. People can't choose an end before the start.
  */
 export function DateTimeRangePicker({
-  disablePopover,
+  disabledDates,
   classNames,
   borderWeight,
   size,
   rounded,
   onValueChange,
+  value,
   defaultValue,
   disabled,
 }: {
@@ -36,6 +37,11 @@ export function DateTimeRangePicker({
    * @default base
    */
   rounded?: 'base' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
+  /**
+   * Turns off both fields, so that people can't open the calendars.
+   * @default false
+   */
+  disabled?: boolean;
   /** Classes for the parts of both fields: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
   classNames?: {
     popoverTrigger?: string;
@@ -44,25 +50,25 @@ export function DateTimeRangePicker({
   };
   /** Runs with both dates each time people change one of them. A date that isn't chosen yet is `undefined`. */
   onValueChange?: (dates?: { startDate?: Date; endDate?: Date }) => void;
-  /** The start and end when the component first shows. */
+  /** The chosen start and end. Use it with `onValueChange` if you keep the state yourself. `{}` clears both fields. */
+  value?: {
+    startDate?: Date;
+    endDate?: Date;
+  };
+  /** The chosen start and end at the start, if the fields can keep their own state. */
   defaultValue?: {
     startDate?: Date;
     endDate?: Date;
   };
-  /**
-   * Turns off both fields, so that people can't open the calendars.
-   * @default false
-   */
-  disablePopover?: boolean;
-  /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off both fields, use `disablePopover`. */
-  disabled?: Matcher | Matcher[];
+  /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off both fields, use `disabled`. */
+  disabledDates?: Matcher | Matcher[];
 }) {
   const [startDate, setStartDate] = useState<Date | undefined>(defaultValue?.startDate);
   const [endDate, setEndDate] = useState<Date | undefined>(defaultValue?.endDate);
 
-  const startDateValue = startDate ?? defaultValue?.startDate;
-  const endDateValue = endDate ?? defaultValue?.endDate;
-  const disabledDays = disabled === undefined ? [] : [disabled].flat();
+  const startDateValue = value ? value.startDate : (startDate ?? defaultValue?.startDate);
+  const endDateValue = value ? value.endDate : (endDate ?? defaultValue?.endDate);
+  const disabledDays = disabledDates === undefined ? [] : [disabledDates].flat();
 
   return (
     <div className='flex w-full items-center gap-2'>
@@ -75,12 +81,12 @@ export function DateTimeRangePicker({
         placeholder='Start date and time'
         aria-label={startDateValue && 'Start date and time'}
         rounded={rounded}
-        disablePopover={disablePopover}
+        disabled={disabled}
         borderWeight={borderWeight}
         size={size}
         classNames={classNames}
         value={startDateValue}
-        disabled={[
+        disabledDates={[
           ...disabledDays,
           (date: Date) => (endDateValue ? isAfter(date, endDateValue) : false),
         ]}
@@ -114,12 +120,12 @@ export function DateTimeRangePicker({
         placeholder='End date and time'
         aria-label={endDateValue && 'End date and time'}
         rounded={rounded}
-        disablePopover={disablePopover}
+        disabled={disabled}
         borderWeight={borderWeight}
         size={size}
         classNames={classNames}
         value={endDateValue}
-        disabled={[
+        disabledDates={[
           ...disabledDays,
           (date: Date) =>
             startDateValue
