@@ -6,6 +6,10 @@ import { cn } from '@/lib/utils';
 
 const featuredCardVariants = cva('items-stretch flex flex-col justify-between items-stretch', {
   variants: {
+    /**
+     * Background of the card. It also sets a text colour. It does nothing with `bgImage`.
+     * @default background
+     */
     backgroundColor: {
       transparent: 'bg-transparent text-content-primary',
       background: 'bg-background hover:bg-surface text-content-primary',
@@ -78,6 +82,10 @@ const featuredCardVariants = cva('items-stretch flex flex-col justify-between it
         >,
       string
     >,
+    /**
+     * Width of the card, as a part of the space it is in.
+     * @default full
+     */
     size: {
       xs: 'w-1/4',
       sm: 'w-1/3',
@@ -114,6 +122,7 @@ const featuredCardImageVariants = cva(
 interface FeaturedCardProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof featuredCardVariants> {
+  /** Address of an image for the background. It is grey under a light layer until people hover over the card. */
   bgImage?: string;
   /**
    * Changes the background when people hover over the card, except with `transparent`. With `bgImage`, the image gets its colours and the text turns light. `false` turns this off. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
@@ -121,6 +130,13 @@ interface FeaturedCardProps
   hoverColor?: boolean;
 }
 
+/**
+ * Highlights one item with a large title, on a colour or an image.
+ *
+ * For a list of items with an image each, use `Card`. For a document, use `ResourceCard`. For a number, use `StatCard`.
+ *
+ * Put a `FeaturedCardTag`, a `FeaturedCardTitle`, a `FeaturedCardDescription` and a `FeaturedCardFooter` in it. All of them are optional.
+ */
 const FeaturedCard = React.forwardRef<HTMLDivElement, FeaturedCardProps>(
   (
     { className, bgImage, hoverColor = true, size, backgroundColor, children, style, ...props },
@@ -158,6 +174,7 @@ const FeaturedCard = React.forwardRef<HTMLDivElement, FeaturedCardProps>(
 );
 FeaturedCard.displayName = 'FeaturedCard';
 
+/** Links or buttons at the bottom of the card. */
 const FeaturedCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div ref={ref} className={cn('flex flex-wrap gap-4 pr-6 pb-6 pl-6', className)} {...props} />
@@ -165,6 +182,7 @@ const FeaturedCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 );
 FeaturedCardFooter.displayName = 'FeaturedCardFooter';
 
+/** A short label at the top, such as the topic. */
 const FeaturedCardTag = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -181,6 +199,7 @@ const FeaturedCardTag = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 );
 FeaturedCardTag.displayName = 'FeaturedCardTag';
 
+/** The title. It is not a heading for screen readers: put a heading in it if the page needs one. */
 const FeaturedCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -197,6 +216,7 @@ const FeaturedCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 );
 FeaturedCardTitle.displayName = 'FeaturedCardTitle';
 
+/** One or two sentences under the title. */
 const FeaturedCardDescription = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

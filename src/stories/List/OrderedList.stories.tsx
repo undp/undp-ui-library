@@ -1,34 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import { Li, Ol } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Ol>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Lists/Ordered',
   component: Ol,
+  subcomponents: { Li },
   tags: ['autodocs'],
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Ol {...args}>
-          <Li>List item 1</Li>
-          <Li>List item 1</Li>
-          <Li>List item 1</Li>
-        </Ol>
-      </div>
-    );
-  },
-};
+  args: { 'aria-label': 'How to apply' },
+  render: (args) => (
+    <Ol {...args}>
+      <Li>Read the rules of the fund.</Li>
+      <Li>Write a short plan with your partners.</Li>
+      <Li>Send the plan to the country office.</Li>
+    </Ol>
+  ),
+} satisfies Meta<typeof Ol>;
 
 export default meta;
 
-type Story = StoryObj<typeof Ol>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};

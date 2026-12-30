@@ -5,6 +5,10 @@ import { cn } from '@/lib/utils';
 
 const cardVariants = cva('flex flex-col items-stretch w-full', {
   variants: {
+    /**
+     * Width of the image. The content gets the rest. `zero` hides the image.
+     * @default base
+     */
     imageWidth: {
       zero: '[&_.card-img]:hidden [&_.card-content]:w-full',
       xs: '[&_.card-img]:w-1/4 [&_.card-content]:w-3/4',
@@ -20,9 +24,20 @@ const cardVariants = cva('flex flex-col items-stretch w-full', {
 interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
+  /**
+   * The line at the top of the card.
+   * @default true
+   */
   border?: boolean;
 }
 
+/**
+ * Shows one item over the full width of the page, with the text next to a large image.
+ *
+ * For a list of items, use `Card` in a `Grid`. For one item without an image next to it, use `FeaturedCard`.
+ *
+ * Put a `PageWideCardTag` and a `PageWideCardContainer` in it. The `PageWideCardContainer` holds a `PageWideCardContent` and a `PageWideCardImage`, in the order you want to see them.
+ */
 const PageWideCard = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, border, imageWidth, ...props }, ref) => (
     <div
@@ -38,6 +53,7 @@ const PageWideCard = React.forwardRef<HTMLDivElement, CardProps>(
 );
 PageWideCard.displayName = 'PageWideCard';
 
+/** The text side of the card: a `PageWideCardHeader` at the top and a `PageWideCardFooter` at the bottom. */
 const PageWideCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
@@ -49,11 +65,13 @@ const PageWideCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttribute
 );
 PageWideCardContent.displayName = 'PageWideCardContent';
 
+/** Holds the `PageWideCardTitle` and the `PageWideCardDescription`. */
 const PageWideCardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ ...props }, ref) => <div ref={ref} {...props} />,
 );
 PageWideCardHeader.displayName = 'PageWideCardHeader';
 
+/** The row with the text and the image. It stays a row on small screens. */
 const PageWideCardContainer = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -62,6 +80,7 @@ const PageWideCardContainer = React.forwardRef<
 ));
 PageWideCardContainer.displayName = 'PageWideCardContainer';
 
+/** Links or buttons at the bottom of the card. */
 const PageWideCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
@@ -73,6 +92,7 @@ const PageWideCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 );
 PageWideCardFooter.displayName = 'PageWideCardFooter';
 
+/** A short label above the row, such as the topic. */
 const PageWideCardTag = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -89,6 +109,7 @@ const PageWideCardTag = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
 );
 PageWideCardTag.displayName = 'PageWideCardTag';
 
+/** The title. It is not a heading for screen readers: put a heading in it if the page needs one. */
 const PageWideCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ children, className, ...props }, ref) => (
     <div
@@ -105,6 +126,7 @@ const PageWideCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 );
 PageWideCardTitle.displayName = 'PageWideCardTitle';
 
+/** One or two sentences under the title. */
 const PageWideCardDescription = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -122,10 +144,16 @@ const PageWideCardDescription = React.forwardRef<
 ));
 PageWideCardDescription.displayName = 'PageWideCardDescription';
 
+/** The image. Give it a height with a class, such as `h-96`. It gets cut to fit. */
 const PageWideCardImage = React.forwardRef<
   HTMLImageElement,
   React.HTMLAttributes<HTMLImageElement> & {
+    /** Address of the image. */
     src: string;
+    /**
+     * What the image shows, for screen readers. Leave it out if the image is only decoration.
+     * @default ''
+     */
     alt?: string;
   }
 >(({ className, alt = '', ...props }, ref) => (

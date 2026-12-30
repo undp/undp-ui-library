@@ -88,3 +88,19 @@ test.each(parts)('%s: className, ref and other props go to its element', (_name,
   expect(element.classList.contains('my-part')).toBe(true);
   expect(element.dataset.test).toBe('yes');
 });
+
+test('border false also removes the line from the default color', () => {
+  const { rerender } = render(
+    <Avatar>
+      <AvatarFallback>AK</AvatarFallback>
+    </Avatar>,
+  );
+  const { classList } = screen.getByText('AK');
+  expect(classList.contains('border-stroke')).toBe(true);
+  rerender(
+    <Avatar>
+      <AvatarFallback border={false}>AK</AvatarFallback>
+    </Avatar>,
+  );
+  expect(classList.contains('border-stroke')).toBe(false);
+});

@@ -15,8 +15,16 @@ const ARROW_LEFT =
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"]';
 
 interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The line under the slides that shows how far people are. */
   showScroll?: boolean;
 }
+/**
+ * Shows a row of cards that people can move sideways, by dragging, with the arrow keys or with a click on the left or right half.
+ *
+ * If people need to see all the cards, use a `Grid`. For slides with a chart, use `VizCarousel`.
+ *
+ * Put `CarouselItem` parts in it. Give it an `aria-label` that says what is in it. For right-to-left, it needs a `ConfigProvider` with `rtl` around it.
+ */
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   ({ className, showScroll = true, children, ...props }, ref) => {
     const [scrollProgress, setScrollProgress] = useState(0);
@@ -90,10 +98,10 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           <div className='relative mt-4 h-2 w-full overflow-hidden'>
             <div className='mt-0.75 h-0.5 w-full bg-foreground-soft' />
             <div
-              className='absolute top-0 left-0 h-full bg-foreground'
+              className='absolute top-0 h-full bg-foreground'
               style={{
                 width: `${100 / count}%`,
-                transform: `translateX(${Math.max(0, Math.min(1, scrollProgress)) * (count - 1) * 100}%)`,
+                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / count)}%`,
               }}
             />
           </div>
@@ -106,6 +114,10 @@ Carousel.displayName = 'Carousel';
 
 const cardVariants = cva('shrink-0 min-w-80 shrink-0 grow-0', {
   variants: {
+    /**
+     * Width of the slide, as a part of the carousel. It is never smaller than 320px.
+     * @default sm
+     */
     size: {
       xs: 'basis-1/4',
       sm: 'basis-1/3',
@@ -117,6 +129,7 @@ const cardVariants = cva('shrink-0 min-w-80 shrink-0 grow-0', {
   },
   defaultVariants: { size: 'sm' },
 });
+/** One slide, such as a card. */
 const CarouselItem = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>

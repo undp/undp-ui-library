@@ -41,13 +41,24 @@ const pageSectionVariants = cva(
   },
 );
 interface PageSectionProps extends HTMLAttributes<HTMLDivElement> {
+  /** Classes for the parts: `container` for the box around the content. */
   classNames?: {
     container?: string;
   };
+  /**
+   * Background over the full width. It sets light text on dark colours.
+   * @default background
+   */
   backgroundColor?: VariantProps<typeof pageSectionVariants>['backgroundColor'];
+  /** Other props for the box around the content, such as an `id`. */
   containerProps?: HTMLAttributes<HTMLDivElement>;
 }
 
+/**
+ * One part of a page, with the standard space around it. The background takes the full width, and the content stops at 1920px.
+ *
+ * Use one for each part of the page. For a box in a part of the page, use `Container`.
+ */
 export const PageSection = forwardRef<HTMLDivElement, PageSectionProps>(
   ({ className, classNames, backgroundColor, containerProps, children, ...props }, ref) => (
     <div ref={ref} className={cn(pageSectionVariants({ backgroundColor }), className)} {...props}>

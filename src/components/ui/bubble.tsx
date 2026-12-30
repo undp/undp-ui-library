@@ -4,6 +4,7 @@ import type * as React from 'react';
 import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
+/** Puts bubbles under each other, such as more messages of the same person. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -17,12 +18,20 @@ const bubbleVariants = cva(
   'group/bubble relative flex w-fit max-w-[80%] min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full',
   {
     variants: {
+      /**
+       * `primary` has a filled background. `outline` only has a border and text in the colour.
+       * @default primary
+       */
       variant: {
         primary:
           '*:data-[slot=bubble-content]:bg-(--bubble) *:data-[slot=bubble-content]:text-(--bubble-ink) [&>[data-slot=bubble-content]:is(button,a):hover]:bg-(--bubble-hover)',
         outline:
           '*:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:border *:data-[slot=bubble-content]:border-(--bubble) *:data-[slot=bubble-content]:text-(--bubble)',
       },
+      /**
+       * Colour of the background, or of the border and the text with `outline`.
+       * @default primary
+       */
       color: {
         primary:
           '[--bubble:var(--color-primary)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-primary-hover)]',
@@ -31,7 +40,7 @@ const bubbleVariants = cva(
         tertiary:
           '[--bubble:var(--color-tertiary)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-tertiary-hover)]',
         quaternary:
-          '[--bubble:var(--color-quaternary)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-quaternary-hover)]',
+          '[--bubble:var(--color-quaternary)] [--bubble-ink:var(--color-content-primary)] [--bubble-hover:var(--color-quaternary-hover)]',
 
         success:
           '[--bubble:var(--color-success)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-success-hover)]',
@@ -134,6 +143,10 @@ const bubbleVariants = cva(
         'older-adult':
           '[--bubble:var(--color-categorical-older-adult)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-older-adult-hover)]',
       } satisfies Record<Exclude<ColorName, 'background'>, string>,
+      /**
+       * How round the corners are.
+       * @default 3xl
+       */
       rounded: {
         base: '*:data-[slot=bubble-content]:rounded-base',
         sm: '*:data-[slot=bubble-content]:rounded-sm',
@@ -152,6 +165,13 @@ const bubbleVariants = cva(
     },
   },
 );
+/**
+ * The coloured box around the text of a chat message.
+ *
+ * For a picture, a name or a time next to it, put it in a `Message`. For a note between messages, such as a date, use `Marker`.
+ *
+ * Put a `BubbleContent` in it. The colour goes to that part.
+ */
 function Bubble({
   variant,
   align = 'start',
@@ -161,6 +181,7 @@ function Bubble({
   ...props
 }: React.ComponentProps<'div'> &
   VariantProps<typeof bubbleVariants> & {
+    /** Side of the bubble: `start` for other people, and `end` for the user. In a `Message` with `align='end'`, the bubble follows it. */
     align?: 'start' | 'end';
   }) {
   return (
@@ -173,11 +194,16 @@ function Bubble({
     />
   );
 }
+/** The text of the message. */
 function BubbleContent({
   asChild = false,
   className,
   ...props
 }: React.ComponentProps<'div'> & {
+  /**
+   * Uses the element inside it instead of a `div`, such as a button for an answer people can choose.
+   * @default false
+   */
   asChild?: boolean;
 }) {
   const Comp = asChild ? SlotPrimitive.Slot : 'div';
@@ -211,13 +237,16 @@ const bubbleReactionsVariants = cva(
     },
   },
 );
+/** Emoji or small buttons on the edge of the bubble. Leave space next to the bubble, because they stick out. */
 function BubbleReactions({
   side = 'bottom',
   align = 'end',
   className,
   ...props
 }: React.ComponentProps<'div'> & {
+  /** Side of the bubble where the reactions are. */
   align?: 'start' | 'end';
+  /** Edge of the bubble where the reactions are. */
   side?: 'top' | 'bottom';
 }) {
   return (

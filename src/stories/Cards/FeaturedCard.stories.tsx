@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import {
   Button,
   FeaturedCard,
@@ -10,114 +8,67 @@ import {
   FeaturedCardTitle,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof FeaturedCard>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof FeaturedCard> = {
   title: 'UI/Cards/Featured Card',
   component: FeaturedCard,
+  subcomponents: {
+    FeaturedCardTag,
+    FeaturedCardTitle,
+    FeaturedCardDescription,
+    FeaturedCardFooter,
+  },
   tags: ['autodocs'],
-  argTypes: {
-    backgroundColor: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'surface',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'error',
-        'info',
-        'warning',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'white' },
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'base', 'lg', 'xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-  },
-  args: {
-    backgroundColor: 'background',
-    size: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <FeaturedCard {...args}>
-          <FeaturedCardTag>Content tag</FeaturedCardTag>
-          <FeaturedCardTitle>Lorem ipsum dolor sit amet</FeaturedCardTitle>
-          <FeaturedCardDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis
-            facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
-            inceptos himenaeos.
-          </FeaturedCardDescription>
-          <FeaturedCardFooter>
-            <Button variant='link' padding='none'>
-              Read more
-            </Button>
-          </FeaturedCardFooter>
-        </FeaturedCard>
-      </div>
-    );
-  },
+  args: { size: 'base', hoverColor: false },
+  render: (args) => (
+    <FeaturedCard {...args}>
+      <FeaturedCardTag>Report</FeaturedCardTag>
+      <FeaturedCardTitle>Clean energy in small island states</FeaturedCardTitle>
+      <FeaturedCardDescription>
+        What island communities learned while they moved from diesel to solar power.
+      </FeaturedCardDescription>
+      <FeaturedCardFooter>
+        <Button asChild variant='link' padding='none'>
+          <a href='https://www.undp.org/'>Read the report</a>
+        </Button>
+      </FeaturedCardFooter>
+    </FeaturedCard>
+  ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof FeaturedCard>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a dark `backgroundColor` for the most important item on the page. Buttons in it need a light variant, such as `link-reverse`. */
+export const BackgroundColor: Story = {
+  args: { backgroundColor: 'primary' },
+  render: (args) => (
+    <FeaturedCard {...args}>
+      <FeaturedCardTag>Campaign</FeaturedCardTag>
+      <FeaturedCardTitle>Your ideas for greener cities</FeaturedCardTitle>
+      <FeaturedCardDescription>Send your project before the end of May.</FeaturedCardDescription>
+      <FeaturedCardFooter>
+        <Button asChild variant='link-reverse' padding='none' color='background'>
+          <a href='https://www.undp.org/'>Send a project</a>
+        </Button>
+      </FeaturedCardFooter>
+    </FeaturedCard>
+  ),
+};
+
+/** Use `bgImage` when the whole card is a link. Keep `hoverColor` on, so that the image gets its colours when people hover over it. */
+export const ImageAsLink: Story = {
+  render: () => (
+    <a href='https://www.undp.org/' className='block w-1/2'>
+      <FeaturedCard bgImage='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800'>
+        <FeaturedCardTag>Nature</FeaturedCardTag>
+        <FeaturedCardTitle>Protecting land together</FeaturedCardTitle>
+        <FeaturedCardDescription>
+          How communities look after the places where they live.
+        </FeaturedCardDescription>
+      </FeaturedCard>
+    </a>
+  ),
+};

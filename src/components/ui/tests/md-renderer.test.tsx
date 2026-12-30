@@ -142,3 +142,13 @@ test('size changes the space below a code block', () => {
   expect(classList?.contains('mb-3')).toBe(false);
   expect(classList?.contains('mb-responsive')).toBe(true);
 });
+
+test('a list has the same text size as a paragraph', () => {
+  const text = 'Hello\n\n- Item';
+  const { rerender } = render(<MarkdownRenderer text={text} />);
+  const getItem = () => screen.getByRole('listitem').classList;
+  expect(getItem().contains('text-base')).toBe(true);
+  expect(getItem().contains('text-p-responsive')).toBe(false);
+  rerender(<MarkdownRenderer text={text} size='base-responsive' />);
+  expect(getItem().contains('text-p-responsive')).toBe(true);
+});

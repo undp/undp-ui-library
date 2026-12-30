@@ -54,3 +54,9 @@ test('images are decorative unless they get an alt text', () => {
   rerender(<FeatureShowcaseCard sections={[{ section: 'One', items }]} />);
   expect(screen.getByRole('img', { name: 'A school' })).toBeTruthy();
 });
+
+test('says which section is open', () => {
+  render(<FeatureShowcaseCard sections={[...sections, { ...sections[0], section: 'Two' }]} />);
+  expect(screen.getByRole('button', { name: 'One', pressed: true })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Two', pressed: false })).toBeTruthy();
+});

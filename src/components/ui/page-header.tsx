@@ -40,13 +40,31 @@ const pageHeaderVariants = cva('@container w-full', {
 const minHeightClasses =
   '[--page-header-min-height:auto] @2xl:[--page-header-min-height:--spacing(160.5)] @5xl:[--page-header-min-height:--spacing(186.5)] min-h-(--page-header-min-height)';
 
+/**
+ * The large area at the top of a page, with the title over an image or a colour.
+ *
+ * For the bar with the logo and the menu, use `Header`. For a message further down the page, use `Banner`.
+ *
+ * Put a `PageHeaderHead` and a `PageHeaderContent` in it. The text is light by default, so set a `backgroundImage` or a dark `backgroundColor`, or use `contentMode='light'`.
+ */
 const PageHeader = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & {
+    /** Address of the image. It covers the `backgroundColor`. */
     backgroundImage?: string;
+    /**
+     * Background if there is no image, or while the image loads.
+     * @default transparent
+     */
     backgroundColor?: VariantProps<typeof pageHeaderVariants>['backgroundColor'];
+    /** Makes the header tall on large screens, also with little text. Use `false` for a header that is as high as its content. */
     minHeight?: boolean;
+    /** What is behind the text: `dark` gives light text, and `light` gives dark text. */
     contentMode?: 'light' | 'dark';
+    /**
+     * `primary` puts the text over the image. `secondary` puts the image next to the text on large screens, and behind it on small ones.
+     * @default primary
+     */
     variant?: 'primary' | 'secondary';
   }
 >(
@@ -121,6 +139,7 @@ const PageHeader = React.forwardRef<
 );
 PageHeader.displayName = 'PageHeader';
 
+/** The top of the header, such as a `Breadcrumb`. */
 const PageHeaderHead = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div ref={ref} className={cn('@2xl:px-4 px-4 @2xl:py-4 py-0', className)} {...props} />
@@ -128,6 +147,7 @@ const PageHeaderHead = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTM
 );
 PageHeaderHead.displayName = 'PageHeaderHead';
 
+/** The title, a short text and buttons. */
 const PageHeaderContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div

@@ -2,6 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import Autoplay from 'embla-carousel-autoplay';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, PauseIcon, PlayIcon } from 'lucide-react';
+import { Direction } from 'radix-ui';
 import {
   type CSSProperties,
   forwardRef,
@@ -10,6 +11,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { cn } from '@/lib/utils';
@@ -17,6 +19,10 @@ import { P } from './typography';
 
 const cardVariants = cva('flex box-border justify-between', {
   variants: {
+    /**
+     * Width of the chart. The text next to it gets the rest. `full` puts the chart under the text.
+     * @default base
+     */
     vizWidth: {
       xs: 'w-3/4 flex-col pr-0 @2xl:pr-2 rtl:pr-0 @2xl:rtl:pl-2 rtl:pl-0 gap-4 min-w-60 grow pb-8 @2xl:pb-4',
       sm: 'w-2/3 flex-col pr-0 @2xl:pr-2 rtl:pr-0 @2xl:rtl:pl-2 rtl:pl-0 gap-4 min-w-60 grow pb-8 @2xl:pb-4',
@@ -44,13 +50,20 @@ const vizContainerVariants = cva('flex box-border grow shrink-0', {
 });
 
 interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+  /** The slides, in order. */
   slides: {
+    /** The text, such as a title and a short explanation. */
     content: ReactNode;
+    /** The chart, map or image. */
     viz: ReactNode;
   }[];
+  /** Shows which slide people are at, such as 1 / 3. */
   slideNo?: boolean;
+  /** Goes to the next slide on its own every 4 seconds, or after the number of milliseconds you give. It stops while the mouse is on it, and people also get a pause button. */
   autoScroll?: boolean | number;
+  /** Use `rtl` on a page in a right-to-left language. You don't need it inside a `ConfigProvider` with `rtl`. */
   direction?: 'ltr' | 'rtl';
+  /** Classes for the parts: `content` for the text side, `viz` for the chart side, `arrowButton` for the two buttons and `arrows` for their icons, `playPauseButton` for the pause button and `playPauseIcon` for its icon. */
   classNames?: {
     content?: string;
     viz?: string;
@@ -58,9 +71,8 @@ interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof 
     arrows?: string;
     playPauseButton?: string;
     playPauseIcon?: string;
-    progressBar?: string;
-    progressBarBg?: string;
   };
+  /** Styles for the same parts as `classNames`. */
   styles?: {
     content?: CSSProperties;
     viz?: CSSProperties;
@@ -68,12 +80,18 @@ interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof 
     arrows?: CSSProperties;
     playPauseButton?: CSSProperties;
     playPauseIcon?: CSSProperties;
-    progressBar?: CSSProperties;
-    progressBarBg?: CSSProperties;
   };
+  /** The line under the slides that shows how far people are. */
   showScroll?: boolean;
 }
 
+/**
+ * Tells a story with charts or maps, one slide at a time, with a text next to each chart.
+ *
+ * For a row of cards, use `Carousel`. For one chart with settings, use `VisualizationWidget`.
+ *
+ * Give it a `slides` array. Each slide has its own text and chart, and the buttons are under the text. Only the slide that people see can be reached with the keyboard or a screen reader.
+ */
 const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
   (
     {
@@ -85,11 +103,12 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
       classNames,
       slideNo = true,
       autoScroll = false,
-      direction = 'ltr',
+      direction: directionProp,
       ...props
     },
     ref,
   ) => {
+    const direction = Direction.useDirection(directionProp);
     const delay = typeof autoScroll === 'number' ? autoScroll : 4000;
     const [isPaused, setIsPaused] = useState(false);
     const [scrollProgress, setScrollProgress] = useState(0);
@@ -121,9 +140,14 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
     const [selected, setSelected] = useState(0);
     const [canPrev, setCanPrev] = useState(false);
     const [canNext, setCanNext] = useState(false);
+    const focusedButton = useRef<string>(undefined);
 
     const onSelect = useCallback(() => {
       if (!emblaApi) return;
+      const focused = document.activeElement;
+      focusedButton.current = emblaApi.containerNode().contains(focused)
+        ? (focused?.getAttribute('data-button') ?? 'next')
+        : undefined;
       setSelected(emblaApi.selectedScrollSnap());
       setCanPrev(emblaApi.canScrollPrev());
       setCanNext(emblaApi.canScrollNext());
@@ -142,6 +166,16 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
         emblaApi.off('select', onSelect).off('reInit', onSelect).off('scroll', onScroll);
       };
     }, [emblaApi, onSelect, onScroll]);
+
+    useEffect(() => {
+      const slide = emblaApi?.slideNodes()[selected];
+      if (!slide || !focusedButton.current) return;
+      const button =
+        slide.querySelector<HTMLElement>(`[data-button=${focusedButton.current}]:not(:disabled)`) ??
+        slide.querySelector<HTMLElement>('[data-button]:not(:disabled)');
+      focusedButton.current = undefined;
+      button?.focus({ preventScroll: true });
+    }, [emblaApi, selected]);
 
     const autoPlay = () => emblaApi?.plugins().autoplay;
 
@@ -178,6 +212,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: order doesn't matter here
                 key={`slide_no_${i}`}
+                inert={i !== selected}
                 className={`box-border flex min-w-0 shrink-0 grow-0 basis-full flex-wrap ${vizWidth === 'full' ? 'flex-col items-start' : 'flex-row items-stretch'}`}
               >
                 <div
@@ -189,6 +224,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                     <button
                       style={styles?.arrowButton}
                       type='button'
+                      data-button='prev'
                       disabled={!canPrev}
                       aria-label='Previous slide'
                       className={cn(
@@ -213,6 +249,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                     <button
                       style={styles?.arrowButton}
                       type='button'
+                      data-button='next'
                       disabled={!canNext}
                       aria-label='Next slide'
                       className={cn(
@@ -232,6 +269,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                     {autoScroll ? (
                       <button
                         type='button'
+                        data-button='play'
                         aria-label={isPaused ? 'Play' : 'Pause'}
                         style={styles?.playPauseButton}
                         className={cn(
@@ -277,10 +315,10 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
           <div className='relative mt-4 h-2 w-full overflow-hidden'>
             <div className='mt-0.75 h-0.5 w-full bg-foreground-soft' />
             <div
-              className='absolute top-0 left-0 h-full bg-foreground'
+              className='absolute top-0 h-full bg-foreground'
               style={{
                 width: `${100 / count}%`,
-                transform: `translateX(${Math.max(0, Math.min(1, scrollProgress)) * (count - 1) * 100}%)`,
+                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / count)}%`,
               }}
             />
           </div>

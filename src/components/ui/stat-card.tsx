@@ -76,6 +76,10 @@ const cardVariants = cva(
           >,
         string
       >,
+      /**
+       * Width of the card, as a part of the space it is in.
+       * @default full
+       */
       size: {
         sm: 'w-1/4',
         base: 'w-1/3',
@@ -92,6 +96,13 @@ const cardVariants = cva(
 );
 type StatCardProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>;
 
+/**
+ * Shows one important number with a short explanation.
+ *
+ * For up to four numbers in a dark band over the full width, use `StatsPanel`.
+ *
+ * Put a `StatCardValue`, a `StatCardTitle` and a `StatCardDescription` in it, in this order.
+ */
 const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
   ({ className, hoverColor, children, size, ...props }, ref) => (
     <div ref={ref} className={cn(cardVariants({ size, hoverColor }), className)} {...props}>
@@ -101,6 +112,7 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
 );
 StatCard.displayName = 'StatCard';
 
+/** The number, as an outline that gets a colour on hover. It is an `h2` heading. */
 const StatCardValue = React.forwardRef<
   HTMLHeadingElement,
   React.ComponentPropsWithoutRef<typeof Metric>
@@ -109,6 +121,7 @@ const StatCardValue = React.forwardRef<
 ));
 StatCardValue.displayName = 'StatCardValue';
 
+/** What the number is about. It is an `h4` heading. */
 const StatCardTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
@@ -117,6 +130,7 @@ const StatCardTitle = React.forwardRef<
 ));
 StatCardTitle.displayName = 'StatCardTitle';
 
+/** More about the number, such as the source and the year. */
 const StatCardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>

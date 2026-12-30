@@ -5,6 +5,13 @@ import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
 
+/**
+ * Shows a chart or a map with its settings next to it, and a bar to choose between different views.
+ *
+ * For charts that tell a story step by step, use `VizCarousel`. For normal content in tabs, use `Tabs`.
+ *
+ * Put a `VisualizationWidgetHeader` and a `VisualizationWidgetBody` in it. It is only the layout: change the content of the body yourself in the `onValueChange` of the header.
+ */
 const VisualizationWidget = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -95,15 +102,23 @@ const VisualizationWidgetHeaderContext = React.createContext<
 
 interface VisualizationWidgetHeaderProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'color'> {
+  /** The `value` of the item that is chosen at the start. */
   defaultValue?: string;
+  /** Classes for the items: `active` for the chosen one, and `hover` for the one under the mouse. */
   classNames?: {
     active?: string;
     hover?: string;
   };
+  /**
+   * Text colour of the chosen item.
+   * @default primary
+   */
   color?: VariantProps<typeof buttonSelectedVariants>['color'];
+  /** Gets the `value` of the item that people click. Use it to change the content. */
   onValueChange?: (value: string) => void;
 }
 
+/** The bar at the top with the views to choose from. Put a `VisualizationWidgetHeaderItem` in it for each view. */
 const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, VisualizationWidgetHeaderProps>(
   ({ className, children, defaultValue, classNames, onValueChange, color, ...props }, ref) => {
     const [selectedValue, setSelectedValue] = React.useState<string>(defaultValue || '');
@@ -150,6 +165,7 @@ const getHoverClass = (hoverClassName?: string) => {
     .join(' ');
 };
 
+/** A button for one view. Its `value` must be different from the other items. */
 const VisualizationWidgetHeaderItem = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }
@@ -161,6 +177,7 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
     <button
       ref={ref}
       type='button'
+      aria-pressed={selectedValue === value}
       {...props}
       onClick={(event) => {
         onClick?.(event);
@@ -179,6 +196,7 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
 });
 VisualizationWidgetHeaderItem.displayName = 'VisualizationWidgetHeaderItem';
 
+/** Holds the `VisualizationWidgetBodySidebar` and the `VisualizationWidgetBodyContent`. */
 const VisualizationWidgetBody = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -198,28 +216,35 @@ const VisualizationWidgetBody = React.forwardRef<
 });
 VisualizationWidgetBody.displayName = 'VisualizationWidgetBody';
 
+/** The settings next to the chart, such as filters. In a wide space, people can close it with a button. In a small space, it is always open above the chart, and there is no button. */
 const VisualizationWidgetBodySidebar = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & {
+    /** The button that closes the sidebar. It is on by default: use `enabled: false` to remove it. `triggerButtonChildren` replaces the arrows, and `defaultCollapsed` closes the sidebar at the start in a wide space. */
     collapsible?: {
       enabled: boolean;
       triggerButtonChildren?: React.ReactNode;
       defaultCollapsed?: boolean;
     };
+    /** Classes for the parts: `triggerButton` for the button that closes the sidebar. */
     classNames?: {
       triggerButton?: string;
     };
+    /** Styles for the same parts as `classNames`. */
     styles?: {
       triggerButton?: React.CSSProperties;
     };
   }
 >(({ className, children, collapsible, classNames, styles, ...props }, ref) => {
-  const [collapsed, setCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
+  const [isCollapsed, setIsCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
+  const collapsed = collapsible?.enabled !== false && isCollapsed;
   return (
     <div
       className={cn(
-        'undp-scrollbar @3xl:max-h-[80vh] max-h-none @3xl:border-r @3xl:border-r-stroke border-r-0 bg-surface',
-        collapsed ? '@3xl:w-10 w-full px-2 py-4' : '@3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5 w-full p-4',
+        'undp-scrollbar @3xl:max-h-[80vh] max-h-none w-full @3xl:border-r @3xl:border-r-stroke border-r-0 bg-surface p-4',
+        collapsed
+          ? '@3xl:w-10 @3xl:px-2 @3xl:[&>*:not(:first-child)]:hidden'
+          : '@3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5',
         className,
       )}
       ref={ref}
@@ -234,7 +259,7 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
             padding='none'
             aria-label={collapsible?.triggerButtonChildren ? undefined : 'Sidebar'}
             aria-expanded={!collapsed}
-            onClick={() => setCollapsed(!collapsed)}
+            onClick={() => setIsCollapsed(!collapsed)}
             className={cn('absolute top-0 right-0 flex normal-case', classNames?.triggerButton)}
             rounded='full'
             style={styles?.triggerButton}
@@ -244,12 +269,13 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
           </Button>
         ) : null}
       </div>
-      {collapsible?.enabled !== false && collapsed ? null : children}
+      {children}
     </div>
   );
 });
 VisualizationWidgetBodySidebar.displayName = 'VisualizationWidgetBodySidebar';
 
+/** The chart, map or table. */
 const VisualizationWidgetBodyContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

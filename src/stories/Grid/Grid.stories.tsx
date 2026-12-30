@@ -1,57 +1,43 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Container, Grid, GridItem, H4, P } from '@/index';
 
-import { Grid, GridItem } from '@/index';
+const TOPICS = [
+  { title: 'Climate', text: 'Plans for hotter summers.' },
+  { title: 'Energy', text: 'Solar power for clinics.' },
+  { title: 'Governance', text: 'Fair and open elections.' },
+  { title: 'Nature', text: 'Forests, rivers and coasts.' },
+];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Grid>;
+const box = ({ title, text }: (typeof TOPICS)[number]) => (
+  <Container key={title} backgroundColor='surface'>
+    <H4>{title}</H4>
+    <P marginBottom='none'>{text}</P>
+  </Container>
+);
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof Grid> = {
   title: 'Components/Grid',
   component: Grid,
+  subcomponents: { GridItem },
   tags: ['autodocs'],
-  argTypes: {
-    noOfCol: {
-      control: { type: 'object' },
-      description:
-        'Number of columns, or a responsive object e.g. { base: 1, sm: 2, md: 3, lg: 4, xl: 6, "2xl": 12 }',
-    },
-    gap: {
-      control: { type: 'text' },
-    },
-    className: {
-      control: { type: 'text' },
-    },
-  },
-  args: {
-    noOfCol: { base: 1, sm: 2, md: 3 },
-    gap: '16px',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Grid {...args}>
-          <GridItem noOfColSpan={{ base: 1, sm: 1, md: 1 }}>
-            <div className='h-20 bg-blue-400' />
-          </GridItem>
-          <GridItem noOfColSpan={{ base: 1, sm: 1, md: 2 }}>
-            <div className='h-20 bg-blue-400' />
-          </GridItem>
-          <GridItem noOfColSpan={{ base: 1, sm: 2, md: 3 }}>
-            <div className='h-20 bg-blue-400' />
-          </GridItem>
-        </Grid>
-      </div>
-    );
-  },
+  argTypes: { noOfCol: { control: 'object' } },
+  args: { noOfCol: { base: 1, sm: 2, md: 3 } },
+  render: (args) => <Grid {...args}>{TOPICS.map(box)}</Grid>,
 };
 
 export default meta;
 
-type Story = StoryObj<typeof Grid>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a `GridItem` with `noOfColSpan` for an item that is more important than the others. */
+export const WideItem: Story = {
+  args: { noOfCol: { base: 1, md: 3 }, gap: '32px' },
+  render: (args) => (
+    <Grid {...args}>
+      <GridItem noOfColSpan={{ base: 1, md: 2 }}>{box(TOPICS[0])}</GridItem>
+      {box(TOPICS[1])}
+    </Grid>
+  ),
+};

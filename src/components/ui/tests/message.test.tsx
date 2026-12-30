@@ -41,3 +41,8 @@ test.each(parts)('%s: className, ref and other props go to its element', (_name,
   expect(element.classList.contains('my-part')).toBe(true);
   expect(element.dataset.test).toBe('yes');
 });
+
+test('the header has a text color', () => {
+  render(<MessageHeader>Amina</MessageHeader>);
+  expect(screen.getByText('Amina').classList.contains('text-content-secondary')).toBe(true);
+});

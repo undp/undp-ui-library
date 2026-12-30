@@ -61,3 +61,8 @@ test.each(parts)('%s: className, ref and other props go to its element', (_name,
   expect(element.classList.contains('my-part')).toBe(true);
   expect(element.dataset.test).toBe('yes');
 });
+
+test('the warning background has dark text', () => {
+  render(<Example backgroundColor='warning' />);
+  expect(screen.getByTestId('banner').classList.contains('text-content-primary')).toBe(true);
+});

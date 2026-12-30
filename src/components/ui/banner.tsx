@@ -6,6 +6,10 @@ import { cn } from '@/lib/utils';
 
 const bannerVariants = cva('', {
   variants: {
+    /**
+     * Background of the banner. It also sets a text colour.
+     * @default transparent
+     */
     backgroundColor: {
       transparent: 'bg-transparent text-content-primary',
       background: 'bg-background text-content-primary',
@@ -20,7 +24,7 @@ const bannerVariants = cva('', {
       quaternary: 'bg-quaternary text-content-primary',
       success: 'bg-success text-content-reverse',
 
-      warning: 'bg-warning text-content-reverse',
+      warning: 'bg-warning text-content-primary',
       info: 'bg-info text-content-reverse',
       error: 'bg-error text-content-reverse',
 
@@ -69,6 +73,10 @@ const bannerVariants = cva('', {
       | ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
       string
     >,
+    /**
+     * Space on the left and the right. The space above and below is always the same.
+     * @default base
+     */
     padding: {
       none: 'py-24 px-0',
       '2xs': 'py-24 px-1',
@@ -89,6 +97,10 @@ const bannerVariants = cva('', {
 
 const bodyVariants = cva('flex flex-row items-stretch flex-wrap w-full', {
   variants: {
+    /**
+     * How wide the content can get. It stays in the middle of a wider banner. `full` has no limit.
+     * @default full
+     */
     bodyMaxWidth: {
       xs: 'max-w-[1024px] mx-auto',
       sm: 'max-w-[1272px] mx-auto',
@@ -97,6 +109,10 @@ const bodyVariants = cva('flex flex-row items-stretch flex-wrap w-full', {
       xl: 'max-w-[1980px] mx-auto',
       full: 'max-w-none',
     },
+    /**
+     * Space between the parts in the `BannerBody`.
+     * @default base
+     */
     bodyGap: {
       none: 'gap-0',
       '2xs': 'gap-1',
@@ -117,6 +133,10 @@ const bodyVariants = cva('flex flex-row items-stretch flex-wrap w-full', {
 
 const sidebarVariants = cva('w-full', {
   variants: {
+    /**
+     * Width of the `BannerBodySidebar`. On a phone it always takes the full width.
+     * @default base
+     */
     sidebarWidth: {
       sm: 'sm:w-1/4',
       base: 'sm:w-1/3',
@@ -134,6 +154,13 @@ const BannerContext = React.createContext<
   | null
 >(null);
 
+/**
+ * Sets a message or a short introduction apart from the rest of the page, in a band with a title on the side.
+ *
+ * For the top of a page, use `PageHeader`. For a normal part of the page, use `PageSection`.
+ *
+ * Put a `BannerBody` in it, with a `BannerBodySidebar` and a `BannerBodyContent`. All settings are on the `Banner`.
+ */
 const Banner = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> &
@@ -169,6 +196,7 @@ const Banner = React.forwardRef<
 });
 Banner.displayName = 'Banner';
 
+/** The row with the sidebar and the content. */
 const BannerBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
     const context = React.useContext(BannerContext);
@@ -189,6 +217,7 @@ const BannerBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 BannerBody.displayName = 'BannerBody';
 
+/** The narrow part, such as the title. */
 const BannerBodySidebar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
     const context = React.useContext(BannerContext);
@@ -203,6 +232,7 @@ const BannerBodySidebar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 );
 BannerBodySidebar.displayName = 'BannerBodySidebar';
 
+/** The wide part, such as the text and a button. */
 const BannerBodyContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => {
     return <div {...props} className={cn('flex-1', className)} ref={ref} />;

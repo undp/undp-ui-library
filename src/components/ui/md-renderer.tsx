@@ -73,7 +73,9 @@ const defaultComponents: MarkdownComponents = {
 
   ul: ({ className, ...props }) => <Ul {...props} className={useClass('ul', className)} />,
   ol: ({ className, ...props }) => <Ol {...props} className={useClass('ol', className)} />,
-  li: ({ className, ...props }) => <Li {...props} className={useClass('li', className)} />,
+  li: ({ className, ...props }) => (
+    <Li {...props} className={useClass('li', cn(useSize() === 'base' && 'text-base', className))} />
+  ),
 
   hr: ({ className, ...props }) => <hr {...props} className={useClass('hr', className)} />,
 
@@ -88,27 +90,38 @@ const defaultComponents: MarkdownComponents = {
     />
   ),
 
-  table: ({ className, ...props }) => <Table {...props} className={useClass('table', className)} />,
+  table: ({ className, ...props }) => <Table {...props} className={useClass('table', cn(useSize() === 'base' && 'text-base', className))} />,
   thead: ({ className, ...props }) => (
-    <TableHeader {...props} className={useClass('thead', className)} />
+    <TableHeader {...props} className={useClass('thead', cn(useSize() === 'base' && 'text-base', className))} />
   ),
-  th: ({ className, ...props }) => <TableHead {...props} className={useClass('th', className)} />,
+  th: ({ className, ...props }) => <TableHead {...props} className={useClass('th', cn(useSize() === 'base' && 'text-base', className))} />,
   tbody: ({ className, ...props }) => (
-    <TableBody {...props} className={useClass('tbody', className)} />
+    <TableBody {...props} className={useClass('tbody', cn(useSize() === 'base' && 'text-base', className))} />
   ),
-  tr: ({ className, ...props }) => <TableRow {...props} className={useClass('tr', className)} />,
-  td: ({ className, ...props }) => <TableCell {...props} className={useClass('td', className)} />,
+  tr: ({ className, ...props }) => <TableRow {...props} className={useClass('tr', cn(useSize() === 'base' && 'text-base', className))} />,
+  td: ({ className, ...props }) => <TableCell {...props} className={useClass('td', cn(useSize() === 'base' && 'text-base', className))} />,
 };
 
+/**
+ * Shows Markdown text with the headings, lists, links and tables of this library, such as text from a CMS or an AI answer.
+ *
+ * If you write the content in code, use the components themselves, such as `H2`, `P` and `Ul`.
+ *
+ * Its headings are real headings: start the text with a level that fits on your page.
+ */
 function MarkdownRenderer({
   classNames,
   text,
   components,
   size = 'base',
 }: {
+  /** Classes for each element. The keys are the names of the HTML elements, such as `h1`, `p`, `a`, `li` or `table`. */
   classNames?: ClassNamesType;
+  /** Your own component for an element, such as `{ a: MyLink }`. It replaces the one of this library, also its `classNames`. */
   components?: MarkdownComponents;
+  /** The Markdown to show. */
   text: string;
+  /** Text size and the space under it: `base` is the same on every screen, and `base-responsive` grows with the screen. */
   size?: MarkdownSizeTypes;
 }) {
   return (

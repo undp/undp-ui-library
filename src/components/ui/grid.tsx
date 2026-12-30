@@ -12,7 +12,9 @@ type ResponsiveValue = {
 };
 
 interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Number of columns, from 1 to 12. For a different number on each screen size, use an object such as `{ base: 1, md: 3 }`. */
   noOfCol?: number | ResponsiveValue;
+  /** Space between the items, as a CSS value. */
   gap?: string;
 }
 
@@ -241,6 +243,13 @@ const colSpanMaps = {
   '2xl': colSpan2xlMap,
 };
 
+/**
+ * Puts items in columns of the same width, such as a list of cards.
+ *
+ * For a box with a width of its own, use `Container`.
+ *
+ * Its children can be any element. Use a `GridItem` only for an item that takes more than one column.
+ */
 const Grid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & GridProps>(
   ({ className, noOfCol = { base: 1, sm: 2, md: 3 }, gap = '16px', style, ...props }, ref) => {
     return (
@@ -260,6 +269,7 @@ const Grid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
 Grid.displayName = 'Grid';
 
 interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Number of columns that the item takes, from 1 to 12. For a different number on each screen size, use an object such as `{ base: 1, md: 2 }`. Don't use more than the `Grid` has. */
   noOfColSpan?:
     | number
     | {
@@ -271,6 +281,7 @@ interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> {
         '2xl'?: number;
       };
 }
+/** An item that can take more than one column. */
 const GridItem = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & GridItemProps

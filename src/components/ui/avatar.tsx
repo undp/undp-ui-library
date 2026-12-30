@@ -4,11 +4,17 @@ import type * as React from 'react';
 import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows a person or a team as a small round picture, or with their initials.
+ *
+ * Put an `AvatarImage` and an `AvatarFallback` in it. If the name isn't next to it, put the name in the `alt` of the image.
+ */
 function Avatar({
   className,
   size = 'base',
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root> & {
+  /** Size of the picture. The badge and the text get a size that goes with it. */
   size?: 'base' | 'sm' | 'lg';
 }) {
   return (
@@ -24,6 +30,7 @@ function Avatar({
   );
 }
 
+/** The picture. It only shows when it has loaded. */
 function AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
   return (
     <AvatarPrimitive.Image
@@ -38,10 +45,14 @@ const avatarColorVariants = cva(
   'flex size-full items-center justify-center rounded-full border-0 text-sm group-data-[size=sm]/avatar:text-xs',
   {
     variants: {
+      /**
+       * Background behind the initials. It also sets a text colour.
+       * @default surface
+       */
       color: {
-        transparent: 'bg-transparent text-content-primary border border-stroke',
-        background: 'bg-background text-content-primary border border-stroke',
-        'background-soft': 'bg-background-soft text-content-primary border border-stroke',
+        transparent: 'bg-transparent text-content-primary',
+        background: 'bg-background text-content-primary',
+        'background-soft': 'bg-background-soft text-content-primary',
         foreground: 'bg-foreground text-content-reverse',
         'foreground-soft': 'bg-foreground-soft text-content-reverse',
 
@@ -55,7 +66,7 @@ const avatarColorVariants = cva(
         info: 'bg-info text-content-reverse',
         error: 'bg-error text-content-reverse',
 
-        surface: 'bg-surface text-content-primary border border-stroke',
+        surface: 'bg-surface text-content-primary',
         'surface-2xs': 'bg-surface-2xs text-content-primary',
         'surface-xs': 'bg-surface-xs text-content-primary',
         'surface-sm': 'bg-surface-sm text-content-primary',
@@ -105,6 +116,10 @@ const avatarColorVariants = cva(
         adult: 'bg-categorical-adult text-content-reverse',
         'older-adult': 'bg-categorical-older-adult text-content-reverse',
       } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
+      /**
+       * The thin line around the initials.
+       * @default true
+       */
       border: {
         true: 'border border-stroke',
         false: '',
@@ -117,6 +132,7 @@ const avatarColorVariants = cva(
   },
 );
 
+/** What people see while the picture loads or if there is none, such as initials. Its `color` takes every colour name, such as `primary` or `sdg-5`. */
 function AvatarFallback({
   className,
   color,
@@ -137,6 +153,10 @@ const avatarBadgeVariants = cva(
   'absolute right-0 bottom-0 z-10 inline-flex select-none items-center justify-center rounded-full text-content-reverse group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=base]/avatar:size-2.5 group-data-[size=base]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2',
   {
     variants: {
+      /**
+       * Colour of the dot: `available` is green, `idle` is yellow, `busy` is red and `offline` is empty.
+       * @default available
+       */
       status: {
         available: 'bg-success',
         idle: 'bg-warning-hover',
@@ -150,6 +170,7 @@ const avatarBadgeVariants = cva(
   },
 );
 
+/** A dot on the corner of the `Avatar` for the status of a person. Put a text for screen readers in it, such as `<span className="sr-only">Available</span>`. */
 function AvatarBadge({
   className,
   status,
@@ -164,6 +185,7 @@ function AvatarBadge({
   );
 }
 
+/** Puts some avatars partly over each other, such as the members of a team. */
 function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -174,6 +196,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** The number of people who don't fit in the group, such as "+3". Put it last in the `AvatarGroup`. */
 function AvatarGroupCount({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

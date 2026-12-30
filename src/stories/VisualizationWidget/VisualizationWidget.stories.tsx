@@ -1,8 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ChartBar } from 'lucide-react';
-import type React from 'react';
-
+import { ChartBar, Table as TableIcon } from 'lucide-react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
 import {
+  Checkbox,
+  P,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   VisualizationWidget,
   VisualizationWidgetBody,
   VisualizationWidgetBodyContent,
@@ -11,121 +19,127 @@ import {
   VisualizationWidgetHeaderItem,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof VisualizationWidgetHeader>;
+const DATA = [
+  { region: 'North', homes: 80 },
+  { region: 'East', homes: 45 },
+  { region: 'South', homes: 60 },
+];
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const CHART = (
+  <div className='flex w-full flex-col gap-3 p-6'>
+    <P>Example: homes with solar power</P>
+    {DATA.map(({ region, homes }) => (
+      <div key={region} className='flex items-center gap-3'>
+        <span className='w-14'>{region}</span>
+        <div className='h-6 bg-primary' style={{ width: `${homes / 2}%` }} />
+        {homes}
+      </div>
+    ))}
+  </div>
+);
+
+const TABLE = (
+  <div className='w-full p-6'>
+    <Table aria-label='Example: homes with solar power'>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Region</TableHead>
+          <TableHead>Homes</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {DATA.map(({ region, homes }) => (
+          <TableRow key={region}>
+            <TableCell>{region}</TableCell>
+            <TableCell>{homes}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  </div>
+);
+
+const FILTERS = (
+  <div className='flex flex-col gap-3'>
+    <P marginBottom='none'>Kind of home</P>
+    <Checkbox label='House' defaultChecked />
+    <Checkbox label='Flat' defaultChecked />
+  </div>
+);
+
+const meta: Meta<typeof VisualizationWidget> = {
   title: 'UI/Visualization Widget',
-  component: VisualizationWidgetHeader,
+  component: VisualizationWidget,
+  subcomponents: {
+    VisualizationWidgetHeader,
+    VisualizationWidgetHeaderItem,
+    VisualizationWidgetBody,
+    VisualizationWidgetBodySidebar,
+    VisualizationWidgetBodyContent,
+  },
   tags: ['autodocs'],
-  argTypes: {
-    defaultValue: { control: { type: 'text' } },
-    classNames: { control: { type: 'object' } },
-    color: {
-      control: { type: 'inline-radio' },
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-        'error',
-        'warning',
-        'info',
-        'success',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-  },
-  args: {
-    color: 'primary',
-    defaultValue: 'chart 1',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <VisualizationWidget>
-        <VisualizationWidgetHeader
-          onValueChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
-          {...args}
-        >
-          <VisualizationWidgetHeaderItem value='chart 1'>
-            <ChartBar />
-            Chart 1
-          </VisualizationWidgetHeaderItem>
-          <VisualizationWidgetHeaderItem value='chart 2'>
-            <ChartBar />
-            Chart 2
-          </VisualizationWidgetHeaderItem>
-          <VisualizationWidgetHeaderItem value='chart 3'>
-            <ChartBar />
-            Chart 3
-          </VisualizationWidgetHeaderItem>
-        </VisualizationWidgetHeader>
-        <VisualizationWidgetBody>
-          <VisualizationWidgetBodySidebar collapsible={{ enabled: true, defaultCollapsed: false }}>
-            <div className='bg-primary-blue-100' />
-          </VisualizationWidgetBodySidebar>
-          <VisualizationWidgetBodyContent>
-            <div className='h-96 w-full bg-surface-sm dark:bg-surface-2xl' />
-          </VisualizationWidgetBodyContent>
-        </VisualizationWidgetBody>
-      </VisualizationWidget>
-    </div>
+  render: (args) => (
+    <VisualizationWidget {...args}>
+      <VisualizationWidgetHeader defaultValue='homes' onValueChange={fn()}>
+        <VisualizationWidgetHeaderItem value='homes'>
+          <ChartBar />
+          Homes
+        </VisualizationWidgetHeaderItem>
+        <VisualizationWidgetHeaderItem value='schools'>
+          <ChartBar />
+          Schools
+        </VisualizationWidgetHeaderItem>
+      </VisualizationWidgetHeader>
+      <VisualizationWidgetBody>
+        <VisualizationWidgetBodySidebar>{FILTERS}</VisualizationWidgetBodySidebar>
+        <VisualizationWidgetBodyContent>{CHART}</VisualizationWidgetBodyContent>
+      </VisualizationWidgetBody>
+    </VisualizationWidget>
   ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof VisualizationWidget>;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  // The button that collapses the sidebar has no accessible name.
-  parameters: { a11y: { test: 'todo' } },
+export const Default: Story = {};
+
+/** Keep the chosen view in your own state, and use it to change the content. */
+export const SwitchView: Story = {
+  render: function Render(args) {
+    const [view, setView] = useState('chart');
+    return (
+      <VisualizationWidget {...args}>
+        <VisualizationWidgetHeader defaultValue='chart' onValueChange={setView}>
+          <VisualizationWidgetHeaderItem value='chart'>
+            <ChartBar />
+            Chart
+          </VisualizationWidgetHeaderItem>
+          <VisualizationWidgetHeaderItem value='table'>
+            <TableIcon />
+            Table
+          </VisualizationWidgetHeaderItem>
+        </VisualizationWidgetHeader>
+        <VisualizationWidgetBody>
+          <VisualizationWidgetBodyContent>
+            {view === 'chart' ? CHART : TABLE}
+          </VisualizationWidgetBodyContent>
+        </VisualizationWidgetBody>
+      </VisualizationWidget>
+    );
+  },
+};
+
+/** Leave out the header if there is only one view. Use `enabled: false` if people always need the settings. */
+export const FixedSidebar: Story = {
+  render: (args) => (
+    <VisualizationWidget {...args}>
+      <VisualizationWidgetBody>
+        <VisualizationWidgetBodySidebar collapsible={{ enabled: false }}>
+          {FILTERS}
+        </VisualizationWidgetBodySidebar>
+        <VisualizationWidgetBodyContent>{CHART}</VisualizationWidgetBodyContent>
+      </VisualizationWidgetBody>
+    </VisualizationWidget>
+  ),
 };

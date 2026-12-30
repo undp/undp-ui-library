@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import {
   Button,
   PageWideCard,
@@ -14,66 +12,71 @@ import {
   PageWideCardTitle,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof PageWideCard>;
+const IMAGE =
+  'https://plus.unsplash.com/premium_photo-1738857914575-3d3b2fb7064e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D';
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const CONTENT = (
+  <PageWideCardContent>
+    <PageWideCardHeader>
+      <PageWideCardTitle>Preparing cities for extreme heat</PageWideCardTitle>
+      <PageWideCardDescription>
+        How local governments, health workers and residents plan for hotter summers together.
+      </PageWideCardDescription>
+    </PageWideCardHeader>
+    <PageWideCardFooter>
+      <Button asChild variant='link' padding='none'>
+        <a href='https://www.undp.org/'>Read the story</a>
+      </Button>
+    </PageWideCardFooter>
+  </PageWideCardContent>
+);
+
+const meta: Meta<typeof PageWideCard> = {
   title: 'UI/Cards/Full Width',
   component: PageWideCard,
+  subcomponents: {
+    PageWideCardTag,
+    PageWideCardContainer,
+    PageWideCardContent,
+    PageWideCardHeader,
+    PageWideCardTitle,
+    PageWideCardDescription,
+    PageWideCardFooter,
+    PageWideCardImage,
+  },
   tags: ['autodocs'],
-  argTypes: {
-    imageWidth: {
-      control: { type: 'select' },
-      options: ['zero', 'xs', 'sm', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base' },
-    },
-    border: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: true },
-    },
-  },
-  args: {
-    imageWidth: 'base',
-    border: true,
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <PageWideCard {...args}>
-          <PageWideCardTag>Tag here</PageWideCardTag>
-          <PageWideCardContainer>
-            <PageWideCardContent>
-              <PageWideCardHeader>
-                <PageWideCardTitle>Card Title</PageWideCardTitle>
-                <PageWideCardDescription>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu
-                  sagittis facilisis. Class aptent taciti sociosqu ad litora torquent per conubia
-                  nostra, per inceptos himenaeos.
-                </PageWideCardDescription>
-              </PageWideCardHeader>
-              <PageWideCardFooter>
-                <Button variant='link' padding='none'>
-                  Read more
-                </Button>
-              </PageWideCardFooter>
-            </PageWideCardContent>
-            <PageWideCardImage
-              className='h-96'
-              src='https://plus.unsplash.com/premium_photo-1738857914575-3d3b2fb7064e?q=80&w=3687&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
-            />
-          </PageWideCardContainer>
-        </PageWideCard>
-      </div>
-    );
-  },
+  render: (args) => (
+    <PageWideCard {...args}>
+      <PageWideCardTag>Climate</PageWideCardTag>
+      <PageWideCardContainer>
+        {CONTENT}
+        <PageWideCardImage className='h-96' src={IMAGE} />
+      </PageWideCardContainer>
+    </PageWideCard>
+  ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof PageWideCard>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put the image first to show it on the other side, such as for every second card in a list. */
+export const ImageFirst: Story = {
+  args: { imageWidth: 'sm' },
+  render: (args) => (
+    <PageWideCard {...args}>
+      <PageWideCardTag>Climate</PageWideCardTag>
+      <PageWideCardContainer>
+        <PageWideCardImage className='h-96' src={IMAGE} />
+        {CONTENT}
+      </PageWideCardContainer>
+    </PageWideCard>
+  ),
+};
+
+/** Use `imageWidth='zero'` for an item without a good image. Use `border={false}` for the first card under a heading that already has a line. */
+export const WithoutImage: Story = {
+  args: { imageWidth: 'zero', border: false },
+};

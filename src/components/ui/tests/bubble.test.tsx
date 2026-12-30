@@ -34,3 +34,9 @@ test('has an sdg-14 color', () => {
     true,
   );
 });
+
+test.each(['quaternary', 'warning'] as const)('the yellow color %s has dark text', (color) => {
+  render(<Bubble color={color}>Hi</Bubble>);
+  const { classList } = screen.getByText('Hi');
+  expect(classList.contains('[--bubble-ink:var(--color-content-primary)]')).toBe(true);
+});

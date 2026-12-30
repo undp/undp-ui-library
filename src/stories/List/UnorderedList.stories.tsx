@@ -1,34 +1,39 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import { Li, Ul } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Ul>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Lists/Unordered',
   component: Ul,
+  subcomponents: { Li },
   tags: ['autodocs'],
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Ul {...args}>
-          <Li>List item 1</Li>
-          <Li>List item 1</Li>
-          <Li>List item 1</Li>
-        </Ul>
-      </div>
-    );
-  },
-};
+  args: { 'aria-label': 'What to bring' },
+  render: (args) => (
+    <Ul {...args}>
+      <Li>Your passport or another identity card</Li>
+      <Li>The letter of your partner organization</Li>
+      <Li>A copy of your plan</Li>
+    </Ul>
+  ),
+} satisfies Meta<typeof Ul>;
 
 export default meta;
 
-type Story = StoryObj<typeof Ul>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put a list in an `Li` for details about one item. */
+export const Nested: Story = {
+  render: (args) => (
+    <Ul {...args}>
+      <Li>
+        Papers
+        <Ul aria-label='Papers' className='mt-3'>
+          <Li>Your passport</Li>
+          <Li className='mb-0'>A copy of your plan</Li>
+        </Ul>
+      </Li>
+      <Li>Questions for the team</Li>
+    </Ul>
+  ),
+};

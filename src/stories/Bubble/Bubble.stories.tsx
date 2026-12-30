@@ -1,110 +1,91 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { fn } from 'storybook/test';
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/index';
+import { colorGroups } from '@/lib/colors';
 
-import { Bubble, BubbleContent, BubbleGroup } from '@/index';
+const COLORS = Object.values(colorGroups)
+  .flat()
+  .filter((color) => color !== 'background');
 
-type BubblePropsAndCustomArgs = React.ComponentProps<typeof Bubble>;
-
-const meta: Meta<BubblePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Bubble',
   component: Bubble,
+  subcomponents: { BubbleContent, BubbleGroup, BubbleReactions },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: { type: 'select' },
-      options: ['primary', 'outline'],
-      defaultValue: { summary: 'primary' },
-    },
     color: {
-      control: { type: 'select' },
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'warning',
-        'info',
-        'error',
-        'background',
-        'surface',
-        'surface-2xs',
-        'surface-xs',
-        'surface-sm',
-        'surface-md',
-        'surface-lg',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'surface-4xl',
-        'foreground',
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-        'outline',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-    rounded: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'full' },
+      control: 'select',
+      options: COLORS,
+      description:
+        'Colour of the background, or of the border and the text with `outline`, such as `primary` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`flex min-h-32 items-center justify-center p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <BubbleGroup className='w-100'>
-          <Bubble {...args}>
-            <BubbleContent>Hello! This is a bubble message.</BubbleContent>
-          </Bubble>
-        </BubbleGroup>
-      </div>
-    );
-  },
-};
+  render: (args) => (
+    <Bubble {...args}>
+      <BubbleContent>The workshop starts at nine.</BubbleContent>
+    </Bubble>
+  ),
+} satisfies Meta<typeof Bubble>;
 
 export default meta;
 
-type Story = StoryObj<typeof Bubble>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a quiet colour with `start` for other people, and a strong one with `end` for the user. */
+export const BothSides: Story = {
+  render: () => (
+    <BubbleGroup>
+      <Bubble color='surface'>
+        <BubbleContent>Can you send me the plan?</BubbleContent>
+      </Bubble>
+      <Bubble align='end'>
+        <BubbleContent>Yes, you will have it today.</BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  ),
+};
+
+/** Use `asChild` with a button for answers that people can choose, such as in a chat with an assistant. */
+export const Answers: Story = {
+  render: () => (
+    <BubbleGroup role='group' aria-label='Choose a question'>
+      <Bubble variant='outline'>
+        <BubbleContent asChild>
+          <button type='button' onClick={fn()}>
+            How do I apply for the fund?
+          </button>
+        </BubbleContent>
+      </Bubble>
+      <Bubble variant='outline'>
+        <BubbleContent asChild>
+          <button type='button' onClick={fn()}>
+            Who can I ask for help?
+          </button>
+        </BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  ),
+};
+
+/** Use `BubbleReactions` for a quick answer to a message. Give an emoji a name for screen readers. */
+export const WithReactions: Story = {
+  render: (args) => (
+    <div className='pb-6'>
+      <Bubble {...args} color='surface'>
+        <BubbleContent>All the seeds have arrived at the village!</BubbleContent>
+        <BubbleReactions>
+          <span role='img' aria-label='2 people clap'>
+            👏
+          </span>
+          2
+        </BubbleReactions>
+      </Bubble>
+    </div>
+  ),
+};
