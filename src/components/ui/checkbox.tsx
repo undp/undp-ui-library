@@ -226,7 +226,7 @@ const Checkbox = React.forwardRef<
     </div>
   );
 });
-Checkbox.displayName = CheckboxPrimitive.Root.displayName;
+Checkbox.displayName = 'Checkbox';
 
 export { Checkbox };
 

@@ -50,6 +50,6 @@ const Li = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<'li'>>
     />
   ),
 );
-Li.displayName = 'li';
+Li.displayName = 'Li';
 
 export { Li, Ol, Ul };

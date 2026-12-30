@@ -185,6 +185,6 @@ const Separator = React.forwardRef<
     className={cn(separatorVariants({ orientation, color, thickness }), className)}
   />
 ));
-Separator.displayName = SeparatorPrimitive.Root.displayName;
+Separator.displayName = 'Separator';
 
 export { Separator };

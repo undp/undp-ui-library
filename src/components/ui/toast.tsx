@@ -24,7 +24,7 @@ const ToastViewport = React.forwardRef<
     )}
   />
 ));
-ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
+ToastViewport.displayName = 'ToastViewport';
 
 const toastVariants = cva(
   'group bg-background pointer-events-auto relative shadow-xs flex w-full text-content-primary items-center justify-between flex gap-2 overflow-hidden rounded-sm border border-stroke p-4 pr-6 transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full sm:data-[state=open]:slide-in-from-bottom-full',
@@ -73,7 +73,7 @@ const Toast = React.forwardRef<
     </ToastContext.Provider>
   );
 });
-Toast.displayName = ToastPrimitives.Root.displayName;
+Toast.displayName = 'Toast';
 
 /** A button in a toast, such as "Undo". Use it in `action` of `toast()`. Say in `altText` how people can do the same without the toast, because it disappears. */
 const ToastAction = React.forwardRef<
@@ -89,7 +89,7 @@ const ToastAction = React.forwardRef<
     )}
   />
 ));
-ToastAction.displayName = ToastPrimitives.Action.displayName;
+ToastAction.displayName = 'ToastAction';
 
 const ToastClose = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitives.Close>,
@@ -108,7 +108,7 @@ const ToastClose = React.forwardRef<
     <X className='h-4 w-4' />
   </ToastPrimitives.Close>
 ));
-ToastClose.displayName = ToastPrimitives.Close.displayName;
+ToastClose.displayName = 'ToastClose';
 
 const ToastTitle = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitives.Title>,
@@ -146,7 +146,7 @@ const ToastTitle = React.forwardRef<
     </div>
   );
 });
-ToastTitle.displayName = ToastPrimitives.Title.displayName;
+ToastTitle.displayName = 'ToastTitle';
 
 const ToastDescription = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitives.Description>,
@@ -158,7 +158,7 @@ const ToastDescription = React.forwardRef<
     className={cn('text-base text-content-secondary opacity-90', className)}
   />
 ));
-ToastDescription.displayName = ToastPrimitives.Description.displayName;
+ToastDescription.displayName = 'ToastDescription';
 
 type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
 

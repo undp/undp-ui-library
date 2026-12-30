@@ -193,6 +193,6 @@ const Switch = React.forwardRef<
     );
   },
 );
-Switch.displayName = SwitchPrimitives.Root.displayName;
+Switch.displayName = 'Switch';
 
 export { Switch };

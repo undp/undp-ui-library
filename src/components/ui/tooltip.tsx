@@ -45,6 +45,6 @@ const TooltipContent = React.forwardRef<
   return inPortal ? <TooltipPrimitive.Portal>{content}</TooltipPrimitive.Portal> : content;
 });
 
-TooltipContent.displayName = TooltipPrimitive.Content.displayName;
+TooltipContent.displayName = 'TooltipContent';
 
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger };

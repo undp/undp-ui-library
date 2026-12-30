@@ -23,6 +23,7 @@ const StatsPanel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
     />
   ),
 );
+StatsPanel.displayName = 'StatsPanel';
 
 const hoverBGVariant = cva(
   'w-full h-full absolute inset-0 top-0 left-0 transition-all opacity-0 duration-400 ease-[cubic-bezier(0.64,0.05,0.35,1.05)] group-hover:opacity-100',
@@ -137,7 +138,7 @@ const hoverBGVariant = cva(
   },
 );
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface StatsPanelCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Address of an image that shows behind the text on hover, under the `hoverColor`. */
   hoverImage?: string;
 }
@@ -145,7 +146,7 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 /** One number with its text. It takes a quarter of a wide panel. */
 const StatsPanelCard = React.forwardRef<
   HTMLDivElement,
-  VariantProps<typeof hoverBGVariant> & CardProps
+  VariantProps<typeof hoverBGVariant> & StatsPanelCardProps
 >(({ className, hoverColor = 'default', hoverImage, children, ...props }, ref) => (
   <div
     ref={ref}

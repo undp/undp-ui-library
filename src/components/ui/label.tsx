@@ -21,6 +21,6 @@ const Label = React.forwardRef<
     )}
   />
 ));
-Label.displayName = LabelPrimitive.Root.displayName;
+Label.displayName = 'Label';
 
 export { Label };

@@ -113,6 +113,7 @@ const P = React.forwardRef<
     );
   },
 );
+P.displayName = 'P';
 
 const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-[0.06rem]', {
   variants: {
@@ -185,6 +186,7 @@ const H1 = React.forwardRef<
     {children}
   </h1>
 ));
+H1.displayName = 'H1';
 
 const metricHover =
   'hover:text-(--hover-color) group-hover:text-(--hover-color) group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px]';
@@ -265,6 +267,7 @@ const Metric = React.forwardRef<
     {children}
   </h2>
 ));
+Metric.displayName = 'Metric';
 
 const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
   variants: {
@@ -328,6 +331,7 @@ const H2 = React.forwardRef<
     {children}
   </h2>
 ));
+H2.displayName = 'H2';
 
 const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
   variants: {
@@ -391,6 +395,7 @@ const H3 = React.forwardRef<
     {children}
   </h3>
 ));
+H3.displayName = 'H3';
 
 const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
   variants: {
@@ -453,6 +458,7 @@ const H4 = React.forwardRef<
     {children}
   </h4>
 ));
+H4.displayName = 'H4';
 
 const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
   variants: {
@@ -516,6 +522,7 @@ const H5 = React.forwardRef<
     {children}
   </h5>
 ));
+H5.displayName = 'H5';
 
 const heading6Variant = cva(
   'mt-0 ml-0 mr-0 p-0 font-body text-h6-responsive uppercase tracking-[0.48px]',
@@ -582,6 +589,7 @@ const H6 = React.forwardRef<
     {children}
   </h6>
 ));
+H6.displayName = 'H6';
 
 const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive', {
   variants: {
@@ -627,6 +635,7 @@ const Cite = React.forwardRef<
     {children}
   </cite>
 ));
+Cite.displayName = 'Cite';
 
 const codeVariant = cva(
   'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-responsive',
@@ -650,6 +659,7 @@ const codeVariant = cva(
     },
   },
 );
+
 /** Code, a file name or a value that people type, on a grey background. You can use it in a sentence. */
 const Code = React.forwardRef<
   HTMLElement,
@@ -659,6 +669,7 @@ const Code = React.forwardRef<
     {children}
   </code>
 ));
+Code.displayName = 'Code';
 
 const blockquoteVariant = cva('m-0 font-body text-h4-responsive', {
   variants: {
@@ -693,6 +704,7 @@ const Blockquote = React.forwardRef<
     {children}
   </blockquote>
 ));
+Blockquote.displayName = 'Blockquote';
 
 const linkVariant = cva(
   'undp-link text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
@@ -746,5 +758,6 @@ const A = React.forwardRef<
     {children}
   </a>
 ));
+A.displayName = 'A';
 
 export { A, Blockquote, Cite, Code, H1, H2, H3, H4, H5, H6, Metric, P };

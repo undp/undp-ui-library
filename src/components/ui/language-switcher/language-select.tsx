@@ -30,7 +30,7 @@ const LanguageSelectTrigger = React.forwardRef<
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ));
-LanguageSelectTrigger.displayName = SelectPrimitive.Trigger.displayName;
+LanguageSelectTrigger.displayName = 'LanguageSelectTrigger';
 
 const LanguageSelectContent = React.forwardRef<
   React.ComponentRef<typeof SelectPrimitive.Content>,
@@ -66,7 +66,7 @@ const LanguageSelectContent = React.forwardRef<
   }
   return content;
 });
-LanguageSelectContent.displayName = SelectPrimitive.Content.displayName;
+LanguageSelectContent.displayName = 'LanguageSelectContent';
 
 const LanguageSelectItem = React.forwardRef<
   React.ComponentRef<typeof SelectPrimitive.Item>,
@@ -88,7 +88,7 @@ const LanguageSelectItem = React.forwardRef<
     <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
   </SelectPrimitive.Item>
 ));
-LanguageSelectItem.displayName = SelectPrimitive.Item.displayName;
+LanguageSelectItem.displayName = 'LanguageSelectItem';
 
 export {
   LanguageSelect,

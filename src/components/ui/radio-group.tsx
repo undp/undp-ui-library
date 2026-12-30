@@ -193,7 +193,7 @@ const RadioGroup = React.forwardRef<
     </RadioGroupContext.Provider>
   );
 });
-RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
+RadioGroup.displayName = 'RadioGroup';
 
 /** One option in a `RadioGroup`. The group sets its colour and border. */
 const RadioGroupItem = React.forwardRef<
@@ -229,6 +229,6 @@ const RadioGroupItem = React.forwardRef<
     </div>
   );
 });
-RadioGroupItem.displayName = RadioGroupPrimitive.Item.displayName;
+RadioGroupItem.displayName = 'RadioGroupItem';
 
 export { RadioGroup, RadioGroupItem };

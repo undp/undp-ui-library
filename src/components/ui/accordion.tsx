@@ -153,7 +153,7 @@ const Accordion = React.forwardRef<
     </AccordionContext.Provider>
   );
 });
-Accordion.displayName = AccordionPrimitive.Root.displayName;
+Accordion.displayName = 'Accordion';
 
 /** One title with its content. It needs a `value` that no other item has. */
 const AccordionItem = React.forwardRef<
@@ -203,7 +203,7 @@ const AccordionTrigger = React.forwardRef<
     </AccordionPrimitive.Header>
   );
 });
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+AccordionTrigger.displayName = 'AccordionTrigger';
 
 /** The content of an item. It is only in the page while the item is open. */
 const AccordionContent = React.forwardRef<
@@ -224,6 +224,6 @@ const AccordionContent = React.forwardRef<
     </AccordionPrimitive.Content>
   );
 });
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = 'AccordionContent';
 
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

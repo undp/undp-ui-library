@@ -242,8 +242,8 @@ export {
 } from '@/components/ui/table';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export { Textarea } from '@/components/ui/textarea';
-export { ToastAction, type ToastActionElement, type ToastProps } from '@/components/ui/toast';
-export { Toaster } from '@/components/ui/toaster';
+export type { ToastActionElement, ToastProps } from '@/components/ui/toast';
+export { ToastAction, Toaster } from '@/components/ui/toaster';
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 export {
   A,

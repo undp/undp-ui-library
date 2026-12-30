@@ -1,6 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import Slider from 'rc-slider';
-import type React from 'react';
+import Slider, { type SliderProps as RcSliderProps } from 'rc-slider';
 
 import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
@@ -129,7 +128,7 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
   defaultVariants: { color: 'primary' },
 });
 
-interface SliderProps extends Omit<React.ComponentPropsWithoutRef<typeof Slider>, 'classNames'> {
+interface SliderProps extends Omit<RcSliderProps, 'classNames'> {
   /** Classes for the element around the slider. */
   className?: string;
   /** Classes for the parts: `slider` for the slider itself, `rail` for the whole line, `track` for the selected part of the line and `handle` for the round handle. */

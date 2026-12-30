@@ -22,6 +22,7 @@ const FeatureShowcase = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
     />
   ),
 );
+FeatureShowcase.displayName = 'FeatureShowcase';
 
 /** The text side, with a `FeatureShowcaseIntroTitle` and a `FeatureShowcaseIntroBody`. */
 const FeatureShowcaseIntro = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(

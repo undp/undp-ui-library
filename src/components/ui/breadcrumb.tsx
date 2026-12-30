@@ -92,7 +92,7 @@ const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWit
 BreadcrumbPage.displayName = 'BreadcrumbPage';
 
 /** The slash between two items. Screen readers skip it. */
-function BreadcrumbSeparator() {
+const BreadcrumbSeparator = () => {
   const context = React.useContext(BreadcrumbContext);
   return (
     <li role='presentation' aria-hidden='true'>
@@ -105,11 +105,11 @@ function BreadcrumbSeparator() {
       </div>
     </li>
   );
-}
+};
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
 
 /** Three dots for pages that you leave out of a long path. People can't click it. */
-function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
+const BreadcrumbEllipsis = ({ className, ...props }: React.ComponentProps<'span'>) => {
   const context = React.useContext(BreadcrumbContext);
   return (
     <span
@@ -124,7 +124,7 @@ function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'
       <span className='sr-only'>More</span>
     </span>
   );
-}
+};
 BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';
 
 export {

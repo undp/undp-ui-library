@@ -110,7 +110,7 @@ export default defineConfig(() => {
       staticImport: true,
       insertTypesEntry: true,
       bundleTypes: true,
-      exclude: ['**/*.mdx', '**/*.test.tsx', 'stories'],
+      exclude: ['**/*.mdx', '**/*.test.tsx', '**/*.stories.*', 'src/test/**'],
     }),
   ];
   return {

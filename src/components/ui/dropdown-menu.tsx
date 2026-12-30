@@ -26,7 +26,7 @@ const DropdownMenuTrigger = React.forwardRef<
     {children}
   </DropdownMenuPrimitive.Trigger>
 ));
-DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
+DropdownMenuTrigger.displayName = 'DropdownMenuTrigger';
 
 /** Keeps items that belong together in one group for screen readers. To show the group, add a `DropdownMenuSeparator`. */
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
@@ -58,7 +58,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
     <ChevronRight className='ml-auto' />
   </DropdownMenuPrimitive.SubTrigger>
 ));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
+DropdownMenuSubTrigger.displayName = 'DropdownMenuSubTrigger';
 
 /** The list of a menu inside the menu. */
 const DropdownMenuSubContent = React.forwardRef<
@@ -74,7 +74,7 @@ const DropdownMenuSubContent = React.forwardRef<
     )}
   />
 ));
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
+DropdownMenuSubContent.displayName = 'DropdownMenuSubContent';
 
 /** The list with the items. Use `align` and `side` to change its place. */
 const DropdownMenuContent = React.forwardRef<
@@ -108,7 +108,7 @@ const DropdownMenuContent = React.forwardRef<
   );
 });
 
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
+DropdownMenuContent.displayName = 'DropdownMenuContent';
 
 /** One action. Use `onSelect` to run it, and `disabled` when it is not possible now. */
 const DropdownMenuItem = React.forwardRef<
@@ -128,7 +128,7 @@ const DropdownMenuItem = React.forwardRef<
     )}
   />
 ));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
+DropdownMenuItem.displayName = 'DropdownMenuItem';
 
 /** A heading for the items under it. People can't choose it. */
 const DropdownMenuLabel = React.forwardRef<
@@ -144,7 +144,7 @@ const DropdownMenuLabel = React.forwardRef<
     className={cn('px-2 py-1.5 font-semibold text-base uppercase', inset && 'pl-8', className)}
   />
 ));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
+DropdownMenuLabel.displayName = 'DropdownMenuLabel';
 
 /** A line between groups of items. */
 const DropdownMenuSeparator = React.forwardRef<
@@ -157,7 +157,7 @@ const DropdownMenuSeparator = React.forwardRef<
     className={cn('-mx-1 my-1 h-px bg-surface-hard', className)}
   />
 ));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
 
 export {
   DropdownMenu,

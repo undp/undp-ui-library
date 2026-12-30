@@ -16,7 +16,7 @@ interface UNDPLogoProps extends Omit<React.ComponentProps<'img'>, 'src' | 'width
  *
  * Its name for screen readers is "UNDP Logo". Use `alt` to change it, for example to say where a link around it goes. The image comes from the internet (jsDelivr).
  */
-function UNDPLogo({ variant = 'blue', width = 60, locale = 'en', ...props }: UNDPLogoProps) {
+const UNDPLogo = ({ variant = 'blue', width = 60, locale = 'en', ...props }: UNDPLogoProps) => {
   return (
     <img
       alt='UNDP Logo'
@@ -25,7 +25,7 @@ function UNDPLogo({ variant = 'blue', width = 60, locale = 'en', ...props }: UND
       src={`https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/${locale === 'es' || locale === 'fr' ? 'pnud' : 'undp'}-logo-${variant}.svg`}
     />
   );
-}
+};
 UNDPLogo.displayName = 'UNDPLogo';
 
 export { UNDPLogo };

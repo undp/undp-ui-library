@@ -95,7 +95,7 @@ const Tabs = React.forwardRef<
     </TabContext.Provider>
   );
 });
-Tabs.displayName = TabsPrimitive.Root.displayName;
+Tabs.displayName = 'Tabs';
 
 /** The row with the tabs. Give it an `aria-label` that says what the tabs are about. */
 const TabsList = React.forwardRef<
@@ -111,7 +111,7 @@ const TabsList = React.forwardRef<
     )}
   />
 ));
-TabsList.displayName = TabsPrimitive.List.displayName;
+TabsList.displayName = 'TabsList';
 
 /** One tab. Its `value` must be the same as the one of its `TabsContent`. */
 const TabsTrigger = React.forwardRef<
@@ -124,7 +124,7 @@ const TabsTrigger = React.forwardRef<
   );
 });
 
-TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
+TabsTrigger.displayName = 'TabsTrigger';
 
 /** The content of one tab. It is only in the page while its tab is open. */
 const TabsContent = React.forwardRef<
@@ -140,6 +140,6 @@ const TabsContent = React.forwardRef<
     )}
   />
 ));
-TabsContent.displayName = TabsPrimitive.Content.displayName;
+TabsContent.displayName = 'TabsContent';
 
 export { Tabs, TabsContent, TabsList, TabsTrigger };

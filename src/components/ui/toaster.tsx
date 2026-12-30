@@ -1,5 +1,6 @@
 import {
   Toast,
+  ToastAction,
   ToastClose,
   ToastDescription,
   ToastProvider,
@@ -37,4 +38,4 @@ function Toaster() {
   );
 }
 
-export { Toaster };
+export { ToastAction, Toaster };
