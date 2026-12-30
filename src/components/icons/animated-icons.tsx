@@ -71,7 +71,7 @@ function Download({
 /**
  * A small arrow that moves on hover, for a link or button to the next step.
  *
- * In a `Button`, use its `icon`: it shows these icons in the right size, and hides them from screen readers.
+ * In a `Button`, use its `endIcon`: it shows these icons in the right size, and hides them from screen readers.
  *
  * It also moves if people hover over a parent with the class `group`. Each icon has a name for screen readers, so put it in an element with `aria-hidden` if there is a text next to it.
  */

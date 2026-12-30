@@ -186,7 +186,15 @@ type ButtonIconProps =
        */
       variant: 'icon';
       /**
-       * Icon after the text. `primary`, `link` and `link-reverse` show `arrow` unless you set `none`. `arrow-2` only works with the two link variants, and `icon` never shows an end icon.
+       * Icon after the text. It tells people what happens when they click.
+       *
+       * - `arrow`: goes to another page or to the next step. `primary`, `link` and `link-reverse` show it by default.
+       * - `arrow-2`: the same, but the arrow gets a long line on hover. Use it for a link that needs more attention and has empty space after it. Only for `link` and `link-reverse`.
+       * - `download`: downloads a file.
+       * - `external-link`: opens another website.
+       * - `none`: does something on this page, such as saving, closing or deleting.
+       *
+       * The `icon` variant never shows an end icon.
        */
       endIcon?: 'none';
     }
