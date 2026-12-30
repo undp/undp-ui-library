@@ -126,7 +126,7 @@ const iconVariants = cva('h-6 w-6', {
 
 interface SelectPropsDataType<
   Option extends BaseOption = BaseOption,
-  IsMulti extends boolean = boolean,
+  IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 > extends Props<Option, IsMulti, Group> {
   /** With `isMulti`, cuts off long names of selected options in the field. */
@@ -214,11 +214,11 @@ function MultiValueRemove(props: any) {
  *
  * For a few options, use `RadioGroup`, `CheckboxGroup` or `SegmentedControl`, because people see those without a click. For a menu with actions, use `DropdownMenu`.
  *
- * Put the options in `options`, or in groups of `{ label, options }`. `value`, `defaultValue` and `onChange` use the whole option, not only its `value`. Set `inputId` and use it in the `htmlFor` of a `Label`, or set an `aria-label`. It is built on react-select and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
+ * Put the options in `options`, or in groups of `{ label, options }`. `value`, `defaultValue` and `onChange` use the whole option, not only its `value`. That is why it has `onChange` and not `onValueChange`. Set `inputId` and use it in the `htmlFor` of a `Label`, or set an `aria-label`. It is built on react-select and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
  */
 function DropdownSelect<
   Option extends BaseOption = BaseOption,
-  IsMulti extends boolean = boolean,
+  IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >({
   className,

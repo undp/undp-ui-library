@@ -82,7 +82,6 @@ export const ClearFilter: Story = {
           <Label htmlFor='filter-country'>Country</Label>
           <DropdownSelect
             inputId='filter-country'
-            isMulti={false}
             isClearable
             options={COUNTRIES}
             value={country}

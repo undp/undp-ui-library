@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { DropdownSelect } from '../select';
 
 const options = [
@@ -136,4 +136,28 @@ test('screen readers get a named button to remove a value, and the checkboxes ar
   const remove = screen.getByRole('button', { name: 'Remove Apple' });
   expect(remove.hasAttribute('css')).toBe(false);
   expect(screen.getAllByRole('checkbox').every((box) => box.closest('[inert]'))).toBe(true);
+});
+
+// Checked by tsc: the callbacks are type errors if onChange has the wrong type.
+test('onChange gives one option, or a list with isMulti', async () => {
+  const user = userEvent.setup();
+  const onSelect = vi.fn<(value: string | string[] | undefined) => void>();
+  const { unmount } = render(
+    <DropdownSelect options={options} onChange={(option) => onSelect(option?.value)} />,
+  );
+  await user.click(screen.getByRole('combobox'));
+  await user.click(getOption('Apple'));
+  expect(onSelect).toHaveBeenLastCalledWith('a');
+  unmount();
+
+  render(
+    <DropdownSelect
+      isMulti
+      options={options}
+      onChange={(selected) => onSelect(selected.map(({ value }) => value))}
+    />,
+  );
+  await user.click(screen.getByRole('combobox'));
+  await user.click(getOption('Banana'));
+  expect(onSelect).toHaveBeenLastCalledWith(['b']);
 });

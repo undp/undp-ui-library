@@ -61,9 +61,10 @@ These props are now keys of `classNames`. For example, `titleClassName='my-title
 
 ### Removed
 
-These props did nothing, so you can delete them:
+These props do nothing, so you can delete them:
 
 - Code: `marginBottom`
+- Card: `variant`. The space under the tag is now right with and without an image.
 - VizCarousel: `progressBar` and `progressBarBg` in `classNames` and `styles`
 - Sidebar: `activeItemClass` and `hoverItemClass`. Use `classNames.active` and `classNames.hover`.
 - Date pickers: `popOverTriggerButton` in `classNames`
@@ -76,6 +77,7 @@ These need another solution:
 - PageHeader: `backgroundColor` takes the name of a colour, and not a CSS colour. `minHeight` is only `true` or `false`: set another height with `className`.
 - Input, Search and InputGroupInput: the HTML attribute `size`
 - Button: `endIcon='arrow-2'` only works with the variants `link` and `link-reverse`, and the variant `icon` only takes `none`.
+- DropdownSelect: `<DropdownSelect<MyOption> isMulti>` is a type error. Use `<DropdownSelect<MyOption, true> isMulti>`, or leave out the types.
 - `generateRandomId` from `@undp/design-system-react/cn`
 
 ### Check these yourself
@@ -98,6 +100,7 @@ TypeScript does not report these changes.
 - PageWideCard shows the image above the text on screens below 640px.
 - MarkdownRenderer shows lists and tables in the same text size as paragraphs.
 - The default Separator is darker.
+- Card has less space under the tag: 16px, with and without an image.
 - StatCard uses the hover colour of the other cards.
 - VisualizationWidget always shows its filters above the chart in a small space, and people can't close them there.
 - P and H1 to H6 start on the right on right-to-left pages.
@@ -105,6 +108,7 @@ TypeScript does not report these changes.
 ### New
 
 - **Date pickers:** `defaultValue` on DatePicker and DateTimePicker, and `value` on DateTimeRangePicker.
+- **DropdownSelect:** `onChange` has the type of one option without `isMulti={false}`, so you no longer need `any` there.
 - **Pagination:** `page`, to control the page yourself.
 - **Card and FeaturedCard:** `hoverColor={false}` turns off the hover effect. StatCardValue and StatsPanelCardValue take `hoverColor='none'`.
 - **ResourceCard and FeatureShowcaseCard:** text for the images, with `imageAlt` and `headerImageAlt`.

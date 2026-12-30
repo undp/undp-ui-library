@@ -7,14 +7,6 @@ import { cn } from '@/lib/utils';
 const cardVariants = cva('flex flex-col justify-between items-stretch', {
   variants: {
     /**
-     * Space under `CardTag`: use `with-image` if a `CardImage` comes after it, and `without-image` if the title does.
-     * @default with-image
-     */
-    variant: {
-      'with-image': '[&_.card-tag]:pb-[26px]',
-      'without-image': '[&_.card-tag]:pb-4',
-    },
-    /**
      * Background of the card. It also sets a text colour.
      * @default background
      */
@@ -107,7 +99,6 @@ const cardVariants = cva('flex flex-col justify-between items-stretch', {
   },
   defaultVariants: {
     size: 'full',
-    variant: 'with-image',
     backgroundColor: 'background',
   },
 });
@@ -131,11 +122,8 @@ interface CardProps
  * Put `CardTag`, `CardImage`, `CardTitle` and `CardDescription` in `CardHeader`, and the buttons in `CardFooter`. In cards of the same height, the footers then line up at the bottom. The card itself isn't a link.
  */
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  (
-    { className, border = true, hoverColor = true, size, variant, backgroundColor, ...props },
-    ref,
-  ) => {
-    const classes = cardVariants({ size, backgroundColor, variant });
+  ({ className, border = true, hoverColor = true, size, backgroundColor, ...props }, ref) => {
+    const classes = cardVariants({ size, backgroundColor });
     return (
       <div
         ref={ref}
@@ -175,7 +163,7 @@ const CardTag = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHe
     <div
       ref={ref}
       className={cn(
-        'card-tag mt-0 mb-0 flex gap-2 pt-4 pr-6 pl-6 font-body font-bold text-xs uppercase leading-h6 md:mb-0',
+        'card-tag mt-0 mb-0 flex gap-2 pt-4 pr-6 pb-4 pl-6 font-body font-bold text-xs uppercase leading-h6 md:mb-0 [&:has(+.card-title)]:pb-0',
         className,
       )}
       {...props}
@@ -192,7 +180,7 @@ const CardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivE
     <div
       ref={ref}
       className={cn(
-        'm-0 flex gap-2 pt-4 pr-6 pb-6 pl-6 font-body font-normal text-h4-responsive',
+        'card-title m-0 flex gap-2 pt-4 pr-6 pb-6 pl-6 font-body font-normal text-h4-responsive',
         className,
       )}
       {...props}

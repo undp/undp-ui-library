@@ -10,6 +10,7 @@ const ALLOWED = [
   /^(group|peer)(\/|$)/,
   // Names that projects can target in their own CSS.
   /^logo-sub-head$/,
+  /^card-tag$/,
   /^(arrow-1|arrow-2|download-icon|external-link-icon)$/,
 ];
 
@@ -146,8 +147,8 @@ for await (const file of glob('src/components/**/*.tsx', { cwd: root })) {
 const css = readFileSync(path.join(root, 'src/index.css'), 'utf8');
 const designSystem = await loadDesignSystem(css, { base: path.join(root, 'src') });
 
-// Classes that only mark an element for another class, such as card-img in [&_.card-img]:w-full.
-const markers = new Set([...used.keys()].flatMap((name) => name.match(/(?<=\[&_\.)[\w-]+/g) ?? []));
+// Classes that only mark an element for another class, such as card-img in [&_.card-img]:w-full or [&:has(+.card-img)]:pb-0.
+const markers = new Set([...used.keys()].flatMap((name) => name.match(/(?<=\[&_\.|\+\.)[\w-]+/g) ?? []));
 
 const names = [...used.keys()].filter(
   (name) =>

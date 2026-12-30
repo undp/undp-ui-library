@@ -45,10 +45,10 @@ type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {};
 
-/** Use `without-image` for items that have no good image, so that the title sits closer to the tag. */
+/** Leave out `CardImage` for items that have no good image. The title then sits close to the tag. */
 export const WithoutImage: Story = {
   render: () => (
-    <Card hoverColor={false} variant='without-image' size='base'>
+    <Card hoverColor={false} size='base'>
       <CardHeader>
         <CardTag>Job</CardTag>
         <CardTitle>Programme analyst, Nairobi</CardTitle>
@@ -109,7 +109,7 @@ export const InGrid: Story = {
 /** Use `backgroundColor` to show what a card belongs to, such as one of the SDGs. The text gets a colour that goes with it. */
 export const BackgroundColor: Story = {
   render: () => (
-    <Card hoverColor={false} variant='without-image' backgroundColor='sdg-16' size='base'>
+    <Card hoverColor={false} backgroundColor='sdg-16' size='base'>
       <CardHeader>
         <CardTag>SDG 16</CardTag>
         <CardTitle>Peace, justice and strong institutions</CardTitle>

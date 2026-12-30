@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
-import { Card, CardHeader, CardImage } from '../card';
+import { Card, CardHeader, CardImage, CardTag, CardTitle } from '../card';
 import {
   PageWideCardContainer,
   PageWideCardContent,
@@ -81,4 +81,32 @@ test('hoverColor={false} removes every hover class, and keeps the colours', () =
   expect(classList.contains('bg-sdg-1')).toBe(true);
   expect(classList.contains('text-content-reverse')).toBe(true);
   expect(screen.getByText('Card').getAttributeNames()).toEqual(['class']);
+});
+
+test('CardTag only loses the space under it if the title comes right after it', () => {
+  const { container, rerender } = render(
+    <Card>
+      <CardTag>Tag</CardTag>
+      <CardTitle>Title</CardTitle>
+    </Card>,
+  );
+  const selector = ':has(+.card-title)';
+  const { classList } = screen.getByText('Tag');
+  expect(classList.contains('pb-4')).toBe(true);
+  expect(classList.contains(`[&${selector}]:pb-0`)).toBe(true);
+  expect(container.querySelector(`.card-tag${selector}`)).toBe(screen.getByText('Tag'));
+  rerender(
+    <Card>
+      <CardTag>Tag</CardTag>
+      <CardImage src='/a.png' />
+      <CardTitle>Title</CardTitle>
+    </Card>,
+  );
+  expect(container.querySelector(`.card-tag${selector}`)).toBeNull();
+});
+
+// Checked by tsc: an unused @ts-expect-error is a type error.
+test('Card has no variant', () => {
+  // @ts-expect-error variant was removed in version 4
+  expect(<Card variant='with-image' />).toBeTruthy();
 });
