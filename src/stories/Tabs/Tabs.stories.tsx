@@ -1,106 +1,100 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, P, Tabs, TabsContent, TabsList, TabsTrigger } from '@/index';
+import { colorGroups } from '@/lib/colors';
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/index';
+const { brand, status, accent, sdg, categorical } = colorGroups;
+const COLORS = ['foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Tabs>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Tabs',
   component: Tabs,
+  subcomponents: { TabsList, TabsTrigger, TabsContent },
   tags: ['autodocs'],
   argTypes: {
     color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-
-        'success',
-        'danger',
-        'warning',
-        'info',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'red',
-        'orange',
-        'amber',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-      ],
-      defaultValue: { summary: 'primary' },
+      control: 'select',
+      options: COLORS,
+      description: 'Colour of the line under the open tab, such as `primary` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
-    defaultValue: { control: { type: 'text' } },
+    children: { control: false },
   },
-  args: { defaultValue: 'tab 1', color: 'primary' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Tabs {...args}>
-          <TabsList>
-            <TabsTrigger value='tab 1'>Tab 1</TabsTrigger>
-            <TabsTrigger value='tab 2'>Tab 2</TabsTrigger>
-            <TabsTrigger value='tab 3'>Tab 3</TabsTrigger>
-          </TabsList>
-          <TabsContent value='tab 1'>
-            <div>Tab 1 content</div>
-          </TabsContent>
-          <TabsContent value='tab 2'>
-            <div>Tab 2 content</div>
-          </TabsContent>
-          <TabsContent value='tab 3'>
-            <div>Tab 3 content</div>
-          </TabsContent>
-        </Tabs>
-      </div>
-    );
+  args: {
+    defaultValue: 'about',
+    onValueChange: fn(),
   },
-};
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList aria-label='Mangrove project'>
+        <TabsTrigger value='about'>About</TabsTrigger>
+        <TabsTrigger value='partners'>Partners</TabsTrigger>
+        <TabsTrigger value='contact'>Contact</TabsTrigger>
+      </TabsList>
+      <TabsContent value='about'>
+        <P>Communities plant mangroves that protect the coast against storms.</P>
+      </TabsContent>
+      <TabsContent value='partners'>
+        <P>The project works with local governments and fishing communities.</P>
+      </TabsContent>
+      <TabsContent value='contact'>
+        <P>Send your questions to the country office.</P>
+      </TabsContent>
+    </Tabs>
+  ),
+} satisfies Meta<typeof Tabs>;
 
 export default meta;
 
-type Story = StoryObj<typeof Tabs>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `disabled` on a tab that has no content yet, so that people know that it will come. */
+export const DisabledTab: Story = {
+  args: {
+    defaultValue: 'documents',
+  },
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList aria-label='Annual report'>
+        <TabsTrigger value='documents'>Documents</TabsTrigger>
+        <TabsTrigger value='results' disabled>
+          Results
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value='documents'>
+        <P>The project plan is ready to download.</P>
+      </TabsContent>
+      <TabsContent value='results'>
+        <P>The results of the project.</P>
+      </TabsContent>
+    </Tabs>
+  ),
+};
+
+/** Use `value` with `onValueChange` when something else can open a tab too, such as a button in the text. */
+export const OpenFromAButton: Story = {
+  render: function Render() {
+    const [tab, setTab] = useState('eligibility');
+    return (
+      <Tabs value={tab} onValueChange={setTab} color='sdg-13'>
+        <TabsList aria-label='Climate grant'>
+          <TabsTrigger value='eligibility'>Who can apply</TabsTrigger>
+          <TabsTrigger value='apply'>How to apply</TabsTrigger>
+        </TabsList>
+        <TabsContent value='eligibility'>
+          <P>Community groups that work on nature and climate can apply.</P>
+          <Button onClick={() => setTab('apply')}>How to apply</Button>
+        </TabsContent>
+        <TabsContent value='apply'>
+          <P>Send the form with a short plan to the country office.</P>
+        </TabsContent>
+      </Tabs>
+    );
+  },
+};

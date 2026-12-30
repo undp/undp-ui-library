@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { format, subDays } from 'date-fns';
 import { ArrowRight, CalendarIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { PropsSingle } from 'react-day-picker';
+import { useId, useState } from 'react';
+import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -13,12 +13,20 @@ const datePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      /**
+       * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+       * @default normal
+       */
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -26,87 +34,133 @@ const datePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      /**
+       * Height of the field. The text stays the same size.
+       * @default base
+       */
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
 );
 
+/**
+ * A field that opens a calendar, where people choose a first and a last day.
+ *
+ * For one day, use `DatePicker`. For days with times, use `DateTimeRangePicker`.
+ *
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Give the field a `Label`, with the `id` of the field in its `htmlFor`, or an `aria-label`. Screen readers also say the chosen days.
+ */
 export function DateRangePicker({
   onValueChange,
+  value,
   defaultValue,
-  disablePopover,
+  disabled,
   classNames,
-  variant,
-  inputSize,
+  borderWeight,
+  size,
+  id,
+  'aria-label': ariaLabel,
+  rounded,
   numberOfMonths = 2,
+  disabledDates,
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
+    /** How many months the calendar shows next to each other. Use 1 where there is little space. */
     numberOfMonths?: number;
-    disablePopover?: boolean;
+    /** Use it in the `htmlFor` of a `Label`. */
+    id?: string;
+    /** Name of the field for screen readers, if it has no `Label`. */
+    'aria-label'?: string;
+    /**
+     * Turns off the field, so that people can't open the calendar.
+     * @default false
+     */
+    disabled?: boolean;
+    /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
-      popOverTrigger?: string;
-      popOverContent?: string;
-      popOverTriggerIcon?: string;
-      popOverTriggerButton?: string;
+      popoverTrigger?: string;
+      popoverContent?: string;
+      popoverTriggerIcon?: string;
     };
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disabled`. */
+    disabledDates?: Matcher | Matcher[];
+    /** Runs after each click. After the first click `to` is `undefined`, so check that both days are there before you use the range. If the second day is earlier, the two days change places. */
     onValueChange?: (range: { from: Date | undefined; to: Date | undefined }) => void;
+    /** Controlled range. Pass `{ from: undefined, to: undefined }` to clear it. */
     value?: {
       from: Date | undefined;
       to: Date | undefined;
     };
+    /** The chosen range at the start, if the field can keep its own state. */
     defaultValue?: {
       from: Date | undefined;
       to: Date | undefined;
     };
   }) {
-  const [range, setRange] = useState<{
+  const [internalRange, setInternalRange] = useState<{
     from: Date | undefined;
     to: Date | undefined;
   }>({
     from: defaultValue?.from || undefined,
     to: defaultValue?.to || undefined,
   });
+  const range = value ?? internalRange;
 
   const [selectingStart, setSelectingStart] = useState(true);
   const [open, setOpen] = useState(false);
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    if (nextOpen) {
+      setInternalRange(range);
+      setSelectingStart(!range.from || Boolean(range.to));
+    }
+  };
   const handleSelect = (date: Date | undefined) => {
     if (!date) return;
 
+    let nextRange: typeof range;
     if (selectingStart) {
-      setRange({ from: date, to: undefined });
+      nextRange = { from: date, to: undefined };
       setSelectingStart(false);
     } else {
-      if (range.from && date < range.from) {
-        setRange({ from: date, to: range.from });
-      } else {
-        setRange((prev) => ({ ...prev, to: date }));
-      }
+      const start = internalRange.from;
+      nextRange = start && date < start ? { from: date, to: start } : { from: start, to: date };
       setSelectingStart(true);
       setOpen(false);
     }
+    setInternalRange(nextRange);
+    onValueChange?.(nextRange);
   };
-  useEffect(() => {
-    onValueChange?.({ from: range.from, to: range.to });
-  }, [range.from, range.to, onValueChange]);
+  const generatedId = useId();
+  const triggerId = id ?? generatedId;
+  const valueId = `${triggerId}-value`;
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger
-        className={cn(datePickerVariants({ inputSize, variant }), classNames?.popOverTrigger)}
+        id={triggerId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
+        aria-describedby={id && !ariaLabel ? valueId : undefined}
+        disabled={disabled}
+        className={cn(
+          datePickerVariants({ size, borderWeight, rounded }),
+          classNames?.popoverTrigger,
+        )}
       >
         <CalendarIcon
-          className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}
+          className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {range.from ? (
-          <div className='flex grow items-center gap-4'>
+          <div id={valueId} className='flex grow items-center gap-4'>
             <p className='grow p-0 text-left font-body text-content-primary'>
               {format(range.from, 'MMM d, yyyy')}
             </p>
@@ -122,15 +176,20 @@ export function DateRangePicker({
             )}
           </div>
         ) : (
-          <div className='flex grow items-center gap-4'>
+          <div id={valueId} className='flex grow items-center gap-4'>
             <p className='grow p-0 text-left font-body text-content-placeholder'>Start date</p>
             <ArrowRight size={14} className='text-content-primary' />
             <p className='grow p-0 text-left font-body text-content-placeholder'>End date</p>
           </div>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popOverContent)} align='start'>
+      <PopoverContent
+        aria-labelledby={triggerId}
+        className={cn('w-auto p-0', classNames?.popoverContent)}
+        align='start'
+      >
         <Calendar
+          defaultMonth={range.from}
           mode='single'
           numberOfMonths={numberOfMonths}
           selected={selectingStart ? range.from : range.to}
@@ -140,6 +199,7 @@ export function DateRangePicker({
               range.from && range.to ? { from: range.from, to: subDays(range.to, 1) } : undefined,
             range_end: range.to ? [range.to] : [],
           }}
+          disabled={disabledDates}
           onSelect={(date) => {
             handleSelect(date);
           }}

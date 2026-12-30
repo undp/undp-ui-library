@@ -2,23 +2,31 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { format } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import * as React from 'react';
-import type { PropsSingle } from 'react-day-picker';
+import type { Matcher, PropsSingle } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode'>;
+type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
 
 const datePickerVariants = cva(
-  'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
+  'w-full flex items-center gap-2 h-auto bg-background text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
-      variant: {
+      /**
+       * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+       * @default normal
+       */
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -26,66 +34,126 @@ const datePickerVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
-      inputSize: {
+      /**
+       * Height of the field. The text stays the same size.
+       * @default base
+       */
+      size: {
         sm: 'px-2.5 py-1',
         base: 'p-2.5',
       },
     },
     defaultVariants: {
-      inputSize: 'base',
-      variant: 'normal',
+      size: 'base',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
 );
 
+/**
+ * A field that opens a calendar, where people choose one day.
+ *
+ * For a first and a last day, use `DateRangePicker`. For a day with a time, use `DateTimePicker`. To show the calendar on the page, use `Calendar`.
+ *
+ * Use `defaultValue` if the field can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Give the field a `Label`, with the `id` of the field in its `htmlFor`, or an `aria-label`. Screen readers also say the chosen day.
+ */
 export function DatePicker({
-  selected,
-  onSelect,
-  disablePopover,
+  value,
+  defaultValue,
+  onValueChange,
+  disabled,
   classNames,
-  variant,
-  inputSize,
-  placeHolder = 'Pick a date',
+  borderWeight,
+  disabledDates,
+  size,
+  id,
+  'aria-label': ariaLabel,
+  rounded,
+  placeholder = 'Pick a date',
   ...props
 }: SingleCalendarProps &
   VariantProps<typeof datePickerVariants> & {
-    disablePopover?: boolean;
+    /** Use it in the `htmlFor` of a `Label`. */
+    id?: string;
+    /** Name of the field for screen readers, if it has no `Label`. */
+    'aria-label'?: string;
+    /**
+     * Turns off the field, so that people can't open the calendar.
+     * @default false
+     */
+    disabled?: boolean;
+    /** Classes for the parts: `popoverTrigger` for the field, `popoverTriggerIcon` for the icon in it and `popoverContent` for the panel with the calendar. */
     classNames?: {
-      popOverTrigger?: string;
-      popOverContent?: string;
-      popOverTriggerIcon?: string;
-      popOverTriggerButton?: string;
+      popoverTrigger?: string;
+      popoverContent?: string;
+      popoverTriggerIcon?: string;
     };
-    placeHolder?: string;
+    /** Days that people can't choose, such as `{ before: new Date() }` or `{ dayOfWeek: [0, 6] }`. To turn off the whole field, use `disabled`. */
+    disabledDates?: Matcher | Matcher[];
+    /** Text in the field while no day is chosen. */
+    placeholder?: string;
+    /** The chosen day. Use it with `onValueChange` if you keep the state yourself. `undefined` clears the field. */
+    value?: Date;
+    /** The chosen day at the start, if the field can keep its own state. */
+    defaultValue?: Date;
+    /** Runs with the chosen day, or with `undefined` when people click the chosen day again to clear it. */
+    onValueChange?: (date: Date | undefined) => void;
   }) {
-  const [date, setDate] = React.useState<Date>();
+  const [date, setDate] = React.useState(value ?? defaultValue);
+  const [prevValue, setPrevValue] = React.useState(value);
+  // When the parent changes `value`, follow it. This is what makes clearing work.
+  if (value !== prevValue) {
+    setPrevValue(value);
+    setDate(value);
+  }
   const [open, setOpen] = React.useState(false);
-  const displayDate = selected ?? date;
+  const displayDate = value ?? date;
+  const generatedId = React.useId();
+  const triggerId = id ?? generatedId;
+  const valueId = `${triggerId}-value`;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
-        className={cn(datePickerVariants({ inputSize, variant }), classNames?.popOverTrigger)}
+        id={triggerId}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabel ? `${triggerId} ${valueId}` : undefined}
+        aria-describedby={id && !ariaLabel ? valueId : undefined}
+        disabled={disabled}
+        className={cn(
+          datePickerVariants({ size, borderWeight, rounded }),
+          classNames?.popoverTrigger,
+        )}
       >
         <CalendarIcon
-          className={cn('size-4 text-content-placeholder', classNames?.popOverTriggerIcon)}
+          className={cn('size-4 text-content-placeholder', classNames?.popoverTriggerIcon)}
         />
         {displayDate ? (
-          <p className='p-0 font-body text-content-primary'>{format(displayDate, 'MMM d, yyyy')}</p>
+          <p id={valueId} className='p-0 font-body text-content-primary'>
+            {format(displayDate, 'MMM d, yyyy')}
+          </p>
         ) : (
-          <p className='p-0 font-body text-content-placeholder'>{placeHolder}</p>
+          <p id={valueId} className='p-0 font-body text-content-placeholder'>
+            {placeholder}
+          </p>
         )}
       </PopoverTrigger>
-      <PopoverContent className={cn('w-auto p-0', classNames?.popOverContent)} align='start'>
+      <PopoverContent
+        aria-labelledby={triggerId}
+        className={cn('w-auto p-0', classNames?.popoverContent)}
+        align='start'
+      >
         <Calendar
+          defaultMonth={displayDate}
+          disabled={disabledDates}
+          {...props}
           mode='single'
           selected={displayDate}
-          onSelect={(date, triggerDate, modifiers, event) => {
+          onSelect={(date) => {
             setDate(date);
-            onSelect?.(date, triggerDate, modifiers, event);
+            onValueChange?.(date);
             setOpen(false);
           }}
-          {...props}
         />
       </PopoverContent>
     </Popover>

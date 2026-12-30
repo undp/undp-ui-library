@@ -1,6 +1,7 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: Any for some of the type tht does not exist */
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { useId } from 'react';
 import type { JSX } from 'react/jsx-runtime';
 import type {
   GroupBase,
@@ -10,12 +11,13 @@ import type {
   SingleValue as SingleValueOption,
 } from 'react-select';
 import Select, { components, createFilter, type Props } from 'react-select';
-
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Checkbox } from './checkbox';
 
-const MultiValue = (props: any, maxTagCount: number) => {
-  const { index, getValue } = props;
+const MultiValue = (props: any) => {
+  const { index, getValue, selectProps } = props;
+  const maxTagCount = selectProps.maxTagCount ?? Infinity;
   const selectedValues = getValue();
 
   if (index < maxTagCount) {
@@ -37,7 +39,7 @@ interface BaseOption {
 
 const selectVariants = cva('text-sm! rounded-none!', {
   variants: {
-    variant: {
+    borderWeight: {
       light: 'border! border-stroke!',
       normal: 'border-2! border-foreground!',
     },
@@ -51,7 +53,7 @@ const selectVariants = cva('text-sm! rounded-none!', {
     },
   },
   defaultVariants: {
-    variant: 'normal',
+    borderWeight: 'normal',
     size: 'base',
     isDisabled: false,
   },
@@ -109,7 +111,13 @@ const iconVariants = cva('h-6 w-6', {
       'sdg-15': 'stroke-sdg-15',
       'sdg-16': 'stroke-sdg-16',
       'sdg-17': 'stroke-sdg-17',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'background'
+      >,
+      string
+    >,
   },
   defaultVariants: {
     color: 'primary',
@@ -118,18 +126,41 @@ const iconVariants = cva('h-6 w-6', {
 
 interface SelectPropsDataType<
   Option extends BaseOption = BaseOption,
-  IsMulti extends boolean = boolean,
+  IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 > extends Props<Option, IsMulti, Group> {
+  /** With `isMulti`, cuts off long names of selected options in the field. */
   truncateLabel?: boolean;
-  variant?: 'light' | 'normal';
+  /**
+   * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+   * @default normal
+   */
+  borderWeight?: 'light' | 'normal';
+  /**
+   * Height of the field. The text stays the same size.
+   * @default base
+   */
   size?: 'sm' | 'base';
+  /** With `isMulti`, how many selected options the field shows before it says "+2". Without it, the field shows all of them. */
   maxTagCount?: number;
+  /**
+   * Colour of the arrow and the tick or checkbox of selected options.
+   * @default primary
+   */
   color?: VariantProps<typeof iconVariants>['color'];
+  /** With `isMulti`, shows a checkbox for every option. `false` shows a tick for the selected options only. */
   showCheck?: boolean;
 }
-function CustomDropdownIndicator(props: any, color?: VariantProps<typeof iconVariants>['color']) {
+
+interface CustomSelectProps {
+  color?: VariantProps<typeof iconVariants>['color'];
+  showCheck?: boolean;
+  maxTagCount?: number;
+}
+
+function DropdownIndicator(props: any) {
   const { selectProps } = props;
+  const color = selectProps.color;
   return (
     <components.DropdownIndicator {...props}>
       {selectProps.menuIsOpen ? (
@@ -141,57 +172,58 @@ function CustomDropdownIndicator(props: any, color?: VariantProps<typeof iconVar
   );
 }
 
-function createOption<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
-  color?: VariantProps<typeof iconVariants>['color'],
-  showCheck?: boolean,
-  isMulti?: boolean,
+function SelectOption<Option, IsMulti extends boolean, Group extends GroupBase<Option>>(
+  props: OptionProps<Option, IsMulti, Group>,
 ) {
-  return function SelectOption(props: OptionProps<Option, IsMulti, Group>) {
-    return (
-      <components.Option {...props}>
-        <div className='flex items-center justify-between gap-2'>
-          {props.label}
-          {showCheck && isMulti ? (
+  const { color, showCheck, isMulti } = props.selectProps as typeof props.selectProps &
+    CustomSelectProps;
+  return (
+    <components.Option {...props}>
+      <div className='flex items-center justify-between gap-2'>
+        {props.label}
+        {showCheck && isMulti ? (
+          <span inert>
             <Checkbox checked={props.isSelected} color={color ?? undefined} />
-          ) : (
-            props.isSelected && (
-              <Check strokeWidth={2} className={cn(iconVariants({ color }), 'h-6 w-6 shrink-0')} />
-            )
-          )}
-        </div>
-      </components.Option>
-    );
-  };
+          </span>
+        ) : (
+          props.isSelected && (
+            <Check strokeWidth={2} className={cn(iconVariants({ color }), 'h-6 w-6 shrink-0')} />
+          )
+        )}
+      </div>
+    </components.Option>
+  );
 }
 
-const customComponents = (
-  maxTagCount?: number,
-  color?: VariantProps<typeof iconVariants>['color'],
-) => ({
-  DropdownIndicator: (props: any) => CustomDropdownIndicator(props, color),
-  MultiValue: (props: any) => MultiValue(props, maxTagCount || Infinity),
-  MultiValueRemove: (props: any) => {
-    const { innerRef, innerProps } = props;
-    return (
-      <div
-        {...innerRef}
-        {...innerProps}
-        className='rounded p-1.5 text-content-secondary hover:text-error'
-      >
-        <X size={14} />
-      </div>
-    );
-  },
-});
+function MultiValueRemove(props: any) {
+  const { css, ...innerProps } = props.innerProps;
+  return (
+    <button
+      {...innerProps}
+      type='button'
+      tabIndex={-1}
+      className='rounded bg-transparent p-1.5 text-content-secondary hover:text-error'
+    >
+      <X size={14} />
+    </button>
+  );
+}
 
+/**
+ * Lets people choose from a list that opens below the field. Use it for a long list, or where there is little space.
+ *
+ * For a few options, use `RadioGroup`, `CheckboxGroup` or `SegmentedControl`, because people see those without a click. For a menu with actions, use `DropdownMenu`.
+ *
+ * Put the options in `options`, or in groups of `{ label, options }`. `value`, `defaultValue` and `onChange` use the whole option, not only its `value`. That is why it has `onChange` and not `onValueChange`. Set `inputId` and use it in the `htmlFor` of a `Label`, or set an `aria-label`. It is built on react-select and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
+ */
 function DropdownSelect<
   Option extends BaseOption = BaseOption,
-  IsMulti extends boolean = boolean,
+  IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >({
   className,
   classNames,
-  variant,
+  borderWeight,
   size,
   truncateLabel,
   placeholder,
@@ -201,19 +233,30 @@ function DropdownSelect<
   isSearchable,
   color,
   showCheck = true,
+  hideSelectedOptions = false,
+  closeMenuOnSelect,
+  instanceId,
   ...props
 }: SelectPropsDataType<Option, IsMulti, Group>): JSX.Element {
+  const customProps: CustomSelectProps = {
+    color,
+    showCheck,
+    maxTagCount,
+  };
+  const generatedId = useId();
   return (
     <Select
       {...props}
+      {...customProps}
+      instanceId={instanceId ?? generatedId}
       isSearchable={isSearchable}
       isDisabled={isDisabled}
-      hideSelectedOptions={false}
-      closeMenuOnSelect={!props.isMulti}
+      hideSelectedOptions={hideSelectedOptions}
+      closeMenuOnSelect={closeMenuOnSelect ?? !props.isMulti}
       placeholder={placeholder || 'Select...'}
       classNames={{
         control: () =>
-          cn(selectVariants({ variant, size, isDisabled: isDisabled || false }), className),
+          cn(selectVariants({ borderWeight, size, isDisabled: isDisabled || false }), className),
         singleValue: (state) =>
           cn(
             'text-base',
@@ -243,8 +286,10 @@ function DropdownSelect<
         ...(classNames || {}),
       }}
       components={{
-        ...customComponents(maxTagCount, color),
-        Option: createOption<Option, IsMulti, Group>(color, showCheck, props.isMulti),
+        DropdownIndicator,
+        MultiValue,
+        MultiValueRemove,
+        Option: SelectOption,
         ...(components || {}),
       }}
     />

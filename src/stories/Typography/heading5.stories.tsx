@@ -1,39 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { H4, H5, P } from '@/index';
 
-import { H5 } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H5>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 5',
   component: H5,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <H5 {...args}>Heading 5</H5>
-      </div>
-    );
-  },
-};
+  args: { children: 'Papers you need' },
+} satisfies Meta<typeof H5>;
 
 export default meta;
 
-type Story = StoryObj<typeof H5>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put it under an `H4`. Use `weight='bold'` if it looks too much like the text. */
+export const InASection: Story = {
+  args: { weight: 'bold' },
+  render: (args) => (
+    <>
+      <H4>How to apply</H4>
+      <H5 {...args} />
+      <P>Your registration, and a copy of your plan.</P>
+    </>
+  ),
+};

@@ -1,14 +1,19 @@
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Check } from 'lucide-react';
+import { Check, Minus } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
-import React, { useMemo } from 'react';
-import { cn, generateRandomId } from '@/lib/utils';
+import React, { useId, useState } from 'react';
+import type { ColorName } from '@/lib/colors';
+import { cn } from '@/lib/utils';
 import { Label } from './label';
 
 const checkBoxVariants = cva(
   'peer h-4 w-4 shrink-0 rounded bg-background focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled',
   {
     variants: {
+      /**
+       * Colour of the border and the tick, such as `primary`, `error` or `sdg-5`.
+       * @default primary
+       */
       color: {
         primary: 'border-primary group-hover:border-primary-light',
         secondary: 'border-secondary group-hover:border-secondary-light',
@@ -61,11 +66,25 @@ const checkBoxVariants = cva(
         blue: 'border-accent-blue group-hover:border-accent-blue-light',
         violet: 'border-accent-violet group-hover:border-accent-violet-light',
         pink: 'border-accent-pink group-hover:border-accent-pink-light',
-      },
-      variant: {
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'background'
+        >,
+        string
+      >,
+      /**
+       * Thickness of the border and the tick.
+       * @default normal
+       */
+      borderWeight: {
         light: 'border',
         normal: 'border-2',
       },
+      /**
+       * How round the corners of the box are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -78,7 +97,7 @@ const checkBoxVariants = cva(
     },
     defaultVariants: {
       color: 'primary',
-      variant: 'normal',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
@@ -116,90 +135,99 @@ const checkVariants = cva('h-4 w-4', {
       'sdg-16': 'stroke-sdg-16',
       'sdg-17': 'stroke-sdg-17',
 
-      male: 'stroke-male',
-      female: 'stroke-female',
-      urban: 'stroke-urban',
-      rural: 'stroke-rural',
-      child: 'stroke-child',
-      adolescent: 'stroke-adolescent',
-      'young-adult': 'stroke-young-adult',
-      adult: 'stroke-adult',
-      'older-adult': 'stroke-older-adult',
+      male: 'stroke-categorical-male',
+      female: 'stroke-categorical-female',
+      urban: 'stroke-categorical-urban',
+      rural: 'stroke-categorical-rural',
+      child: 'stroke-categorical-child',
+      adolescent: 'stroke-categorical-adolescent',
+      'young-adult': 'stroke-categorical-young-adult',
+      adult: 'stroke-categorical-adult',
+      'older-adult': 'stroke-categorical-older-adult',
 
-      red: 'stroke-red',
-      orange: 'stroke-orange',
-      yellow: 'stroke-yellow',
-      lime: 'stroke-lime',
-      green: 'stroke-green',
-      teal: 'stroke-teal',
-      azure: 'stroke-azure',
-      blue: 'stroke-blue',
-      violet: 'stroke-violet',
-      pink: 'stroke-pink',
-    },
-    variant: {
+      red: 'stroke-accent-red',
+      orange: 'stroke-accent-orange',
+      yellow: 'stroke-accent-yellow',
+      lime: 'stroke-accent-lime',
+      green: 'stroke-accent-green',
+      teal: 'stroke-accent-teal',
+      azure: 'stroke-accent-azure',
+      blue: 'stroke-accent-blue',
+      violet: 'stroke-accent-violet',
+      pink: 'stroke-accent-pink',
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'background'
+      >,
+      string
+    >,
+    borderWeight: {
       light: '-mt-px',
       normal: '-mt-0.5',
     },
   },
   defaultVariants: {
     color: 'primary',
-    variant: 'normal',
+    borderWeight: 'normal',
   },
 });
+/**
+ * Lets people turn one option on or off, or accept something, usually before they submit a form.
+ *
+ * For several options that belong together, use `CheckboxGroup`. For a setting that changes right away, use `Switch`. To choose only one option, use `RadioGroup` or `SegmentedControl`.
+ *
+ * Use `defaultChecked` if the checkbox can keep its own state. Use `checked` with `onCheckedChange` if you keep the state yourself. The value `indeterminate` shows a dash, for example when only some items of a list are selected.
+ */
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> &
     VariantProps<typeof checkBoxVariants> & {
+      /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
       label?: string;
-      labelClassName?: string;
-      checkBoxClassName?: string;
-      checkIconClassName?: string;
+      /** Classes for the parts: `label` for the text, `checkbox` for the box and `icon` for the tick or dash. `className` goes to the element around them. */
+      classNames?: {
+        label?: string;
+        checkbox?: string;
+        icon?: string;
+      };
     }
->(
-  (
-    {
-      className,
-      labelClassName,
-      checkBoxClassName,
-      checkIconClassName,
-      label,
-      color,
-      rounded,
-      variant,
-      ...props
-    },
-    ref,
-  ) => {
-    const id = useMemo(() => props.id || generateRandomId(), [props.id]);
-    return (
-      <div className={cn('group flex flex-row items-center gap-2', className)}>
-        <CheckboxPrimitive.Root
-          {...props}
-          ref={ref}
-          className={cn(checkBoxVariants({ color, variant, rounded }), checkBoxClassName)}
-          id={id}
+>(({ className, classNames, label, color, rounded, borderWeight, ...props }, ref) => {
+  const generatedId = useId();
+  const id = props.id || generatedId;
+  const [internalChecked, setInternalChecked] = useState(props.defaultChecked);
+  const Icon = (props.checked ?? internalChecked) === 'indeterminate' ? Minus : Check;
+  return (
+    <div className={cn('group flex flex-row items-center gap-2', className)}>
+      <CheckboxPrimitive.Root
+        {...props}
+        onCheckedChange={(checked) => {
+          setInternalChecked(checked);
+          props.onCheckedChange?.(checked);
+        }}
+        ref={ref}
+        className={cn(checkBoxVariants({ color, borderWeight, rounded }), classNames?.checkbox)}
+        id={id}
+      >
+        <CheckboxPrimitive.Indicator
+          className={cn('flex items-center justify-center text-current')}
         >
-          <CheckboxPrimitive.Indicator
-            className={cn('flex items-center justify-center text-current')}
-          >
-            <Check
-              className={cn(checkVariants({ color, variant }), checkIconClassName)}
-              strokeWidth={variant === 'light' ? 2 : 4}
-            />
-          </CheckboxPrimitive.Indicator>
-        </CheckboxPrimitive.Root>
-        {label ? (
-          <Label className={cn('mt-0.5 text-base', labelClassName)} htmlFor={id}>
-            {label}
-          </Label>
-        ) : null}
-      </div>
-    );
-  },
-);
-Checkbox.displayName = CheckboxPrimitive.Root.displayName;
+          <Icon
+            className={cn(checkVariants({ color, borderWeight }), classNames?.icon)}
+            strokeWidth={borderWeight === 'light' ? 2 : 4}
+          />
+        </CheckboxPrimitive.Indicator>
+      </CheckboxPrimitive.Root>
+      {label ? (
+        <Label className={cn('mt-0.5 text-base', classNames?.label)} htmlFor={id}>
+          {label}
+        </Label>
+      ) : null}
+    </div>
+  );
+});
+Checkbox.displayName = 'Checkbox';
 
 export { Checkbox };
 
-export type CheckBoxVariantProps = VariantProps<typeof checkBoxVariants>;
+export type CheckboxVariantProps = VariantProps<typeof checkBoxVariants>;

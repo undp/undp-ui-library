@@ -1,6 +1,9 @@
 /** biome-ignore-all lint/a11y/noStaticElementInteractions: For carousel makes sense that outer div is not button but a div */
+/** biome-ignore-all lint/a11y/noNoninteractiveTabindex: The carousel needs focus so the arrow keys work */
+/** biome-ignore-all lint/a11y/useSemanticElements: The ref type is a div */
 import { cva, type VariantProps } from 'class-variance-authority';
 import useEmblaCarousel from 'embla-carousel-react';
+import { Direction } from 'radix-ui';
 import React, { useCallback, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 
@@ -12,12 +15,21 @@ const ARROW_LEFT =
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"]';
 
 interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The line under the slides that shows how far people are. */
   showScroll?: boolean;
 }
+/**
+ * Shows a row of cards that people can move sideways, by dragging, with the arrow keys or with a click on the left or right half.
+ *
+ * If people need to see all the cards, use a `Grid`. For slides with a chart, use `VizCarousel`.
+ *
+ * Put `CarouselItem` parts in it. Give it an `aria-label` that says what is in it. For right-to-left, it needs a `ConfigProvider` with `rtl` around it.
+ */
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   ({ className, showScroll = true, children, ...props }, ref) => {
     const [scrollProgress, setScrollProgress] = useState(0);
-    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start' });
+    const direction = Direction.useDirection();
+    const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, align: 'start', direction });
     const [cursor, setCursor] = React.useState(
       'url(https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/arrow-right.svg)',
     );
@@ -45,25 +57,34 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       <>
         <div
           ref={emblaRef}
-          className={cn('mr-auto mb-0 ml-auto flex w-full overflow-x-hidden', className)}
+          role='region'
+          aria-roledescription='carousel'
+          aria-label='Carousel'
+          tabIndex={0}
+          className={cn(
+            'mr-auto mb-0 ml-auto flex w-full overflow-x-hidden focus-visible:outline-2 focus-visible:outline-foreground',
+            className,
+          )}
           {...props}
           onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') {
-              e.preventDefault();
-              emblaApi?.scrollNext();
-            }
-            if (e.key === 'ArrowLeft') {
-              e.preventDefault();
-              emblaApi?.scrollPrev();
-            }
+            props.onKeyDown?.(e);
+            if (e.target !== e.currentTarget) return;
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            e.preventDefault();
+            if ((e.key === 'ArrowRight') === (direction === 'ltr')) emblaApi?.scrollNext();
+            else emblaApi?.scrollPrev();
           }}
           onClick={(e) => {
+            props.onClick?.(e);
             if (!emblaApi) return;
             if ((e.target as HTMLElement).closest(INTERACTIVE)) return;
-            if (isRightHalf(e)) emblaApi.scrollNext();
+            if (isRightHalf(e) === (direction === 'ltr')) emblaApi.scrollNext();
             else emblaApi.scrollPrev();
           }}
-          onMouseMove={(e) => setCursor(isRightHalf(e) ? ARROW_RIGHT : ARROW_LEFT)}
+          onMouseMove={(e) => {
+            props.onMouseMove?.(e);
+            setCursor(isRightHalf(e) ? ARROW_RIGHT : ARROW_LEFT);
+          }}
         >
           <div
             ref={ref}
@@ -77,10 +98,10 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           <div className='relative mt-4 h-2 w-full overflow-hidden'>
             <div className='mt-0.75 h-0.5 w-full bg-foreground-soft' />
             <div
-              className='absolute top-0 left-0 h-full bg-foreground'
+              className='absolute top-0 h-full bg-foreground'
               style={{
                 width: `${100 / count}%`,
-                transform: `translateX(${Math.max(0, Math.min(1, scrollProgress)) * (count - 1) * 100}%)`,
+                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / count)}%`,
               }}
             />
           </div>
@@ -93,6 +114,10 @@ Carousel.displayName = 'Carousel';
 
 const cardVariants = cva('shrink-0 min-w-80 shrink-0 grow-0', {
   variants: {
+    /**
+     * Width of the slide, as a part of the carousel. It is never smaller than 320px.
+     * @default sm
+     */
     size: {
       xs: 'basis-1/4',
       sm: 'basis-1/3',
@@ -104,6 +129,7 @@ const cardVariants = cva('shrink-0 min-w-80 shrink-0 grow-0', {
   },
   defaultVariants: { size: 'sm' },
 });
+/** One slide, such as a card. */
 const CarouselItem = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>

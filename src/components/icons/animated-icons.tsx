@@ -1,6 +1,14 @@
 import { cn } from '@/lib/utils';
 
-function ExternalLink({ className, size = 48 }: { className?: string; size?: number }) {
+/** An arrow that leaves a box, for a link to another site. It moves on hover. */
+function ExternalLink({
+  className,
+  size = 48,
+}: {
+  className?: string;
+  /** Width and height in pixels. */
+  size?: number;
+}) {
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
@@ -28,7 +36,15 @@ function ExternalLink({ className, size = 48 }: { className?: string; size?: num
   );
 }
 
-function Download({ className, size = 24 }: { className?: string; size?: number }) {
+/** An arrow to a tray, for a file to download. It moves on hover. The image is two times as high as `size`. */
+function Download({
+  className,
+  size = 24,
+}: {
+  className?: string;
+  /** Width in pixels. */
+  size?: number;
+}) {
   return (
     <svg
       xmlns='http://www.w3.org/2000/svg'
@@ -52,6 +68,13 @@ function Download({ className, size = 24 }: { className?: string; size?: number 
   );
 }
 
+/**
+ * A small arrow that moves on hover, for a link or button to the next step.
+ *
+ * In a `Button`, use its `endIcon`: it shows these icons in the right size, and hides them from screen readers.
+ *
+ * It also moves if people hover over a parent with the class `group`. Each icon has a name for screen readers, so put it in an element with `aria-hidden` if there is a text next to it.
+ */
 function Arrow1({ className }: { className?: string }) {
   return (
     <svg
@@ -70,6 +93,7 @@ function Arrow1({ className }: { className?: string }) {
   );
 }
 
+/** An arrow that gets a long line on hover. It also takes that space when nobody hovers. */
 function Arrow2({ className }: { className?: string }) {
   return (
     <svg

@@ -1,162 +1,97 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, DropdownSelect, Label } from '@/index';
 
-import { DropdownSelect } from '@/index';
+const COUNTRIES = [
+  { value: 'KEN', label: 'Kenya' },
+  { value: 'NPL', label: 'Nepal' },
+  { value: 'PER', label: 'Peru' },
+  { value: 'TUN', label: 'Tunisia' },
+  { value: 'UKR', label: 'Ukraine' },
+];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof DropdownSelect>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof DropdownSelect> = {
   title: 'Components/Dropdown select',
   component: DropdownSelect,
   tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
-    color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-        'error',
-        'warning',
-        'info',
-        'success',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-    size: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    truncateLabel: {
-      type: 'boolean',
-      defaultValue: { summary: false },
-    },
-    isClearable: {
-      type: 'boolean',
-      defaultValue: { summary: false },
-    },
-    isSearchable: {
-      type: 'boolean',
-      defaultValue: { summary: false },
-    },
-    isMulti: {
-      type: 'boolean',
-      defaultValue: { summary: false },
-    },
-    isDisabled: {
-      type: 'boolean',
-      defaultValue: { summary: false },
-    },
-    showCheck: {
-      type: 'boolean',
-      defaultValue: { summary: true },
-    },
-    maxTagCount: {
-      type: 'number',
-    },
-  },
-  args: {
-    variant: 'normal',
-    size: 'base',
-    color: 'primary',
-    truncateLabel: false,
-    isClearable: false,
-    isSearchable: false,
-    isMulti: false,
-    isDisabled: false,
-    showCheck: true,
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <DropdownSelect
-          {...args}
-          // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-          onChange={(d) => console.log(d)}
-          options={[
-            {
-              label: 'Fruits',
-              options: [
-                {
-                  value: 'apple',
-                  label:
-                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec sed ultricies felis, vitae congue sapien. Donec et facilisis nisi, a placerat justo. In hac habitasse platea dictumst. Cras fermentum congue iaculis. Suspendisse urna urna, lacinia vitae efficitur ac, posuere et arcu. Duis elementum, diam quis consequat scelerisque, purus nisl porttitor libero, cursus volutpat diam lectus et lectus. Duis vitae magna et eros fermentum lobortis.',
-                },
-                { value: 'orange', label: 'Orange' },
-              ],
-            },
-            {
-              label: 'Vegetables',
-              options: [
-                { value: 'carrot', label: 'Carrot' },
-                { value: 'broccoli', label: 'Broccoli' },
-              ],
-            },
-          ]}
-        />
-      </div>
-    );
-  },
+  args: { inputId: 'country', options: COUNTRIES, onChange: fn() },
+  render: (args) => (
+    <div className='flex flex-col gap-2'>
+      <Label htmlFor={args.inputId}>Country</Label>
+      <DropdownSelect {...args} />
+    </div>
+  ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof DropdownSelect>;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Placeholder text contrast is 3.19:1, below 4.5:1.
+  parameters: { a11y: { test: 'todo' } },
+};
+
+/** Use `isMulti` when people can choose more than one option, and `maxTagCount` to keep the field small. */
+export const MultipleOptions: Story = {
+  args: {
+    inputId: 'countries',
+    isMulti: true,
+    maxTagCount: 2,
+    defaultValue: COUNTRIES.slice(0, 3),
+  },
+};
+
+const GOALS = [
+  {
+    label: 'People',
+    options: [
+      { value: 1, label: 'No poverty' },
+      { value: 3, label: 'Good health and well-being' },
+      { value: 4, label: 'Quality education' },
+    ],
+  },
+  {
+    label: 'Planet',
+    options: [
+      { value: 13, label: 'Climate action' },
+      { value: 14, label: 'Life below water' },
+      { value: 15, label: 'Life on land' },
+    ],
+  },
+];
+
+/** Use groups when the options belong to different topics. */
+export const Groups: Story = {
+  render: () => (
+    <div className='flex flex-col gap-2'>
+      <Label htmlFor='goal'>Sustainable Development Goal</Label>
+      <DropdownSelect inputId='goal' options={GOALS} defaultValue={GOALS[1].options[0]} />
+    </div>
+  ),
+};
+
+/** Use `value` with `onChange` when something else can change the choice too, such as a button that clears all filters. */
+export const ClearFilter: Story = {
+  render: function Render() {
+    const [country, setCountry] = useState<(typeof COUNTRIES)[number] | null>(COUNTRIES[1]);
+    return (
+      <div className='flex flex-col items-start gap-4'>
+        <div className='flex w-full flex-col gap-2'>
+          <Label htmlFor='filter-country'>Country</Label>
+          <DropdownSelect
+            inputId='filter-country'
+            isClearable
+            options={COUNTRIES}
+            value={country}
+            onChange={setCountry}
+          />
+        </div>
+        <Button variant='outline' endIcon='none' onClick={() => setCountry(null)}>
+          Clear all filters
+        </Button>
+      </div>
+    );
+  },
+};

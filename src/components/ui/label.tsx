@@ -3,6 +3,11 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/**
+ * The name of a form field.
+ *
+ * Give it the `id` of the field in `htmlFor`. Screen readers then read the name, and a click on the name goes to the field. `Checkbox`, `Switch` and `RadioGroupItem` can show their own label.
+ */
 const Label = React.forwardRef<
   React.ComponentRef<typeof LabelPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>
@@ -16,6 +21,6 @@ const Label = React.forwardRef<
     )}
   />
 ));
-Label.displayName = LabelPrimitive.Root.displayName;
+Label.displayName = 'Label';
 
 export { Label };

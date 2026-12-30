@@ -5,9 +5,19 @@ import { cn } from '@/lib/utils';
 
 const BreadcrumbContext = React.createContext<{ variant: 'default' | 'reverse' } | null>(null);
 
+/**
+ * Shows where a page is in the site, with links to the pages above it.
+ *
+ * For the main menu, use `Header`. For the pages of one section, use `Sidebar`.
+ *
+ * Put one `BreadcrumbList` in it, with a `BreadcrumbItem` for each page and a `BreadcrumbSeparator` between them. Screen readers call it "breadcrumb": set `aria-label` for another language.
+ */
 const Breadcrumb = React.forwardRef<
   HTMLElement,
-  React.ComponentPropsWithoutRef<'nav'> & { variant?: 'default' | 'reverse' }
+  React.ComponentPropsWithoutRef<'nav'> & {
+    /** Colour of the text. Use `reverse` on a dark background. */
+    variant?: 'default' | 'reverse';
+  }
 >(({ variant = 'default', ...props }, ref) => {
   const contextValue = React.useMemo(() => ({ variant }), [variant]);
   return (
@@ -18,6 +28,7 @@ const Breadcrumb = React.forwardRef<
 });
 Breadcrumb.displayName = 'Breadcrumb';
 
+/** The row with the pages. */
 const BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWithoutRef<'ol'>>(
   ({ className, ...props }, ref) => (
     <ol
@@ -32,6 +43,7 @@ const BreadcrumbList = React.forwardRef<HTMLOListElement, React.ComponentPropsWi
 );
 BreadcrumbList.displayName = 'BreadcrumbList';
 
+/** One page. Put a `BreadcrumbLink`, a `BreadcrumbPage` or a `BreadcrumbEllipsis` in it. */
 const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWithoutRef<'li'>>(
   ({ className, ...props }, ref) => (
     <li {...props} ref={ref} className={cn('inline-flex items-center gap-1.5', className)} />
@@ -39,47 +51,48 @@ const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.ComponentPropsWitho
 );
 BreadcrumbItem.displayName = 'BreadcrumbItem';
 
-const BreadcrumbLink = React.forwardRef<
-  HTMLAnchorElement,
-  React.ComponentPropsWithoutRef<'a'>
->(({ className, ...props }, ref) => {
-  const context = React.useContext(BreadcrumbContext);
-  const Comp = 'a';
+/** A link to a page above this one. */
+const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, React.ComponentPropsWithoutRef<'a'>>(
+  ({ className, ...props }, ref) => {
+    const context = React.useContext(BreadcrumbContext);
+    const Comp = 'a';
 
-  const combinedClasses = cn(
-    'transition-all',
-    context?.variant === 'reverse'
-      ? 'text-content-reverse hover:opacity-80'
-      : 'text-primary hover:text-primary-hover',
-    className,
-  );
+    const combinedClasses = cn(
+      'transition-all',
+      context?.variant === 'reverse'
+        ? 'text-content-reverse hover:opacity-80'
+        : 'text-primary hover:text-primary-hover',
+      className,
+    );
 
-  return <Comp ref={ref} className={combinedClasses} {...props} />;
-});
+    return <Comp ref={ref} className={combinedClasses} {...props} />;
+  },
+);
 BreadcrumbLink.displayName = 'BreadcrumbLink';
 
-const BreadcrumbPage = React.forwardRef<
-  HTMLSpanElement,
-  React.ComponentPropsWithoutRef<'span'>
->(({ className, ...props }, ref) => {
-  const context = React.useContext(BreadcrumbContext);
-  return (
-    <span
-      {...props}
-      ref={ref}
-      aria-disabled='true'
-      aria-current='page'
-      className={cn(
-        'text-xs',
-        context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',
-        className,
-      )}
-    />
-  );
-});
+/** The page where people are now. Use it for the last item. It is not a link. */
+const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
+  ({ className, ...props }, ref) => {
+    const context = React.useContext(BreadcrumbContext);
+    return (
+      <span
+        {...props}
+        ref={ref}
+        aria-disabled='true'
+        aria-current='page'
+        className={cn(
+          'text-xs',
+          context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',
+          className,
+        )}
+      />
+    );
+  },
+);
 BreadcrumbPage.displayName = 'BreadcrumbPage';
 
-function BreadcrumbSeparator() {
+/** The slash between two items. Screen readers skip it. */
+const BreadcrumbSeparator = () => {
   const context = React.useContext(BreadcrumbContext);
   return (
     <li role='presentation' aria-hidden='true'>
@@ -92,19 +105,15 @@ function BreadcrumbSeparator() {
       </div>
     </li>
   );
-}
+};
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
 
-function BreadcrumbEllipsis({
-  className,
-  ...props
-}: React.ComponentProps<'span'>) {
-    const context = React.useContext(BreadcrumbContext);
+/** Three dots for pages that you leave out of a long path. People can't click it. */
+const BreadcrumbEllipsis = ({ className, ...props }: React.ComponentProps<'span'>) => {
+  const context = React.useContext(BreadcrumbContext);
   return (
     <span
       {...props}
-      role='presentation'
-      aria-hidden='true'
       className={cn(
         'flex h-9 w-9 items-center justify-center',
         context?.variant === 'reverse' ? 'text-content-reverse' : 'text-content-primary',
@@ -115,8 +124,8 @@ function BreadcrumbEllipsis({
       <span className='sr-only'>More</span>
     </span>
   );
-}
-BreadcrumbEllipsis.displayName = 'BreadcrumbElipssis';
+};
+BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis';
 
 export {
   Breadcrumb,

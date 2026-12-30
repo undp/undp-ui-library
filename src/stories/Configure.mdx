@@ -1,5 +1,5 @@
-import { Meta, Source, Canvas, Story } from '@storybook/addon-docs/blocks';
-import { H3, H4, P, Code, H6, Separator, Spacer } from '@/index';
+import { Meta } from '@storybook/addon-docs/blocks';
+import { P } from '@/index';
 import githubLogo from './assets/Github-logo.svg';
 import dsIcon from './assets/DS-icon.svg';
 import figmaIcon from './assets/Figma-icon.svg';
@@ -26,124 +26,124 @@ import npmIcon from './assets/npm-logo.svg';
 
 # UNDP design system for react ![npm](https://img.shields.io/npm/v/@undp/design-system-react)
 
-##### Here you can find our design guidelines, component documentation, and resources for building a react or next.js apps with UNDP's design system. It is base on the design system build and maintained by UNDP's Digital Communication Studio. This resource is build and maintained by UNDP's BPPS team.
+This is the [UNDP design system](https://design.undp.org/) in React. Here you find every component, with examples and a description of all its props.
 
-UNDP design system react is the implementation of [UNDP design system](https://design.undp.org/) in React. Before starting, it is recommended to learn React first, and correctly install and configure Node.js v18 or above.
-
-We also assumes that you have intermediate knowledge about HTML, CSS, and JavaScript/TypeScript, and React. Starting out is straightforward.
-
-<br />
+This React library is built and maintained by UNDP's DAI Hub within the BPPS team.
 
 ## Getting started
 
-#### Using the library in React projects
+Before you start, we recommend that you learn React, and install [Node.js](https://nodejs.org/en/download) 18 or higher. We also assume that you have intermediate knowledge of HTML, CSS, JavaScript or TypeScript, and React.
 
-Before starting, it is recommended to correctly install and configure [Node.js](https://nodejs.org/en/download) v18 or above.
+**Your project needs React 19.2.3 or higher.**
 
-We also assumes that you have intermediate knowledge about HTML, CSS, and JavaScript/TypeScript, and React. Starting out is straightforward.
+### 1. Install the library
 
-#### Installing with NPM
-
-Start by installing UNDP Design System as a node module and save it as a dependency in your package.json:
-
-```
-npm install @undp/design-system-react `--save`
+```bash
+npm install @undp/design-system-react
 ```
 
-#### Import
+### 2. Import the styles
 
-It is recommended to import what you need and the use it.
+The components have no styles without this CSS. Import it once in your project, and choose the way that fits:
 
-It is also recommended to import the css because some setting expect the CSS to be imported to look good. You can import the css file like this:
+**Without Tailwind CSS**
 
-```
+```ts
 import '@undp/design-system-react/style.css';
 ```
 
-If tailwind in the project then tailwind.css should be imported 
+**With Tailwind CSS v4**
 
-```
-import '@undp/design-system-react/tailwind.css';
-```
+Put this in your main CSS file, and don't import `style.css`:
 
-## Using the design system with TailwindCSS
-
-UNDP Design System is build using TailwindCSS.
-
-If tailwind in the project then tailwind.css should be imported 
-
-```
-import '@undp/design-system-react/tailwind.css';
+```css
+@import 'tailwindcss';
+@import '@undp/design-system-react/tailwind.css';
 ```
 
-## TypeScript
+### 3. Use a component
 
-UNDP Design System provides a built-in ts definition, you don't need to install any type definitions.
+```tsx
+import { Button } from '@undp/design-system-react';
 
-<br />
+export function SaveButton() {
+  return <Button endIcon='none'>Save</Button>;
+}
+```
+
+You can also import from the file of one component, such as `@undp/design-system-react/Button`.
+
+The library has its own type definitions, so you don't need to install any for TypeScript.
+
+## More help
+
+- **Your own colours and fonts, and right-to-left languages:** see the page "Customize theme".
+- **Build pages with Claude, Codex, Cursor or another AI tool:** see the page "Use with AI".
+- **Fonts, Next.js and TanStack Start:** see the [readme](https://github.com/undp/undp-ui-library#readme).
+- **Update from version 3 to 4:** see the [changelog](https://github.com/undp/undp-ui-library/blob/main/CHANGELOG.md).
 
 ## Resources
 
-<br />
-
-<div className='flex gap-4 flex-wrap'>
-  <div className='flex github'>
-    <a
-      href='https://github.com/undp/undp-ui-library'
-      target='_blank'
-      className='flex items-center gap-2 bg-surface-sm p-4'
-    >
-      <img width={'32px'} src={githubLogo} alt='' />
-      <P className='m-0 md:m-0'>View Github repository</P>
-    </a>
-  </div>
-  <div className='flex github'>
-    <a
-      href='https://www.npmjs.com/package/@undp/design-system-react'
-      target='_blank'
-      className='flex items-center gap-2 bg-surface-sm p-4'
-    >
-      <img width={'48px'} src={npmIcon} alt='' />
-      <P className='m-0 md:m-0'>NPM package</P>
-    </a>
-  </div>
-  <div className='flex github'>
-    <a
-      href='https://design.undp.org/'
-      target='_blank'
-      className='flex items-center gap-2 bg-surface-sm p-4'
-    >
-      <img width={'32px'} src={dsIcon} alt='' />
-      <P className='m-0 md:m-0'>Native UNDP Design system</P>
-    </a>
-  </div>
-  <div className='flex github'>
-    <a
-      href='https://www.figma.com/community/file/1128400672549109458/undp-design-system'
-      target='_blank'
-      className='flex items-center gap-2 bg-surface-sm p-4'
-    >
-      <img width={'32px'} src={figmaIcon} alt='' />
-      <P className='m-0 md:m-0'>Figma file</P>
-    </a>
-  </div>
+<div className='flex flex-wrap gap-4'>
+  <a
+    href='https://github.com/undp/undp-ui-library'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='32' src={githubLogo} alt='' />
+    <P marginBottom='none'>View GitHub repository</P>
+  </a>
+  <a
+    href='https://www.npmjs.com/package/@undp/design-system-react'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='48' src={npmIcon} alt='' />
+    <P marginBottom='none'>npm package</P>
+  </a>
+  <a
+    href='https://design.undp.org/'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='32' src={dsIcon} alt='' />
+    <P marginBottom='none'>Native UNDP design system</P>
+  </a>
+  <a
+    href='https://www.figma.com/community/file/1128400672549109458/undp-design-system'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='32' src={figmaIcon} alt='' />
+    <P marginBottom='none'>Figma file</P>
+  </a>
 </div>
-
-<br />
 
 ## Contact
 
-<br />
+For bugs and feature requests, please open an issue. This is the fastest way to reach us, and it lets others find the answer too.
 
-<div className='flex gap-4 flex-wrap'>
-  <div className='flex github'>
-    <a
-      href='mailto:data@undp.org'
-      target='_blank'
-      className='flex items-center gap-2 bg-surface-sm p-4'
-    >
-      <img width={'32px'} src={sendIcon} alt='' />
-      <P className='m-0 md:m-0'>Send us an email for features or issues</P>
-    </a>
-  </div>
+<div className='flex flex-wrap gap-4'>
+  <a
+    href='https://github.com/undp/undp-ui-library/issues'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='32' src={githubLogo} alt='' />
+    <P marginBottom='none'>Open an issue</P>
+  </a>
+  <a
+    href='mailto:data@undp.org'
+    target='_blank'
+    rel='noreferrer'
+    className='flex items-center gap-2 bg-surface-sm p-4'
+  >
+    <img width='32' src={sendIcon} alt='' />
+    <P marginBottom='none'>Send us an email</P>
+  </a>
 </div>

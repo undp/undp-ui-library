@@ -1,16 +1,25 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
   'inline-flex items-center font-normal transition-colors focus:outline-hidden',
   {
     variants: {
+      /**
+       * `primary` has a filled background. `outline` only has a border and text in the colour.
+       * @default primary
+       */
       variant: {
         primary: 'bg-(--badge) text-(--badge-ink)',
         outline: 'bg-transparent border-1 border-(--badge-outline) text-(--badge-outline)',
       },
+      /**
+       * Colour of the background, or of the border and the text with `outline`.
+       * @default primary
+       */
       color: {
         background:
           '[--badge:var(--color-background)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-background)]',
@@ -122,9 +131,13 @@ const badgeVariants = cva(
           '[--badge:var(--color-categorical-adult-light)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-categorical-adult)]',
         'older-adult':
           '[--badge:var(--color-categorical-older-adult-light)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-categorical-older-adult)]',
-      },
+      } satisfies Record<ColorName, string>,
+      /**
+       * How round the corners are.
+       * @default full
+       */
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -132,11 +145,19 @@ const badgeVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
+      /**
+       * Space around the text.
+       * @default base
+       */
       padding: {
         base: 'px-2.5 py-0.5',
         sm: 'px-1.5 py-0.25',
         lg: 'px-4 py-1.5',
       },
+      /**
+       * Text size.
+       * @default base
+       */
       size: {
         base: 'text-base',
         sm: 'text-sm',
@@ -155,6 +176,13 @@ const badgeVariants = cva(
   },
 );
 
+/**
+ * A short label for an item, such as its status or topic.
+ *
+ * For something that people can click, use `Button`. For the status of a person on their picture, use `AvatarBadge`.
+ *
+ * Always write the meaning in the text, because not everyone can see the colour.
+ */
 function Badge({
   className,
   rounded,

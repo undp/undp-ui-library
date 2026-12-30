@@ -1,110 +1,78 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarImage,
+} from '@/index';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/index';
-
-type AvatarPropsAndCustomArgs = React.ComponentProps<typeof Avatar>;
-
-const meta: Meta<AvatarPropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Avatar',
   component: Avatar,
+  subcomponents: { AvatarImage, AvatarFallback, AvatarBadge, AvatarGroup, AvatarGroupCount },
   tags: ['autodocs'],
-  argTypes: {
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'default', 'lg'],
-      defaultValue: { summary: 'default' },
-    },
-    color: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'warning',
-        'info',
-        'error',
-        'surface',
-        'surface-2xs',
-        'surface-xs',
-        'surface-sm',
-        'surface-md',
-        'surface-lg',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'surface-4xl',
-        'red',
-        'orange',
-        'amber',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-  },
-  args: {
-    size: 'default',
-    color: 'primary',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`flex min-h-32 items-center justify-center p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Avatar {...args}>
-          <AvatarImage src='https://i.pravatar.cc/150?img=12' alt='User avatar' />
-          <AvatarFallback>MS</AvatarFallback>
-        </Avatar>
-      </div>
-    );
-  },
-};
+  render: (args) => (
+    <Avatar {...args}>
+      <AvatarImage src='https://i.pravatar.cc/150?img=12' alt='Sam Rivera' />
+      <AvatarFallback>SR</AvatarFallback>
+    </Avatar>
+  ),
+} satisfies Meta<typeof Avatar>;
 
 export default meta;
 
-type Story = StoryObj<typeof Avatar>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use only an `AvatarFallback` for a person without a picture. Write the full name next to it, because initials are not clear on their own. */
+export const Initials: Story = {
+  render: (args) => (
+    <div className='flex items-center gap-2'>
+      <Avatar {...args}>
+        <AvatarFallback color='primary'>AK</AvatarFallback>
+      </Avatar>
+      Amina Kamau
+    </div>
+  ),
+};
+
+/** Use an `AvatarBadge` to show if a person can answer now, such as in a chat. */
+export const WithStatus: Story = {
+  args: { size: 'lg' },
+  render: (args) => (
+    <div className='flex gap-4'>
+      <Avatar {...args}>
+        <AvatarImage src='https://i.pravatar.cc/150?img=12' alt='Sam Rivera' />
+        <AvatarFallback>SR</AvatarFallback>
+        <AvatarBadge>
+          <span className='sr-only'>Available</span>
+        </AvatarBadge>
+      </Avatar>
+      <Avatar {...args}>
+        <AvatarFallback>AK</AvatarFallback>
+        <AvatarBadge status='busy'>
+          <span className='sr-only'>Busy</span>
+        </AvatarBadge>
+      </Avatar>
+    </div>
+  ),
+};
+
+/** Use an `AvatarGroup` for the members of a team. Give it a name for screen readers with `role` and `aria-label`. */
+export const Group: Story = {
+  render: (args) => (
+    <AvatarGroup role='group' aria-label='Project team: Sam Rivera, Amina Kamau and 3 others'>
+      <Avatar {...args}>
+        <AvatarImage src='https://i.pravatar.cc/150?img=12' alt='' />
+        <AvatarFallback>SR</AvatarFallback>
+      </Avatar>
+      <Avatar {...args}>
+        <AvatarFallback color='secondary'>AK</AvatarFallback>
+      </Avatar>
+      <AvatarGroupCount className='text-content-primary'>+3</AvatarGroupCount>
+    </AvatarGroup>
+  ),
+};

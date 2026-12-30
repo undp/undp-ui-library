@@ -3,12 +3,22 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows a small panel next to the element people clicked, such as filters or a short form.
+ *
+ * For a hint of a few words, use `Tooltip`. For more about a link, use `HoverCard`. For a list of actions, use `DropdownMenu`. For content that needs all the attention, use `Modal` or `Drawer`.
+ *
+ * Put a `PopoverTrigger` and a `PopoverContent` in it. It opens and closes on its own: use `open` with `onOpenChange` to do that from your own code.
+ */
 const Popover = PopoverPrimitive.Root;
 
+/** Opens and closes the popover. It is a button without style: use `asChild` with a `Button` in it. */
 const PopoverTrigger = PopoverPrimitive.Trigger;
 
+/** Shows the popover next to this element instead of next to the trigger. */
 const PopoverAnchor = PopoverPrimitive.Anchor;
 
+/** The panel. Give it an `aria-label` or `aria-labelledby`, so that it has a name for screen readers. Use `side` and `align` to change its place. */
 const PopoverContent = React.forwardRef<
   React.ComponentRef<typeof PopoverPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>
@@ -27,6 +37,6 @@ const PopoverContent = React.forwardRef<
   </PopoverPrimitive.Portal>
 ));
 
-PopoverContent.displayName = PopoverPrimitive.Content.displayName;
+PopoverContent.displayName = 'PopoverContent';
 
 export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger };

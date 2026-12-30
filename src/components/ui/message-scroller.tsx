@@ -1,5 +1,3 @@
-'use client';
-
 import {
   MessageScroller as MessageScrollerPrimitive,
   useMessageScroller,
@@ -11,12 +9,20 @@ import type * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+/** Must be around a `MessageScroller`. Use `autoScroll` to follow new messages while people are at the end, and `defaultScrollPosition` to open the list in another place than the end. The hooks `useMessageScroller`, `useMessageScrollerScrollable` and `useMessageScrollerVisibility` work inside it. */
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
 ) {
   return <MessageScrollerPrimitive.Provider {...props} />;
 }
 
+/**
+ * A list of messages that scrolls and can follow new ones, for a chat.
+ *
+ * For a few messages that don't scroll, use `MessageGroup`.
+ *
+ * Put a `MessageScrollerProvider` around it, and give it or its parent a height. Put a `MessageScrollerViewport` in it with a `MessageScrollerContent`, and a `MessageScrollerButton` after the viewport.
+ */
 function MessageScroller({
   className,
   ...props
@@ -33,6 +39,7 @@ function MessageScroller({
   );
 }
 
+/** The part that scrolls. Give it an `aria-label` that says which conversation it is. People keep their place when older messages load above. `preserveScrollOnPrepend={false}` turns that off. */
 function MessageScrollerViewport({
   className,
   ...props
@@ -49,6 +56,7 @@ function MessageScrollerViewport({
   );
 }
 
+/** Holds the `MessageScrollerItem` parts, with space between them. */
 function MessageScrollerContent({
   className,
   ...props
@@ -62,6 +70,7 @@ function MessageScrollerContent({
   );
 }
 
+/** Holds one message. Use `messageId` to scroll to it with `useMessageScroller`, and `scrollAnchor` for a message that the list should bring to the top, such as a new question. */
 function MessageScrollerItem({
   className,
   scrollAnchor = false,
@@ -80,6 +89,7 @@ function MessageScrollerItem({
   );
 }
 
+/** A round button that scrolls to the last message, or to the first one with `direction='start'`. It only shows when there is something to scroll to. */
 function MessageScrollerButton({
   direction = 'end',
   className,
@@ -98,10 +108,10 @@ function MessageScrollerButton({
       data-size={size}
       direction={direction}
       className={cn(
-        'absolute inset-s-1/2 -translate-x-1/2 border-border bg-surface text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-surface-hover data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:data-[active=false]:-translate-y-full data-[active=false]:pointer-events-none data-[direction=start]:top-4 data-[direction=end]:bottom-4 data-[active=true]:translate-y-0 data-[active=false]:scale-95 data-[active=true]:scale-100 data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180',
+        'absolute inset-s-1/2 -translate-x-1/2 border-stroke bg-surface text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-surface-hover data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:data-[active=false]:-translate-y-full data-[active=false]:pointer-events-none data-[direction=start]:top-4 data-[direction=end]:bottom-4 data-[active=true]:translate-y-0 data-[active=false]:scale-95 data-[active=true]:scale-100 data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180',
         className,
       )}
-      render={render ?? <Button variant={variant} size={size} />}
+      render={render ?? <Button variant={variant} size={size} endIcon='none' />}
       {...props}
     >
       {children ?? (

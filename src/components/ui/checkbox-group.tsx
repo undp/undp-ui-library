@@ -1,36 +1,81 @@
 import type { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { type CheckBoxVariantProps, Checkbox } from './checkbox';
+import { Checkbox, type CheckboxVariantProps } from './checkbox';
 
 interface CheckboxGroupProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onValueChange' | 'color'> {
+  /** Values that are selected at the start, if the group can keep its own state. */
   defaultValue?: string[];
+  /** Values that are selected now. Use it with `onValueChange` if you keep the state yourself. */
   value?: string[];
+  /** Runs with all selected values, in the order in which people selected them. */
   onValueChange?: (value: string[]) => void;
-  color?: CheckBoxVariantProps['color'];
-  rounded?: CheckBoxVariantProps['rounded'];
-  variant?: CheckBoxVariantProps['variant'];
+  /**
+   * Colour of the border and the tick of every checkbox.
+   * @default primary
+   */
+  color?: CheckboxVariantProps['color'];
+  /**
+   * How round the corners of the boxes are.
+   * @default base
+   */
+  rounded?: CheckboxVariantProps['rounded'];
+  /**
+   * Thickness of the border and the tick.
+   * @default normal
+   */
+  borderWeight?: CheckboxVariantProps['borderWeight'];
+  /** Classes for the parts of every checkbox: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around the checkboxes. */
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
 }
 
 // Context for sharing state between CheckboxGroup and CheckboxGroupItem
 const CheckboxGroupContext = React.createContext<{
   selectedValues: string[];
   onValueChange: (value: string, checked: boolean) => void;
-  color?: CheckBoxVariantProps['color'];
-  rounded?: CheckBoxVariantProps['rounded'];
-  variant?: CheckBoxVariantProps['variant'];
+  color?: CheckboxVariantProps['color'];
+  rounded?: CheckboxVariantProps['rounded'];
+  borderWeight?: CheckboxVariantProps['borderWeight'];
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
 }>({
   selectedValues: [],
   onValueChange: () => {},
   color: undefined,
   rounded: undefined,
-  variant: undefined,
+  borderWeight: undefined,
+  classNames: undefined,
 });
 
+/**
+ * Lets people choose any number of options from a short list.
+ *
+ * For one option, use `Checkbox`. To choose only one of the options, use `RadioGroup` or `SegmentedControl`. For a long list, use `DropdownSelect` with `isMulti`.
+ *
+ * Put a `CheckboxGroupItem` in it for each option. Set an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about. The options are in a row: add the class `flex-col` to put them below each other.
+ */
 const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
   (
-    { className, children, value, rounded, variant, color, onValueChange, defaultValue, ...props },
+    {
+      className,
+      classNames,
+      children,
+      value,
+      rounded,
+      borderWeight,
+      color,
+      onValueChange,
+      defaultValue,
+      ...props
+    },
     ref,
   ) => {
     // Internal state for uncontrolled usage
@@ -62,15 +107,19 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
       () => ({
         selectedValues,
         color,
-        variant,
+        rounded,
+        borderWeight,
+        classNames,
         onValueChange: handleValueChange,
       }),
-      [selectedValues, handleValueChange, color, variant],
+      [selectedValues, handleValueChange, color, rounded, borderWeight, classNames],
     );
 
     return (
       <CheckboxGroupContext.Provider value={contextValue}>
+        {/** biome-ignore lint/a11y/useSemanticElements: a fieldset would change the element and its ref */}
         <div
+          role='group'
           {...props}
           className={cn('flex flex-row flex-wrap gap-x-4 gap-y-2', className)}
           ref={ref}
@@ -84,31 +133,54 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 CheckboxGroup.displayName = 'CheckboxGroup';
 
 interface CheckboxGroupItemProps
-  extends Omit<React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>, 'value'> {
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+    'value' | 'checked' | 'defaultChecked'
+  > {
+  /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
   label?: string;
-  labelClassName?: string;
-  checkBoxClassName?: string;
-  checkIconClassName?: string;
+  /** Classes for the parts of this checkbox, on top of the ones from the group: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around them. */
+  classNames?: {
+    label?: string;
+    checkbox?: string;
+    icon?: string;
+  };
+  /** What the group adds to its list of values when people select this option. It must be different for each option. */
   value: string;
 }
 
+/** One option in a `CheckboxGroup`. The group decides if it is selected and which colour and border it has. */
 const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   CheckboxGroupItemProps
->(({ value, ...props }, ref) => {
-  const { selectedValues, onValueChange, color, rounded, variant } =
-    React.useContext(CheckboxGroupContext);
+>(({ value, classNames, onCheckedChange, ...props }, ref) => {
+  const {
+    selectedValues,
+    onValueChange,
+    color,
+    rounded,
+    borderWeight,
+    classNames: groupClassNames,
+  } = React.useContext(CheckboxGroupContext);
 
   return (
     <Checkbox
       ref={ref}
       {...props}
+      classNames={{
+        label: cn(groupClassNames?.label, classNames?.label),
+        checkbox: cn(groupClassNames?.checkbox, classNames?.checkbox),
+        icon: cn(groupClassNames?.icon, classNames?.icon),
+      }}
       value={value}
       color={color === null ? undefined : color}
       rounded={rounded}
-      variant={variant}
+      borderWeight={borderWeight}
       checked={selectedValues.includes(value)}
-      onCheckedChange={(checked) => onValueChange(value, checked === true)}
+      onCheckedChange={(checked) => {
+        onValueChange(value, checked === true);
+        onCheckedChange?.(checked);
+      }}
     />
   );
 });

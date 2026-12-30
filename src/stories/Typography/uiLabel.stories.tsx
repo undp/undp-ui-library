@@ -1,31 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Input, Label } from '@/index';
 
-import { Label } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Label>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/UI Label',
   component: Label,
   tags: ['autodocs'],
-  argTypes: { className: { control: { type: 'text' } } },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Label {...args}>UI Label</Label>
-      </div>
-    );
-  },
-};
+  args: { children: 'Name of your organization' },
+} satisfies Meta<typeof Label>;
 
 export default meta;
 
-type Story = StoryObj<typeof Label>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Give the `Label` the `id` of the field in `htmlFor`, so a click on it goes to the field. */
+export const ForAField: Story = {
+  args: { htmlFor: 'organization' },
+  render: (args) => (
+    <div className='flex max-w-sm flex-col gap-2'>
+      <Label {...args} />
+      <Input id='organization' />
+    </div>
+  ),
+};

@@ -1,42 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import { H1 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H1>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 1',
   component: H1,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    size: {
-      control: { type: 'inline-radio' },
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive', size: 'base' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <H1 {...args}>Heading 1</H1>
-    </div>
-  ),
-};
+  args: { children: 'Climate action' },
+} satisfies Meta<typeof H1>;
 
 export default meta;
 
-type Story = StoryObj<typeof H1>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `size='sm'` for a long title, so it takes fewer lines. */
+export const LongTitle: Story = {
+  args: { size: 'sm', children: 'How cities prepare for hotter summers and stronger storms' },
+};

@@ -1,9 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
 
+/**
+ * Shows a chart or a map with its settings next to it, and a bar to choose between different views.
+ *
+ * For charts that tell a story step by step, use `VizCarousel`. For normal content in tabs, use `Tabs`.
+ *
+ * Put a `VisualizationWidgetHeader` and a `VisualizationWidgetBody` in it. It is only the layout: change the content of the body yourself in the `onValueChange` of the header.
+ */
 const VisualizationWidget = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, children, ...props }, ref) => {
     return (
@@ -23,6 +31,10 @@ const buttonSelectedVariants = cva('bg-background', {
       tertiary: 'text-tertiary',
       quaternary: 'text-quaternary',
       foreground: 'text-foreground',
+      error: 'text-error',
+      warning: 'text-warning',
+      info: 'text-info',
+      success: 'text-success',
 
       red: 'text-accent-red',
       orange: 'text-accent-orange',
@@ -62,7 +74,13 @@ const buttonSelectedVariants = cva('bg-background', {
       'young-adult': 'text-categorical-young-adult',
       adult: 'text-categorical-adult',
       'older-adult': 'text-categorical-older-adult',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });
@@ -70,62 +88,62 @@ const buttonSelectedVariants = cva('bg-background', {
 const VisualizationWidgetHeaderContext = React.createContext<
   {
     selectedValue?: string;
-    activeItemClass?: string;
-    hoverItemClass?: string;
+    activeClassName?: string;
+    hoverClassName?: string;
     onValueChange: (value: string) => void;
   } & VariantProps<typeof buttonSelectedVariants>
 >({
   selectedValue: undefined,
-  hoverItemClass: undefined,
-  activeItemClass: undefined,
+  hoverClassName: undefined,
+  activeClassName: undefined,
   color: undefined,
   onValueChange: () => {},
 });
 
 interface VisualizationWidgetHeaderProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'color'> {
+  /** The `value` of the item that is chosen at the start. */
   defaultValue?: string;
-  activeItemClass?: string;
-  hoverItemClass?: string;
+  /** Classes for the items: `active` for the chosen one, and `hover` for the one under the mouse. */
+  classNames?: {
+    active?: string;
+    hover?: string;
+  };
+  /**
+   * Text colour of the chosen item.
+   * @default primary
+   */
   color?: VariantProps<typeof buttonSelectedVariants>['color'];
-  onChange?: (value: string) => void;
+  /** Gets the `value` of the item that people click. Use it to change the content. */
+  onValueChange?: (value: string) => void;
 }
 
+/** The bar at the top with the views to choose from. Put a `VisualizationWidgetHeaderItem` in it for each view. */
 const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, VisualizationWidgetHeaderProps>(
-  (
-    {
-      className,
-      children,
-      defaultValue,
-      activeItemClass,
-      hoverItemClass,
-      onChange,
-      color,
-      ...props
-    },
-    ref,
-  ) => {
+  ({ className, children, defaultValue, classNames, onValueChange, color, ...props }, ref) => {
     const [selectedValue, setSelectedValue] = React.useState<string>(defaultValue || '');
+    const activeClassName = classNames?.active;
+    const hoverClassName = classNames?.hover;
 
     // Handler for checkbox changes
     const handleValueChange = React.useCallback(
       (itemValue: string) => {
         setSelectedValue(itemValue);
 
-        // Call onChange handler if provided
-        onChange?.(itemValue);
+        // Call onValueChange handler if provided
+        onValueChange?.(itemValue);
       },
-      [onChange],
+      [onValueChange],
     );
     const contextValue = React.useMemo(
       () => ({
-        activeItemClass,
+        activeClassName,
         selectedValue,
-        hoverItemClass,
+        hoverClassName,
         onValueChange: handleValueChange,
         color,
       }),
-      [selectedValue, activeItemClass, hoverItemClass, handleValueChange, color],
+      [selectedValue, activeClassName, hoverClassName, handleValueChange, color],
     );
     return (
       <VisualizationWidgetHeaderContext.Provider value={contextValue}>
@@ -138,23 +156,37 @@ const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, Visualization
 );
 VisualizationWidgetHeader.displayName = 'VisualizationWidgetHeader';
 
+const getHoverClass = (hoverClassName?: string) => {
+  if (!hoverClassName) return 'hover:bg-background';
+  return hoverClassName
+    .trim()
+    .split(/\s+/)
+    .map((name) => (name.includes('hover:') ? name : `hover:${name}`))
+    .join(' ');
+};
+
+/** A button for one view. Its `value` must be different from the other items. */
 const VisualizationWidgetHeaderItem = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { value: string }
->(({ className, children, value, ...props }, ref) => {
-  const { selectedValue, activeItemClass, hoverItemClass, onValueChange, color } = React.useContext(
+>(({ className, children, value, onClick, ...props }, ref) => {
+  const { selectedValue, activeClassName, hoverClassName, onValueChange, color } = React.useContext(
     VisualizationWidgetHeaderContext,
   );
   return (
     <button
       ref={ref}
       type='button'
+      aria-pressed={selectedValue === value}
       {...props}
-      onClick={() => onValueChange(value)}
+      onClick={(event) => {
+        onClick?.(event);
+        onValueChange(value);
+      }}
       className={cn(
         'flex grow cursor-pointer flex-col items-center justify-center gap-1 border-0 border-r border-r-stroke bg-surface-2xs p-3 font-medium text-content-secondary text-sm last:border-r-0',
-        selectedValue === value ? cn(buttonSelectedVariants({ color }), activeItemClass) : '',
-        hoverItemClass ? `hover:${hoverItemClass}` : 'hover:bg-background',
+        selectedValue === value ? cn(buttonSelectedVariants({ color }), activeClassName) : '',
+        getHoverClass(hoverClassName),
         className,
       )}
     >
@@ -164,6 +196,7 @@ const VisualizationWidgetHeaderItem = React.forwardRef<
 });
 VisualizationWidgetHeaderItem.displayName = 'VisualizationWidgetHeaderItem';
 
+/** Holds the `VisualizationWidgetBodySidebar` and the `VisualizationWidgetBodyContent`. */
 const VisualizationWidgetBody = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -183,24 +216,35 @@ const VisualizationWidgetBody = React.forwardRef<
 });
 VisualizationWidgetBody.displayName = 'VisualizationWidgetBody';
 
+/** The settings next to the chart, such as filters. In a wide space, people can close it with a button. In a small space, it is always open above the chart, and there is no button. */
 const VisualizationWidgetBodySidebar = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & {
+    /** The button that closes the sidebar. It is on by default: use `enabled: false` to remove it. `triggerButtonChildren` replaces the arrows, and `defaultCollapsed` closes the sidebar at the start in a wide space. */
     collapsible?: {
       enabled: boolean;
-      triggerButtonClassName?: string;
       triggerButtonChildren?: React.ReactNode;
-      triggerButtonStyles?: React.CSSProperties;
       defaultCollapsed?: boolean;
     };
+    /** Classes for the parts: `triggerButton` for the button that closes the sidebar. */
+    classNames?: {
+      triggerButton?: string;
+    };
+    /** Styles for the same parts as `classNames`. */
+    styles?: {
+      triggerButton?: React.CSSProperties;
+    };
   }
->(({ className, children, collapsible, ...props }, ref) => {
-  const [collapsed, setCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
+>(({ className, children, collapsible, classNames, styles, ...props }, ref) => {
+  const [isCollapsed, setIsCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
+  const collapsed = collapsible?.enabled !== false && isCollapsed;
   return (
     <div
       className={cn(
-        'undp-scrollbar @3xl:max-h-[80vh] max-h-none @3xl:border-r @3xl:border-r-stroke border-r-0 bg-surface',
-        collapsed ? '@3xl:w-10 w-full px-2 py-4' : '@3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5 w-full p-4',
+        'undp-scrollbar @3xl:max-h-[80vh] max-h-none w-full @3xl:border-r @3xl:border-r-stroke border-r-0 bg-surface p-4',
+        collapsed
+          ? '@3xl:w-10 @3xl:px-2 @3xl:[&>*:not(:first-child)]:hidden'
+          : '@3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5',
         className,
       )}
       ref={ref}
@@ -213,25 +257,25 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
             variant='icon'
             size='sm'
             padding='none'
-            onClick={() => setCollapsed(!collapsed)}
-            className={cn(
-              'absolute top-0 right-0 flex normal-case',
-              collapsible?.triggerButtonClassName,
-            )}
+            aria-label={collapsible?.triggerButtonChildren ? undefined : 'Sidebar'}
+            aria-expanded={!collapsed}
+            onClick={() => setIsCollapsed(!collapsed)}
+            className={cn('absolute top-0 right-0 flex normal-case', classNames?.triggerButton)}
             rounded='full'
-            style={collapsible?.triggerButtonStyles}
+            style={styles?.triggerButton}
           >
             {collapsible?.triggerButtonChildren ||
               (collapsed ? <ChevronsRight /> : <ChevronsLeft />)}
           </Button>
         ) : null}
       </div>
-      {collapsible?.enabled !== false && collapsed ? null : children}
+      {children}
     </div>
   );
 });
 VisualizationWidgetBodySidebar.displayName = 'VisualizationWidgetBodySidebar';
 
+/** The chart, map or table. */
 const VisualizationWidgetBodyContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>

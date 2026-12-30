@@ -1,37 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { H5, H6, P } from '@/index';
 
-import { H6 } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H6>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 6',
   component: H6,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <H6 {...args}>Heading 6</H6>
-    </div>
-  ),
-};
+  args: { children: 'Contact' },
+} satisfies Meta<typeof H6>;
 
 export default meta;
 
-type Story = StoryObj<typeof H6>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put it under an `H5`, for the smallest parts of a page. */
+export const InASection: Story = {
+  render: (args) => (
+    <>
+      <H5>Country office</H5>
+      <H6 {...args} />
+      <P>Send your questions to the team in your country.</P>
+    </>
+  ),
+};

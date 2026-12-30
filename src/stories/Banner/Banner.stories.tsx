@@ -1,130 +1,55 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Banner, BannerBody, BannerBodyContent, BannerBodySidebar, Button, H3, P } from '@/index';
 
-import { Banner, BannerBody, BannerBodyContent, BannerBodySidebar, H3, P } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Banner>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'UI/Banner',
   component: Banner,
+  subcomponents: { BannerBody, BannerBodySidebar, BannerBodyContent },
   tags: ['autodocs'],
-  argTypes: {
-    backgroundColor: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'warning',
-        'error',
-        'info',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'transparent' },
-    },
-    padding: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'],
-      defaultValue: { summary: 'base' },
-    },
-    bodyMaxWidth: {
-      control: { type: 'select' },
-      options: ['xs', 'sm', 'base', 'lg', 'xl', 'full'],
-      defaultValue: { summary: 'full' },
-    },
-    bodyGap: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl'],
-      defaultValue: { summary: 'base' },
-    },
-    sidebarWidth: {
-      control: { type: 'select' },
-      options: ['sm', 'base', 'lg', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-  },
-  args: {
-    backgroundColor: 'transparent',
-    padding: 'base',
-    bodyMaxWidth: 'full',
-    bodyGap: 'base',
-    sidebarWidth: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Banner {...args}>
-          <BannerBody>
-            <BannerBodySidebar>
-              <H3>Title</H3>
-            </BannerBodySidebar>
-            <BannerBodyContent>
-              <P>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu
-                sagittis facilisis. Class aptent taciti sociosqu ad litora torquent per conubia
-                nostra, per inceptos himenaeos.
-              </P>
-            </BannerBodyContent>
-          </BannerBody>
-        </Banner>
-      </div>
-    );
-  },
-};
+  render: (args) => (
+    <Banner {...args}>
+      <BannerBody>
+        <BannerBodySidebar>
+          <H3>About the project</H3>
+        </BannerBodySidebar>
+        <BannerBodyContent>
+          <P>
+            Fishing communities plant mangroves along the coast. The trees protect their homes
+            against storms, and give fish a place to grow.
+          </P>
+        </BannerBodyContent>
+      </BannerBody>
+    </Banner>
+  ),
+} satisfies Meta<typeof Banner>;
 
 export default meta;
 
-type Story = StoryObj<typeof Banner>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a `backgroundColor` and a button to ask people to do something, such as to sign up. */
+export const WithButton: Story = {
+  args: { backgroundColor: 'primary', sidebarWidth: 'lg' },
+  render: (args) => (
+    <Banner {...args}>
+      <BannerBody>
+        <BannerBodySidebar>
+          <H3>News from the country office</H3>
+        </BannerBodySidebar>
+        <BannerBodyContent>
+          <P>Get an email each month with stories, jobs and events.</P>
+          <Button asChild variant='link-reverse' padding='none' color='background'>
+            <a href='https://www.undp.org/'>Sign up</a>
+          </Button>
+        </BannerBodyContent>
+      </BannerBody>
+    </Banner>
+  ),
+};
+
+/** Use `bodyMaxWidth` so that the text lines up with the rest of the page on a wide screen, while the background still takes the full width. */
+export const LimitedWidth: Story = {
+  args: { backgroundColor: 'surface', bodyMaxWidth: 'xs', bodyGap: '3xl' },
+};

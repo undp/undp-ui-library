@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Arrow1, Arrow2, Download, ExternalLink } from '../icons/animated-icons';
 
 const buttonVariants = cva(
-  'cursor-pointer group/btn m-0! tracking-[0.48px] inline-flex items-center justify-center gap-2 uppercase whitespace-nowrap rounded font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 hover:[&_.button-arrow]:translate-x-[70%] group-hover:[&_.button-arrow]:translate-x-[70%] rtl:hover:[&_.button-arrow]:-translate-x-[70%] rtl:group-hover:[&_.button-arrow]:-translate-x-[70%] disabled:hover:[&_.button-arrow]:translate-x-0 disabled:group-hover:[&_.button-arrow]:translate-x-0',
+  'cursor-pointer group/btn m-0! tracking-[0.48px] inline-flex items-center justify-center gap-2 uppercase whitespace-nowrap rounded font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -16,6 +17,10 @@ const buttonVariants = cva(
         link: 'bg-transparent text-content-primary [&_.button-end-icon]:text-(--btn)',
         'link-reverse': 'bg-transparent text-content-reverse [&_.button-end-icon]:text-(--btn)',
       },
+      /**
+       * Colour of the background. In `outline` and `text` it is the colour of the text, and in the link variants of the icon after the text. The `icon` variant uses `surface-md` by default.
+       * @default primary
+       */
       color: {
         primary:
           '[--btn:var(--color-primary)] [--btn-hover:var(--color-primary-hover)] [--btn-ink:var(--color-content-reverse)]',
@@ -126,13 +131,21 @@ const buttonVariants = cva(
           '[--btn:var(--color-categorical-adult)] [--btn-hover:var(--color-categorical-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
         'older-adult':
           '[--btn:var(--color-categorical-older-adult)] [--btn-hover:var(--color-categorical-older-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
-      },
+      } satisfies Record<ColorName, string>,
+      /**
+       * Text size. The space around the text is set by `padding`.
+       * @default base
+       */
       size: {
         base: 'text-base leading-xs',
         xs: 'text-xs leading-xs',
         sm: 'text-sm leading-xs',
         xl: 'text-xl leading-xs',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -142,9 +155,13 @@ const buttonVariants = cva(
         '2xl': 'rounded-2xl',
         full: 'rounded-full',
       },
+      /**
+       * Space around the content. Use `none` to line up a `text` or `link` button with the text around it.
+       * @default base
+       */
       padding: {
-        base: 'py-4 px-6 data-[variant=icon]:py-6 data-[variant=icon-transparent-bg]:py-6',
-        sm: 'px-4 py-2 data-[variant=icon]:py-4 data-[variant=icon-transparent-bg]:py-4',
+        base: 'py-4 px-6 data-[variant=icon]:py-6',
+        sm: 'px-4 py-2 data-[variant=icon]:py-4',
         none: 'py-0 px-0',
       },
     },
@@ -157,6 +174,50 @@ const buttonVariants = cva(
     },
   },
 );
+
+type ButtonVariants = VariantProps<typeof buttonVariants>;
+
+type EndIcon = 'arrow' | 'arrow-2' | 'download' | 'external-link' | 'none';
+
+type ButtonIconProps =
+  | {
+      /**
+       * How much the button stands out. Use `primary` for the main action, `outline` for a less important one and `text` for the least important one. `link` and `link-reverse` are for links, on a light and on a dark background. `icon` is for a button with only an icon.
+       */
+      variant: 'icon';
+      /**
+       * Icon after the text. It tells people what happens when they click.
+       *
+       * - `arrow`: goes to another page or to the next step. `primary`, `link` and `link-reverse` show it by default.
+       * - `arrow-2`: the same, but the arrow gets a long line on hover. Use it for a link that needs more attention and has empty space after it. Only for `link` and `link-reverse`.
+       * - `download`: downloads a file.
+       * - `external-link`: opens another website.
+       * - `none`: does something on this page, such as saving, closing or deleting.
+       *
+       * The `icon` variant never shows an end icon.
+       */
+      endIcon?: 'none';
+    }
+  | { variant: 'link' | 'link-reverse'; endIcon?: EndIcon }
+  | { variant?: 'primary' | 'outline' | 'text' | null; endIcon?: Exclude<EndIcon, 'arrow-2'> };
+
+export type ButtonProps = React.ComponentProps<'button'> &
+  Omit<ButtonVariants, 'variant'> &
+  ButtonIconProps & {
+    /** Gives the look of the button to the element inside it, such as a link, instead of adding a `<button>`. */
+    asChild?: boolean;
+  };
+
+const hasDefaultArrow = (variant: ButtonVariants['variant']) =>
+  variant === 'primary' || variant === 'link' || variant === 'link-reverse';
+
+/**
+ * Starts an action, such as saving a form or opening a modal.
+ *
+ * To go to another page, use `asChild` with a link inside, so that it stays a real link. To choose one of a few options, use `SegmentedControl`.
+ *
+ * It doesn't submit a form unless you set `type='submit'`. A button with only an icon needs an `aria-label`.
+ */
 function Button({
   className,
   variant = 'primary',
@@ -166,25 +227,16 @@ function Button({
   rounded,
   padding,
   asChild = false,
+  type,
   children,
   ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    endIcon?: 'arrow' | 'download' | 'external-link' | 'arrow-2' | 'none';
-  }) {
+}: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button';
-  const icon = variant?.startsWith('icon')
-    ? 'none'
-    : (variant === 'primary' || variant?.startsWith('link')) && !endIcon
-      ? 'arrow'
-      : !variant?.startsWith('link') && endIcon === 'arrow-2'
-        ? 'arrow'
-        : !endIcon
-          ? 'none'
-          : endIcon;
+  const icon =
+    variant === 'icon' ? 'none' : (endIcon ?? (hasDefaultArrow(variant) ? 'arrow' : 'none'));
   return (
     <Comp
+      type={type ?? (asChild ? undefined : 'button')}
       data-slot='button'
       data-variant={variant}
       data-size={size}
@@ -194,37 +246,42 @@ function Button({
           size,
           rounded,
           padding,
-          color: variant?.startsWith('link')
-            ? color || 'primary'
-            : variant?.startsWith('icon')
-              ? color || 'surface-md'
-              : color,
+          color: color ?? (variant === 'icon' ? 'surface-md' : 'primary'),
         }),
         className,
       )}
       {...props}
     >
-      {children}
-      {icon === 'arrow' ? (
-        <div className='button-end-icon ml-1 h-6 w-3.25 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+      <Slot.Slottable>{children}</Slot.Slottable>
+      {icon === 'arrow' && (
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 w-3.25 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <Arrow1 />
         </div>
-      ) : null}
-      {icon === 'arrow-2' ? (
-        <div className='button-end-icon ml-1 h-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+      )}
+      {icon === 'arrow-2' && (
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <Arrow2 />
         </div>
-      ) : null}
-      {icon === 'download' ? (
-        <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0'>
+      )}
+      {icon === 'download' && (
+        <div aria-hidden='true' className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0'>
           <Download className='-mt-3' />
         </div>
-      ) : null}
-      {icon === 'external-link' ? (
-        <div className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'>
+      )}
+      {icon === 'external-link' && (
+        <div
+          aria-hidden='true'
+          className='button-end-icon ml-1 h-6 w-6 rtl:mr-1 rtl:ml-0 rtl:scale-x-[-1]'
+        >
           <ExternalLink className='-mt-4.5' />
         </div>
-      ) : null}
+      )}
     </Comp>
   );
 }

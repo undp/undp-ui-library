@@ -1,10 +1,18 @@
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Direction } from 'radix-ui';
 import * as React from 'react';
 import { useEffect, useState } from 'react';
 import { H2, P } from '@/components/ui/typography';
 import { cn } from '@/lib/utils';
 
+/**
+ * Introduces some highlights, such as projects or tools, with a text on one side and slides on the other.
+ *
+ * For a row of cards, use `Carousel`. For slides with a chart, use `VizCarousel`.
+ *
+ * Put a `FeatureShowcaseIntro` and a `FeatureShowcaseCard` in it. They are next to each other in a wide space, and under each other in a small one.
+ */
 const FeatureShowcase = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
@@ -14,7 +22,9 @@ const FeatureShowcase = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HT
     />
   ),
 );
+FeatureShowcase.displayName = 'FeatureShowcase';
 
+/** The text side, with a `FeatureShowcaseIntroTitle` and a `FeatureShowcaseIntroBody`. */
 const FeatureShowcaseIntro = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
@@ -30,6 +40,7 @@ const FeatureShowcaseIntro = React.forwardRef<HTMLDivElement, React.HTMLAttribut
 
 FeatureShowcaseIntro.displayName = 'FeatureShowcaseIntro';
 
+/** The title. It is an `h2` heading. */
 const FeatureShowcaseIntroTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
@@ -43,6 +54,7 @@ const FeatureShowcaseIntroTitle = React.forwardRef<
 
 FeatureShowcaseIntroTitle.displayName = 'FeatureShowcaseIntroTitle';
 
+/** A short text under the title. */
 const FeatureShowcaseIntroBody = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
@@ -56,20 +68,38 @@ const FeatureShowcaseIntroBody = React.forwardRef<
 
 FeatureShowcaseIntroBody.displayName = 'FeatureShowcaseIntroBody';
 
+/** The slides, with arrows and a tab for each section. It shows nothing without items. For right-to-left, it needs a `ConfigProvider` with `rtl` around it. */
 function FeatureShowcaseCard(props: {
+  /**
+   * The names of the sections above the text. Use `false` if there is only one section.
+   * @default true
+   */
   showTabs?: boolean;
+  /** Classes for the box around the slides. */
   className?: string;
+  /** The slides, in groups. The name of each `section` must be different. */
   sections: {
+    /** Name of the group, and the text of its tab. */
     section: string;
+    /** The slides of the group. */
     items: {
+      /** Address of the image at the top of the slide. */
       headerImage: string;
+      /** What the image shows, for screen readers. Leave it out if the image is only decoration. */
+      headerImageAlt?: string;
+      /**
+       * Colour of the line at the bottom of the slide, as a CSS value.
+       * @default var(--blue-600)
+       */
       stripColor?: string;
+      /** What is under the image, such as a title, a text and a link. */
       content: React.ReactNode;
     }[];
   }[];
 }) {
   const { showTabs = true, sections, className } = props;
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false });
+  const direction = Direction.useDirection();
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, direction });
   const goToPrev = () => emblaApi?.scrollPrev();
   const goToNext = () => emblaApi?.scrollNext();
   const items = sections.flatMap((group) =>
@@ -103,21 +133,25 @@ function FeatureShowcaseCard(props: {
       emblaApi.off('reInit', update);
     };
   }, [emblaApi]);
+
+  if (items.length === 0) return null;
+
   return (
     <div className={cn('flex @5xl:w-1/2 w-full flex-col gap-0', className)}>
       <div className='mx-auto w-full'>
         <div className='relative overflow-hidden' ref={emblaRef}>
           <div className='flex'>
-            {items.map((d) => (
+            {items.map((d, i) => (
               <div
                 className='min-w-0 flex-[0_0_100%] border-b-16'
                 key={`${d.section}_${d.index}`}
+                inert={i !== selectedIndex}
                 style={{ borderColor: d.stripColor || 'var(--blue-600)' }}
               >
                 <div className='flex h-full flex-col'>
                   <div className='h-[40vh] w-full overflow-hidden'>
                     <img
-                      alt='card header'
+                      alt={d.headerImageAlt ?? ''}
                       src={d.headerImage}
                       className='h-full w-full object-cover object-center'
                     />
@@ -139,7 +173,8 @@ function FeatureShowcaseCard(props: {
                   <button
                     type='button'
                     key={d.section}
-                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === d.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-base font-bold`}
+                    aria-pressed={items[selectedIndex].section === d.section}
+                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === d.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-bold text-base`}
                     onClick={() =>
                       emblaApi?.scrollTo(items.findIndex((el) => el.section === d.section))
                     }
@@ -163,7 +198,7 @@ function FeatureShowcaseCard(props: {
             <div className='flex gap-1'>
               <button
                 type='button'
-                aria-label='Go to next page'
+                aria-label='Go to previous page'
                 onClick={goToPrev}
                 disabled={!canPrev}
                 className='rounded-full bg-foreground-soft p-2 text-content-reverse disabled:bg-gray-400 rtl:scale-x-[-1]'

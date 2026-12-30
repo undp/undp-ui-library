@@ -33,7 +33,7 @@ const entries = {
   Drawer: path.resolve(import.meta.dirname, 'src/components/ui/drawer.tsx'),
   DropdownMenu: path.resolve(import.meta.dirname, 'src/components/ui/dropdown-menu.tsx'),
   DropdownSelect: path.resolve(import.meta.dirname, 'src/components/ui/select.tsx'),
-  ErrorState: path.resolve(import.meta.dirname, 'src/components/ui/errorState.tsx'),
+  ErrorState: path.resolve(import.meta.dirname, 'src/components/ui/error-state.tsx'),
   FeaturedCard: path.resolve(import.meta.dirname, 'src/components/ui/featured-card.tsx'),
   FeatureShowcase: path.resolve(import.meta.dirname, 'src/components/ui/feature-showcase.tsx'),
   FileUpload: path.resolve(import.meta.dirname, 'src/components/ui/file-upload.tsx'),
@@ -48,7 +48,7 @@ const entries = {
     import.meta.dirname,
     'src/components/ui/language-switcher/index.tsx',
   ),
-  LazyMount: path.resolve(import.meta.dirname, 'src/components/ui/lazyMount.tsx'),
+  LazyMount: path.resolve(import.meta.dirname, 'src/components/ui/lazy-mount.tsx'),
   List: path.resolve(import.meta.dirname, 'src/components/ui/list.tsx'),
   MarkdownRenderer: path.resolve(import.meta.dirname, 'src/components/ui/md-renderer.tsx'),
   Marker: path.resolve(import.meta.dirname, 'src/components/ui/marker.tsx'),
@@ -59,7 +59,7 @@ const entries = {
   PageHeader: path.resolve(import.meta.dirname, 'src/components/ui/page-header.tsx'),
   PageSection: path.resolve(import.meta.dirname, 'src/components/ui/page-section.tsx'),
   PageWideCard: path.resolve(import.meta.dirname, 'src/components/ui/card-page-wide.tsx'),
-  Pagination: path.resolve(import.meta.dirname, 'src/components/ui/Pagination/index.tsx'),
+  Pagination: path.resolve(import.meta.dirname, 'src/components/ui/pagination/index.tsx'),
   Popover: path.resolve(import.meta.dirname, 'src/components/ui/popover.tsx'),
   RadioGroup: path.resolve(import.meta.dirname, 'src/components/ui/radio-group.tsx'),
   ResourceCard: path.resolve(import.meta.dirname, 'src/components/ui/resource-card.tsx'),
@@ -110,7 +110,7 @@ export default defineConfig(() => {
       staticImport: true,
       insertTypesEntry: true,
       bundleTypes: true,
-      exclude: ['**/*.mdx', '**/*.test.tsx', 'stories'],
+      exclude: ['**/*.mdx', '**/*.test.tsx', '**/*.stories.*', 'src/test/**'],
     }),
   ];
   return {
@@ -129,7 +129,7 @@ export default defineConfig(() => {
       emptyOutDir: true,
       rollupOptions: {
         input: entries,
-        external: ['react', 'react-dom', 'react-markdown', 'react/jsx-runtime'],
+        external: ['react', 'react-dom', 'react/jsx-runtime'],
         output: {
           manualChunks: undefined,
           externalLiveBindings: false,
@@ -153,6 +153,9 @@ export default defineConfig(() => {
         optionsSuccessStatus: 204,
       },
     },
-    resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
+    resolve: {
+      alias: { '@': path.resolve(import.meta.dirname, './src') },
+      conditions: ['module', 'development|production'],
+    },
   };
 });

@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { useEffect, useEffectEvent, useState } from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const segmentedButtonVariants = cva('inline-flex rounded-base bg-surface', {
@@ -38,16 +39,28 @@ const segmentedButtonVariants = cva('inline-flex rounded-base bg-surface', {
 
 const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-not-allowed', {
   variants: {
+    /**
+     * Look of the control: `normal` has a dark border and fills the selected option with colour. `light` has a grey background and colours the text of the selected option.
+     * @default normal
+     */
     variant: {
       normal: '',
       light: '',
     },
+    /**
+     * Colour of the selected option.
+     * @default primary
+     */
     color: {
       primary: '',
       secondary: '',
       tertiary: '',
       quaternary: '',
       foreground: '',
+      error: '',
+      warning: '',
+      info: '',
+      success: '',
 
       red: '',
       orange: '',
@@ -87,7 +100,17 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       'young-adult': '',
       adult: '',
       'older-adult': '',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
+    /**
+     * How round the corners are.
+     * @default base
+     */
     rounded: {
       base: 'rounded-base',
       sm: 'rounded-sm',
@@ -109,6 +132,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       color: 'foreground',
       class: 'font-bold bg-foreground text-content-reverse',
     },
+    { variant: 'normal', color: 'error', class: 'bg-error text-content-reverse' },
+    { variant: 'normal', color: 'warning', class: 'bg-warning text-content-primary' },
+    { variant: 'normal', color: 'info', class: 'bg-info text-content-reverse' },
+    { variant: 'normal', color: 'success', class: 'bg-success text-content-reverse' },
 
     { variant: 'normal', color: 'red', class: 'bg-accent-red text-content-reverse' },
     { variant: 'normal', color: 'orange', class: 'bg-accent-orange text-content-reverse' },
@@ -170,6 +197,10 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       color: 'foreground',
       class: 'font-bold bg-background text-foreground',
     },
+    { variant: 'light', color: 'error', class: 'font-bold bg-background text-error' },
+    { variant: 'light', color: 'warning', class: 'font-bold bg-background text-warning' },
+    { variant: 'light', color: 'info', class: 'font-bold bg-background text-info' },
+    { variant: 'light', color: 'success', class: 'font-bold bg-background text-success' },
 
     { variant: 'light', color: 'red', class: 'font-bold bg-background text-accent-red' },
     { variant: 'light', color: 'orange', class: 'font-bold bg-background text-accent-orange' },
@@ -239,6 +270,10 @@ const buttonUnselectedVariants = cva(
         tertiary: '',
         quaternary: '',
         foreground: '',
+        error: '',
+        warning: '',
+        info: '',
+        success: '',
 
         red: '',
         orange: '',
@@ -278,7 +313,13 @@ const buttonUnselectedVariants = cva(
         'young-adult': '',
         adult: '',
         'older-adult': '',
-      },
+      } satisfies Record<
+        Exclude<
+          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          'surface' | 'background'
+        >,
+        string
+      >,
       rounded: {
         base: 'rounded-base',
         sm: 'rounded-sm',
@@ -300,6 +341,10 @@ const buttonUnselectedVariants = cva(
       { variant: 'normal', color: 'tertiary', class: 'hover:bg-tertiary-light' },
       { variant: 'normal', color: 'quaternary', class: 'hover:bg-quaternary-hover' },
       { variant: 'normal', color: 'foreground', class: 'hover:bg-surface-hover' },
+      { variant: 'normal', color: 'error', class: 'hover:bg-error-light' },
+      { variant: 'normal', color: 'warning', class: 'hover:bg-warning-light' },
+      { variant: 'normal', color: 'info', class: 'hover:bg-info-light' },
+      { variant: 'normal', color: 'success', class: 'hover:bg-success-light' },
 
       { variant: 'normal', color: 'red', class: 'hover:bg-accent-red-light' },
       { variant: 'normal', color: 'orange', class: 'hover:bg-accent-orange-light' },
@@ -376,6 +421,18 @@ const buttonUnselectedVariants = cva(
         variant: 'light',
         color: 'foreground',
         class: 'hover:text-foreground disabled:hover:text-inherit',
+      },
+      { variant: 'light', color: 'error', class: 'hover:text-error disabled:hover:text-inherit' },
+      {
+        variant: 'light',
+        color: 'warning',
+        class: 'hover:text-warning disabled:hover:text-inherit',
+      },
+      { variant: 'light', color: 'info', class: 'hover:text-info disabled:hover:text-inherit' },
+      {
+        variant: 'light',
+        color: 'success',
+        class: 'hover:text-success disabled:hover:text-inherit',
       },
 
       {
@@ -496,23 +553,46 @@ const buttonUnselectedVariants = cva(
   },
 );
 
+/**
+ * Shows a few short options next to each other, and lets people choose one. Use it to change a view or a filter right away.
+ *
+ * For options with longer text, or in a form, use `RadioGroup`. For more options, use `DropdownSelect`. To turn one thing on or off, use `Switch`. To move between parts of a page, use `Tabs`.
+ *
+ * Use `defaultValue` if the control can keep its own state, and `value` with `onValueChange` if you keep the state yourself. Without either, the first option is selected. Set an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about.
+ */
 function SegmentedControl(
   props: {
+    /** The options, in the order in which they are shown. `label` is what people see, `value` is what `onValueChange` gets, and `disabled` turns off one option. */
     options: {
       label: React.ReactNode;
       value: string;
       disabled?: boolean;
     }[];
+    /** Value of the option that is selected at the start, if the control can keep its own state. */
     defaultValue?: string;
+    /** Value of the option that is selected now. Use it with `onValueChange` if you keep the state yourself. */
     value?: string;
+    /** Runs with the value of the option that people click. */
     onValueChange?: (d: string) => void;
+    /** Classes for the element around the options. */
     className?: string;
+    /** Name of the control for screen readers, such as "View". */
+    'aria-label'?: string;
+    /** The `id` of the text on the page that names the control. Use it instead of `aria-label`. */
+    'aria-labelledby'?: string;
+    /**
+     * Space between the options and the edge of the control. It only changes the `light` variant.
+     * @default base
+     */
     size?: 'sm' | 'base';
+    /** Turns off all options. */
     disabled?: boolean;
-    buttonStyle?: {
+    /** Inline styles for the parts: `items` for every option and `active` for the selected one. */
+    styles?: {
       active?: React.CSSProperties;
       items?: React.CSSProperties;
     };
+    /** Classes for the parts: `control` for the element around the options, `items` for every option and `active` for the selected one. */
     classNames?: {
       control?: string;
       items?: string;
@@ -531,26 +611,32 @@ function SegmentedControl(
     value,
     disabled,
     rounded,
-    buttonStyle,
+    styles,
     classNames,
   } = props;
-  const [selected, setSelected] = useState(value || defaultValue || options[0].value);
+  const [selected, setSelected] = useState(value || defaultValue || options[0]?.value);
 
   const handleSelect = (value: string) => {
-    setSelected(value);
+    if (!props.value) setSelected(value);
     onValueChange?.(value);
   };
 
   const setSelectedEffect = useEffectEvent((value?: string) => {
-    setSelected(value || defaultValue || options[0].value);
+    setSelected(value || defaultValue || options[0]?.value);
   });
 
   useEffect(() => {
     setSelectedEffect(value);
   }, [value]);
 
+  const activeValue = value || selected || options[0]?.value;
+
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset would change the element
     <div
+      role='group'
+      aria-label={props['aria-label']}
+      aria-labelledby={props['aria-labelledby']}
       className={cn(
         segmentedButtonVariants({ size, variant, rounded }),
         className,
@@ -561,21 +647,22 @@ function SegmentedControl(
         <button
           disabled={disabled || option.disabled}
           type='button'
+          aria-pressed={activeValue === option.value}
           key={option.value}
           onClick={() => handleSelect(option.value)}
           className={cn(
             'rounded-sm px-4 py-2 text-sm transition-all duration-200',
-            selected === option.value
+            activeValue === option.value
               ? buttonSelectedVariants({ color, rounded, variant })
               : buttonUnselectedVariants({ color, rounded, variant }),
             classNames?.items,
-            selected === option.value && classNames?.active,
+            activeValue === option.value && classNames?.active,
           )}
           style={
-            buttonStyle?.items || (selected === option.value && buttonStyle?.active)
+            styles?.items || (activeValue === option.value && styles?.active)
               ? {
-                  ...(buttonStyle?.items || {}),
-                  ...(selected === option.value ? buttonStyle?.active : {}),
+                  ...(styles?.items || {}),
+                  ...(activeValue === option.value ? styles?.active : {}),
                 }
               : undefined
           }

@@ -1,9 +1,52 @@
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import * as React from 'react';
-import { type DayButton, DayPicker, getDefaultClassNames } from 'react-day-picker';
+import {
+  type CustomComponents,
+  type DayButton,
+  DayPicker,
+  getDefaultClassNames,
+} from 'react-day-picker';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+const ORDINAL_ENDING = /(\d)(st|nd|rd|th)\b/;
+
+function CalendarRoot({ rootRef, ...props }: React.ComponentProps<CustomComponents['Root']>) {
+  return <div data-slot='calendar' ref={rootRef} {...props} />;
+}
+
+function CalendarChevron({
+  className,
+  orientation,
+  ...props
+}: React.ComponentProps<CustomComponents['Chevron']>) {
+  const Icon =
+    orientation === 'left'
+      ? ChevronLeftIcon
+      : orientation === 'right'
+        ? ChevronRightIcon
+        : ChevronDownIcon;
+  return <Icon className={cn('size-6', className)} {...props} />;
+}
+
+function CalendarWeekNumber({
+  children,
+  ...props
+}: React.ComponentProps<CustomComponents['WeekNumber']>) {
+  return (
+    <td {...props}>
+      <div className='flex size-6 items-center justify-center text-center'>{children}</div>
+    </td>
+  );
+}
+
+/**
+ * Shows a month on the page, where people choose one day, several days or a range of days.
+ *
+ * For a field that opens a calendar, use `DatePicker` or `DateRangePicker`.
+ *
+ * Set `mode` to `single`, `multiple` or `range`. Without it, people can't choose a day. Then use `selected` with `onSelect`. It is built on react-day-picker and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
+ */
 function Calendar({
   className,
   classNames,
@@ -14,6 +57,7 @@ function Calendar({
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
+  /** Look of the buttons to the previous and the next month. It takes the variants of `Button`. */
   buttonVariant?: React.ComponentProps<typeof Button>['variant'];
 }) {
   const defaultClassNames = getDefaultClassNames();
@@ -59,10 +103,10 @@ function Calendar({
           defaultClassNames.dropdowns,
         ),
         dropdown_root: cn(
-          'border-input has-focus:border-stroke has-focus:ring-ring has-focus:ring-[1px] relative border',
+          'border-stroke has-focus:border-stroke has-focus:ring-ring has-focus:ring-[1px] relative border',
           defaultClassNames.dropdown_root,
         ),
-        dropdown: cn('bg-popover absolute inset-0 opacity-0', defaultClassNames.dropdown),
+        dropdown: cn('bg-surface absolute inset-0 opacity-0', defaultClassNames.dropdown),
         caption_label: cn(
           'select-none font-body font-normal',
           captionLayout === 'label'
@@ -102,28 +146,10 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        Root: ({ className, rootRef, ...props }) => {
-          return <div data-slot='calendar' ref={rootRef} className={cn(className)} {...props} />;
-        },
-        Chevron: ({ className, orientation, ...props }) => {
-          if (orientation === 'left') {
-            return <ChevronLeftIcon className={cn('size-6', className)} {...props} />;
-          }
-
-          if (orientation === 'right') {
-            return <ChevronRightIcon className={cn('size-6', className)} {...props} />;
-          }
-
-          return <ChevronDownIcon className={cn('size-6', className)} {...props} />;
-        },
+        Root: CalendarRoot,
+        Chevron: CalendarChevron,
         DayButton: CalendarDayButton,
-        WeekNumber: ({ children, ...props }) => {
-          return (
-            <td {...props}>
-              <div className='flex size-6 items-center justify-center text-center'>{children}</div>
-            </td>
-          );
-        },
+        WeekNumber: CalendarWeekNumber,
         ...components,
       }}
       {...props}
@@ -131,6 +157,7 @@ function Calendar({
   );
 }
 
+/** The button of one day. Use it in `components.DayButton` of a `Calendar` to add something to each day. */
 function CalendarDayButton({
   className,
   day,
@@ -165,6 +192,7 @@ function CalendarDayButton({
         className,
       )}
       {...props}
+      aria-label={props['aria-label']?.replace(ORDINAL_ENDING, '$1')}
       color={undefined}
     />
   );

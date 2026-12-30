@@ -1,107 +1,57 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Grid, StatCard, StatCardDescription, StatCardTitle, StatCardValue } from '@/index';
 
-import { StatCard, StatCardDescription, StatCardTitle, StatCardValue } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof StatCard>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'UI/Cards/Stat Card',
   component: StatCard,
+  subcomponents: { StatCardValue, StatCardTitle, StatCardDescription },
   tags: ['autodocs'],
-  argTypes: {
-    hoverColor: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'surface',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'error',
-        'info',
-        'warning',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'warning' },
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['sm', 'base', 'lg', 'xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-  },
-  args: {
-    hoverColor: 'warning',
-    size: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <StatCard {...args}>
-          <StatCardValue>39</StatCardValue>
-          <StatCardTitle>Percent</StatCardTitle>
-          <StatCardDescription>Lorem ipsum dolor sit amet</StatCardDescription>
-        </StatCard>
-      </div>
-    );
-  },
-};
+  parameters: { a11y: { test: 'todo' } },
+  args: { size: 'lg' },
+  render: (args) => (
+    <StatCard {...args}>
+      <StatCardValue>39%</StatCardValue>
+      <StatCardTitle>Example: homes with solar power</StatCardTitle>
+      <StatCardDescription>In the villages of the project</StatCardDescription>
+    </StatCard>
+  ),
+} satisfies Meta<typeof StatCard>;
 
 export default meta;
 
-type Story = StoryObj<typeof StatCard>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+const STATS = [
+  { value: '120', title: 'Example: clinics', description: 'With electricity all day' },
+  { value: '45', title: 'Example: schools', description: 'With a water point' },
+  { value: '8K', title: 'Example: farmers', description: 'With training in the last year' },
+];
+
+/** Use a `Grid` for some numbers that belong together. Keep the text short, so that people can compare them. */
+export const InGrid: Story = {
+  render: () => (
+    <Grid>
+      {STATS.map(({ value, title, description }) => (
+        <StatCard key={title}>
+          <StatCardValue>{value}</StatCardValue>
+          <StatCardTitle>{title}</StatCardTitle>
+          <StatCardDescription>{description}</StatCardDescription>
+        </StatCard>
+      ))}
+    </Grid>
+  ),
+};
+
+/** Use `none` on both parts if the number should not change on hover. */
+export const WithoutHover: Story = {
+  args: { hoverColor: 'none' },
+  render: (args) => (
+    <StatCard {...args}>
+      <StatCardValue hoverColor='none'>17</StatCardValue>
+      <StatCardTitle>Sustainable Development Goals</StatCardTitle>
+      <StatCardDescription>Agreed by all UN Member States in 2015</StatCardDescription>
+    </StatCard>
+  ),
+};

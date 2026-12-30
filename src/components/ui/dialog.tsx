@@ -24,19 +24,20 @@ const DialogOverlay = React.forwardRef<
     )}
   />
 ));
-DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
+DialogOverlay.displayName = 'DialogOverlay';
 
 const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
-    onOpenChange?: (open: boolean) => void;
     inPortal?: boolean;
-    overlayClassName?: string;
+    classNames?: {
+      overlay?: string;
+    };
   }
->(({ className, children, onOpenChange, inPortal = false, overlayClassName, ...props }, ref) => {
+>(({ className, children, inPortal = false, classNames, ...props }, ref) => {
   const content = (
     <>
-      <DialogOverlay onClick={() => onOpenChange?.(false)} className={overlayClassName} />
+      <DialogOverlay className={classNames?.overlay} />
       <DialogPrimitive.Content
         {...props}
         ref={ref}
@@ -54,7 +55,7 @@ const DialogContent = React.forwardRef<
   }
   return content;
 });
-DialogContent.displayName = DialogPrimitive.Content.displayName;
+DialogContent.displayName = 'DialogContent';
 
 function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
@@ -79,13 +80,10 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     {...props}
     ref={ref}
-    className={cn(
-      'mb-0 p-0 font-normal text-content-primary text-h4-xs md:text-h4-sm lg:text-h4',
-      className,
-    )}
+    className={cn('mb-0 p-0 font-normal text-content-primary text-h4-responsive', className)}
   />
 ));
-DialogTitle.displayName = DialogPrimitive.Title.displayName;
+DialogTitle.displayName = 'DialogTitle';
 
 const DialogDescription = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Description>,
@@ -97,7 +95,7 @@ const DialogDescription = React.forwardRef<
     className={cn('m-0 text-content-secondary text-sm', className)}
   />
 ));
-DialogDescription.displayName = DialogPrimitive.Description.displayName;
+DialogDescription.displayName = 'DialogDescription';
 
 export {
   Dialog,

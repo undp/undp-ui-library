@@ -1,117 +1,56 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-
 import { Badge } from '@/index';
-import '../../index.css';
+import { colorGroups } from '@/lib/colors';
 
-const meta: Meta<typeof Badge> = {
+const COLORS = Object.values(colorGroups).flat();
+
+const meta = {
   title: 'Components/Badge',
   component: Badge,
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: { type: 'inline-radio' },
-      options: ['primary', 'outline'],
-      defaultValue: { summary: 'primary' },
-    },
     color: {
-      control: { type: 'select' },
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'warning',
-        'success',
-        'error',
-        'info',
-
-        'background',
-        'surface',
-        'surface-2xs',
-        'surface-xs',
-        'surface-sm',
-        'surface-md',
-        'surface-lg',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'surface-4xl',
-        'foreground',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-        'outline',
-      ],
-      defaultValue: { summary: 'surface' },
-    },
-    size: {
-      control: { type: 'select' },
-      type: 'string',
-      options: ['base', 'xs', 'sm', 'lg', 'xl'],
-      defaultValue: { summary: 'base' },
-    },
-    rounded: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'full' },
+      control: 'select',
+      options: COLORS,
+      description:
+        'Colour of the background, or of the border and the text with `outline`, such as `primary` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
   },
-  args: {
-    variant: 'primary',
-    size: 'base',
-    rounded: 'full',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Badge {...args}>Badge</Badge>
-      </div>
-    );
-  },
-};
+  args: { children: 'Climate' },
+} satisfies Meta<typeof Badge>;
+
 export default meta;
 
-type Story = StoryObj<typeof Badge>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use the status colours for the state of an item, and the same colour for the same state on every page. */
+export const Status: Story = {
+  render: () => (
+    <div className='flex flex-wrap gap-2'>
+      <Badge color='success'>Finished</Badge>
+      <Badge color='info'>In progress</Badge>
+      <Badge color='warning'>Delayed</Badge>
+      <Badge color='error'>Stopped</Badge>
+    </div>
+  ),
+};
+
+/** Use `outline` for labels that are less important, such as the topics of a story. */
+export const Outline: Story = {
+  render: () => (
+    <div className='flex flex-wrap gap-2'>
+      <Badge variant='outline' color='foreground' size='sm'>
+        Energy
+      </Badge>
+      <Badge variant='outline' color='foreground' size='sm'>
+        Health
+      </Badge>
+    </div>
+  ),
+};

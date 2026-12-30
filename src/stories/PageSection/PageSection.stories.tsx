@@ -1,63 +1,60 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Card, CardDescription, CardHeader, CardTitle, Grid, H2, P, PageSection } from '@/index';
 
-import { H4, P, PageSection } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof PageSection>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof PageSection> = {
   title: 'Components/Page Section',
   component: PageSection,
   tags: ['autodocs'],
-  argTypes: {
-    backgroundColor: {
-      control: { type: 'select' },
-      options: [
-        'transparent',
-        'background',
-        'background-soft',
-        'foreground',
-        'foreground-soft',
-        'surface',
-        'surface-2xs',
-        'surface-xs',
-        'surface-sm',
-        'surface-md',
-        'surface-lg',
-        'surface-xl',
-        'surface-2xl',
-        'surface-3xl',
-        'surface-4xl',
-      ],
-      defaultValue: { summary: 'background' },
-    },
-  },
-  args: {
-    backgroundColor: 'background',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <PageSection {...args}>
-          <H4>Heading</H4>
-          <P>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis
-            facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
-            inceptos himenaeos.
-          </P>
-        </PageSection>
-      </div>
-    );
-  },
+  render: (args) => (
+    <PageSection {...args}>
+      <H2>Our approach</H2>
+      <P marginBottom='none'>
+        We work with governments, businesses and communities to find solutions that last.
+      </P>
+    </PageSection>
+  ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof PageSection>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+const TOPICS = [
+  { title: 'Climate', description: 'Plans for hotter summers and stronger storms.' },
+  { title: 'Energy', description: 'Solar power for clinics, schools and homes.' },
+  { title: 'Governance', description: 'Support for fair and open elections.' },
+];
+
+/** Use a different `backgroundColor` for every second section, so that people see where a new part starts. */
+export const MoreSections: Story = {
+  render: () => (
+    <>
+      <PageSection>
+        <H2>Our approach</H2>
+        <P marginBottom='none'>
+          We work with governments, businesses and communities to find solutions that last.
+        </P>
+      </PageSection>
+      <PageSection backgroundColor='surface'>
+        <H2>Topics</H2>
+        <Grid>
+          {TOPICS.map(({ title, description }) => (
+            <Card key={title} hoverColor={false}>
+              <CardHeader>
+                <CardTitle>{title}</CardTitle>
+                <CardDescription>{description}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </Grid>
+      </PageSection>
+    </>
+  ),
+};
+
+/** Use `classNames.container` to make the content narrower, such as for a page with a lot of text. */
+export const NarrowContent: Story = {
+  args: { backgroundColor: 'surface', classNames: { container: 'max-w-3xl' } },
+};

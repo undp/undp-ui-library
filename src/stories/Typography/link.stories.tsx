@@ -1,33 +1,42 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { A, P } from '@/index';
 
-import { A } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof A>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Hyperlink',
   component: A,
   tags: ['autodocs'],
-  argTypes: { className: { control: { type: 'text' } } },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <A {...args}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis
-        facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos
-        himenaeos.
+  args: { href: 'https://www.undp.org/', children: 'Read more about our work' },
+} satisfies Meta<typeof A>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+/** Use it for a link in a text. Write what people find there, and not "click here". */
+export const InAText: Story = {
+  render: (args) => (
+    <P>
+      Do you want to know what we do in your country? <A {...args}>Find your country office</A>, or
+      write to us.
+    </P>
+  ),
+};
+
+/** Use another `variant` if the red line looks like an error, or is hard to see on the background. */
+export const LineColors: Story = {
+  render: (args) => (
+    <div className='flex flex-wrap gap-6'>
+      <A {...args} variant='primary'>
+        Our work
+      </A>
+      <A {...args} variant='secondary'>
+        Our stories
+      </A>
+      <A {...args} variant='foreground'>
+        Our data
       </A>
     </div>
   ),
 };
-
-export default meta;
-
-type Story = StoryObj<typeof A>;
-
-export const Default: Story = {};

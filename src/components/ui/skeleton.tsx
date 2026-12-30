@@ -1,10 +1,15 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const skeletonVariants = cva(
   'h-full w-full animate-pulse [animation-duration:1s] motion-reduce:animate-none',
   {
     variants: {
+      /**
+       * Colour of the block.
+       * @default surface
+       */
       backgroundColor: {
         background: 'bg-background',
         'background-soft': 'bg-background-soft',
@@ -20,7 +25,10 @@ const skeletonVariants = cva(
         'surface-4xl': 'bg-surface-4xl',
         'foreground-soft': 'bg-foreground-soft',
         foreground: 'bg-foreground',
-      },
+      } satisfies Record<
+        'background-soft' | 'foreground-soft' | ColorName<'surfaceShades' | 'surface'>,
+        string
+      >,
     },
     defaultVariants: {
       backgroundColor: 'surface',
@@ -28,6 +36,13 @@ const skeletonVariants = cva(
   },
 );
 
+/**
+ * A grey block that shows where content appears when it is loaded.
+ *
+ * For a turning circle with a text, use `Spinner`. For content that starts to load when people scroll to it, use `LazyMount`.
+ *
+ * It is as large as its parent. Give it a size with a class, such as `h-6 w-40`. Screen readers don't read it, so tell them in another way that the content is loading.
+ */
 function Skeleton({
   backgroundColor = 'surface',
   className,

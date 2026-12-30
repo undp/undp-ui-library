@@ -2,8 +2,15 @@ import { type ClassValue, clsx } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
 const twMerge = extendTailwindMerge({
+  override: {
+    conflictingClassGroups: {
+      'font-size': [],
+    },
+  },
   extend: {
     theme: {
+      radius: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
+      shadow: ['header'],
       color: [
         'foreground',
         'background',
@@ -205,24 +212,31 @@ const twMerge = extendTailwindMerge({
         'text-h1',
         'text-h1-sm',
         'text-h1-xs',
+        'text-h1-responsive',
         'text-h2',
         'text-h2-sm',
         'text-h2-xs',
+        'text-h2-responsive',
         'text-h3',
         'text-h3-sm',
         'text-h3-xs',
+        'text-h3-responsive',
         'text-h4',
         'text-h4-sm',
         'text-h4-xs',
+        'text-h4-responsive',
         'text-h5',
         'text-h5-sm',
         'text-h5-xs',
+        'text-h5-responsive',
         'text-h6',
         'text-h6-sm',
         'text-h6-xs',
+        'text-h6-responsive',
         'text-p',
         'text-p-sm',
         'text-p-xs',
+        'text-p-responsive',
         'text-2xl',
         'text-xl',
         'text-lg',
@@ -231,24 +245,12 @@ const twMerge = extendTailwindMerge({
         'text-xs',
         'text-2xs',
       ],
-      rounded: [
-        'rounded',
-        'rounded-base',
-        'rounded-sm',
-        'rounded-md',
-        'rounded-lg',
-        'rounded-xl',
-        'rounded-2xl',
-      ],
+      mb: ['mb-responsive'],
+      opacity: ['opacity-disabled', 'opacity-frosted'],
     },
   },
 });
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
-}
-
-export function generateRandomId() {
-  const id = Math.random().toString(36).substring(2, 10); // Base 36, first 8 characters
-  return id;
 }

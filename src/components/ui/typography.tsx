@@ -3,16 +3,24 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const paragraphVariant = cva('mt-0 ml-0 mr-0', {
+const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
   variants: {
+    /**
+     * Text size. Only `base-responsive` changes with the screen: it gets smaller on smaller screens.
+     * @default base-responsive
+     */
     size: {
       xs: 'text-xs',
       sm: 'text-sm',
       base: 'text-p-sm',
-      'base-responsive': 'text-p-xs md:text-p-sm lg:text-p',
+      'base-responsive': 'text-p-responsive',
       lg: 'text-lg',
       xl: 'text-xl',
     },
+    /**
+     * Space between the lines.
+     * @default base
+     */
     leading: {
       none: 'leading-none',
       xs: 'leading-xs',
@@ -22,6 +30,10 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0', {
       xl: 'leading-xl',
       '2xl': 'leading-2xl',
     },
+    /**
+     * How bold the text is.
+     * @default normal
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -30,12 +42,20 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0', {
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * A line under or through the text, or italic text.
+     * @default normal
+     */
     decoration: {
-      normal: 'normal',
+      normal: '',
       italic: 'italic',
       underline: 'underline',
       'line-through': 'line-through',
     },
+    /**
+     * Space under the paragraph.
+     * @default base
+     */
     marginBottom: {
       none: 'mb-0',
       '3xs': 'mb-1',
@@ -46,9 +66,13 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0', {
       lg: 'mb-6',
       xl: 'mb-7',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
@@ -58,10 +82,15 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0', {
     weight: 'normal',
     decoration: 'normal',
     marginBottom: 'base',
-    alignment: 'left',
+    alignment: 'start',
   },
 });
 
+/**
+ * A paragraph of text.
+ *
+ * For the name of a form field, use `Label`. For a list, use `Ul` or `Ol`.
+ */
 const P = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement> & VariantProps<typeof paragraphVariant>
@@ -84,19 +113,28 @@ const P = React.forwardRef<
     );
   },
 );
+P.displayName = 'P';
 
-const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 uppercase font-heading tracking-[0.06rem]', {
+const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-[0.06rem]', {
   variants: {
+    /**
+     * Space under the heading. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
+    /**
+     * How bold the text is.
+     * @default bold
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -105,13 +143,21 @@ const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 uppercase font-heading tracking-
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * Text size. `sm` is as large as an `H2`.
+     * @default base
+     */
     size: {
-      base: 'text-h1-xs md:text-h1-sm lg:text-h1',
-      sm: 'text-h2-xs md:text-h2-sm lg:text-h2',
+      base: 'text-h1-responsive',
+      sm: 'text-h2-responsive',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
@@ -119,10 +165,15 @@ const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 uppercase font-heading tracking-
     marginBottom: 'base-responsive',
     size: 'base',
     weight: 'bold',
-    alignment: 'left',
+    alignment: 'start',
   },
 });
 
+/**
+ * The title of the page, in capital letters. Use it once on a page.
+ *
+ * For the titles of the sections, use `H2` and the smaller headings.
+ */
 const H1 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading1Variant>
@@ -135,29 +186,50 @@ const H1 = React.forwardRef<
     {children}
   </h1>
 ));
+H1.displayName = 'H1';
+
+const metricHover =
+  'hover:text-(--hover-color) group-hover:text-(--hover-color) group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px]';
 
 const metricVariant = cva(
-  'mt-0 mr-0 ml-0 p-0 text-left tracking-[0.05rem] font-bold font-heading text-shadow-none text-transparent [-webkit-text-stroke:2px_var(--outline-color)] hover:text-(--hover-color) group-hover:text-(--hover-color) rtl:text-right group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px] transition-all duration-100',
+  'mt-0 mr-0 ml-0 p-0 text-start tracking-[0.05rem] font-bold font-heading text-shadow-none text-transparent [-webkit-text-stroke:2px_var(--outline-color)] transition-all duration-100',
   {
     variants: {
+      /**
+       * Colour of the outline. Use `reverse` on a dark background.
+       * @default default
+       */
       color: {
         default: '[--outline-color:var(--content-primary)]',
         reverse: '[--outline-color:var(--content-reverse)]',
       },
+      /**
+       * Colour that fills the number on hover. Use `none` to turn the hover effect off.
+       * @default default
+       */
       hoverColor: {
-        default: '[--hover-color:var(--content-primary)]',
-        reverse: '[--hover-color:var(--content-reverse)]',
+        default: `[--hover-color:var(--content-primary)] ${metricHover}`,
+        reverse: `[--hover-color:var(--content-reverse)] ${metricHover}`,
+        none: '',
       },
+      /**
+       * Text size. `base` is as large as an `H2`, and `sm` as an `H3`.
+       * @default base
+       */
       size: {
-        base: 'text-h2-xs md:text-h2-sm lg:text-h2',
-        sm: 'text-h3-xs md:text-h3-sm lg:text-h3',
+        base: 'text-h2-responsive',
+        sm: 'text-h3-responsive',
       },
+      /**
+       * Space under the number. `base-responsive` gets smaller on smaller screens.
+       * @default base-responsive
+       */
       marginBottom: {
         none: 'mb-0',
         '2xs': 'mb-1',
         xs: 'mb-2',
         sm: 'mb-3',
-        'base-responsive': 'mb-3 md:mb-4',
+        'base-responsive': 'mb-responsive',
         base: 'mb-4',
         lg: 'mb-5',
         xl: 'mb-6',
@@ -172,6 +244,13 @@ const metricVariant = cva(
   },
 );
 
+/**
+ * A large number, as an outline that gets a colour on hover.
+ *
+ * For a number with a title and a text, use `StatCard`, or `StatsPanel` for some numbers in a row.
+ *
+ * It is an `h2` heading, so screen readers list it with the titles of the page.
+ */
 const Metric = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof metricVariant>
@@ -188,19 +267,28 @@ const Metric = React.forwardRef<
     {children}
   </h2>
 ));
+Metric.displayName = 'Metric';
 
-const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-sm lg:text-h2', {
+const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
   variants: {
+    /**
+     * Space under the heading. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
+    /**
+     * How bold the text is.
+     * @default bold
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -209,15 +297,28 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-xs md:text-h2-
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'bold', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'bold',
+    alignment: 'start',
+  },
 });
 
+/**
+ * The title of a section of the page.
+ *
+ * For the title of the page, use `H1`. For a part of this section, use `H3`. Choose a heading for its level and not for its size: screen readers use the levels to move through the page.
+ */
 const H2 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading2Variant>
@@ -230,19 +331,28 @@ const H2 = React.forwardRef<
     {children}
   </h2>
 ));
+H2.displayName = 'H2';
 
-const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-xs md:text-h3-sm lg:text-h3', {
+const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
   variants: {
+    /**
+     * Space under the heading. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
+    /**
+     * How bold the text is.
+     * @default semibold
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -251,15 +361,28 @@ const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-xs md:text-h3-
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'semibold', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'semibold',
+    alignment: 'start',
+  },
 });
 
+/**
+ * The title of a part of a section that has an `H2`.
+ *
+ * Choose a heading for its level and not for its size: screen readers use the levels to move through the page.
+ */
 const H3 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading3Variant>
@@ -272,19 +395,28 @@ const H3 = React.forwardRef<
     {children}
   </h3>
 ));
+H3.displayName = 'H3';
 
-const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-xs md:text-h4-sm lg:text-h4', {
+const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
   variants: {
+    /**
+     * Space under the heading. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
+    /**
+     * How bold the text is.
+     * @default normal
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -293,14 +425,27 @@ const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-xs md:text-h4-
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
-  defaultVariants: { marginBottom: 'base-responsive', weight: 'normal', alignment: 'left' },
+  defaultVariants: {
+    marginBottom: 'base-responsive',
+    weight: 'normal',
+    alignment: 'start',
+  },
 });
+/**
+ * The title of a part under an `H3`.
+ *
+ * Choose a heading for its level and not for its size: screen readers use the levels to move through the page.
+ */
 const H4 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading4Variant>
@@ -313,23 +458,28 @@ const H4 = React.forwardRef<
     {children}
   </h4>
 ));
+H4.displayName = 'H4';
 
-const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body', {
+const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
   variants: {
+    /**
+     * Space under the heading. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
-    size: {
-      'base-responsive': 'text-h5-xs md:text-h5-sm lg:text-h5',
-      base: 'text-h5-xs',
-    },
+    /**
+     * How bold the text is.
+     * @default normal
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -338,47 +488,64 @@ const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body', {
       bold: 'font-bold',
       extrabold: 'font-extrabold',
     },
+    /**
+     * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+     * @default start
+     */
     alignment: {
-      left: 'text-left',
-      right: 'text-right',
+      start: 'text-start',
+      end: 'text-end',
       center: 'text-center',
     },
   },
   defaultVariants: {
     marginBottom: 'base-responsive',
     weight: 'normal',
-    alignment: 'left',
-    size: 'base-responsive',
+    alignment: 'start',
   },
 });
 
+/**
+ * The title of a part under an `H4`.
+ *
+ * Choose a heading for its level and not for its size: screen readers use the levels to move through the page.
+ */
 const H5 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading5Variant>
->(({ children, className, marginBottom, weight, size, alignment, ...props }, ref) => (
+>(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h5
     ref={ref}
     {...props}
-    className={cn(heading5Variant({ marginBottom, weight, alignment, size }), className)}
+    className={cn(heading5Variant({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h5>
 ));
+H5.displayName = 'H5';
 
 const heading6Variant = cva(
-  'mt-0 ml-0 mr-0 p-0 font-body text-h6-xs md:text-h6-sm lg:text-h6 uppercase tracking-[0.48px]',
+  'mt-0 ml-0 mr-0 p-0 font-body text-h6-responsive uppercase tracking-[0.48px]',
   {
     variants: {
+      /**
+       * Space under the heading. `base-responsive` gets smaller on smaller screens.
+       * @default base-responsive
+       */
       marginBottom: {
         none: 'mb-0',
         '2xs': 'mb-1',
         xs: 'mb-2',
         sm: 'mb-3',
-        'base-responsive': 'mb-3 md:mb-4',
+        'base-responsive': 'mb-responsive',
         base: 'mb-4',
         lg: 'mb-5',
         xl: 'mb-6',
       },
+      /**
+       * How bold the text is.
+       * @default bold
+       */
       weight: {
         light: 'font-light',
         normal: 'font-normal',
@@ -387,16 +554,29 @@ const heading6Variant = cva(
         bold: 'font-bold',
         extrabold: 'font-extrabold',
       },
+      /**
+       * Side of the text. `start` is the left, or the right on a right-to-left page. `end` is the other side.
+       * @default start
+       */
       alignment: {
-        left: 'text-left',
-        right: 'text-right',
+        start: 'text-start',
+        end: 'text-end',
         center: 'text-center',
       },
     },
-    defaultVariants: { marginBottom: 'base-responsive', weight: 'bold', alignment: 'left' },
+    defaultVariants: {
+      marginBottom: 'base-responsive',
+      weight: 'bold',
+      alignment: 'start',
+    },
   },
 );
 
+/**
+ * The title of a part under an `H5`, in small capital letters.
+ *
+ * Choose a heading for its level and not for its size: screen readers use the levels to move through the page.
+ */
 const H6 = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading6Variant>
@@ -409,19 +589,28 @@ const H6 = React.forwardRef<
     {children}
   </h6>
 ));
+H6.displayName = 'H6';
 
-const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-xs md:text-h5-sm lg:text-h5', {
+const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive', {
   variants: {
+    /**
+     * Space under the text. `base-responsive` gets smaller on smaller screens.
+     * @default base-responsive
+     */
     marginBottom: {
       none: 'mb-0',
       '2xs': 'mb-1',
       xs: 'mb-2',
       sm: 'mb-3',
-      'base-responsive': 'mb-3 md:mb-4',
+      'base-responsive': 'mb-responsive',
       base: 'mb-4',
       lg: 'mb-5',
       xl: 'mb-6',
     },
+    /**
+     * How bold the text is.
+     * @default normal
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -433,6 +622,11 @@ const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-xs md:text-h
   },
   defaultVariants: { marginBottom: 'base-responsive', weight: 'normal' },
 });
+/**
+ * The source of a quote or a fact, such as the name of a report. It is on its own line.
+ *
+ * For the quote itself, use `Blockquote`.
+ */
 const Cite = React.forwardRef<
   HTMLElement,
   React.HTMLAttributes<HTMLElement> & VariantProps<typeof citeVariant>
@@ -441,11 +635,16 @@ const Cite = React.forwardRef<
     {children}
   </cite>
 ));
+Cite.displayName = 'Cite';
 
 const codeVariant = cva(
-  'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-xs md:text-p-sm lg:text-p',
+  'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-responsive',
   {
     variants: {
+      /**
+       * How bold the text is.
+       * @default normal
+       */
       weight: {
         light: 'font-light',
         normal: 'font-normal',
@@ -460,17 +659,24 @@ const codeVariant = cva(
     },
   },
 );
+
+/** Code, a file name or a value that people type, on a grey background. You can use it in a sentence. */
 const Code = React.forwardRef<
   HTMLElement,
-  React.HTMLAttributes<HTMLElement> & VariantProps<typeof citeVariant>
->(({ children, className, marginBottom, weight, ...props }, ref) => (
+  React.HTMLAttributes<HTMLElement> & VariantProps<typeof codeVariant>
+>(({ children, className, weight, ...props }, ref) => (
   <code ref={ref} {...props} className={cn(codeVariant({ weight }), className)}>
     {children}
   </code>
 ));
+Code.displayName = 'Code';
 
-const blockquoteVariant = cva('m-0 font-body text-h4-xs md:text-h4-sm lg:text-h4', {
+const blockquoteVariant = cva('m-0 font-body text-h4-responsive', {
   variants: {
+    /**
+     * How bold the text is.
+     * @default semibold
+     */
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -485,6 +691,11 @@ const blockquoteVariant = cva('m-0 font-body text-h4-xs md:text-h4-sm lg:text-h4
   },
 });
 
+/**
+ * A longer quote, in large text. It adds no quotation marks.
+ *
+ * For the source of the quote, use `Cite`.
+ */
 const Blockquote = React.forwardRef<
   HTMLQuoteElement,
   React.QuoteHTMLAttributes<HTMLQuoteElement> & VariantProps<typeof blockquoteVariant>
@@ -493,11 +704,16 @@ const Blockquote = React.forwardRef<
     {children}
   </blockquote>
 ));
+Blockquote.displayName = 'Blockquote';
 
 const linkVariant = cva(
-  'undp-link light font-inherit text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
+  'undp-link text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
   {
     variants: {
+      /**
+       * Colour of the line under the text.
+       * @default primary
+       */
       variant: {
         primary: 'bg-double-primary',
         secondary: 'bg-double-secondary',
@@ -510,6 +726,10 @@ const linkVariant = cva(
         info: 'bg-double-info',
         error: 'bg-double-error',
       },
+      /**
+       * How bold the text is.
+       * @default normal
+       */
       weight: {
         light: 'font-light',
         normal: 'font-normal',
@@ -525,6 +745,11 @@ const linkVariant = cva(
     },
   },
 );
+/**
+ * A link in a text. The line under it moves on hover.
+ *
+ * For a link that looks like a button, use `Button` with `asChild`.
+ */
 const A = React.forwardRef<
   HTMLAnchorElement,
   React.AnchorHTMLAttributes<HTMLAnchorElement> & VariantProps<typeof linkVariant>
@@ -533,5 +758,6 @@ const A = React.forwardRef<
     {children}
   </a>
 ));
+A.displayName = 'A';
 
 export { A, Blockquote, Cite, Code, H1, H2, H3, H4, H5, H6, Metric, P };

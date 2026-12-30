@@ -1,56 +1,42 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { P, SDGIcons } from '@/index';
 
-import { SDGIcons } from '@/index';
+const GOALS = [
+  { sdg: 3, name: 'Good health and well-being' },
+  { sdg: 7, name: 'Affordable and clean energy' },
+  { sdg: 13, name: 'Climate action' },
+] as const;
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof SDGIcons>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof SDGIcons> = {
   title: 'Icons/SDGs',
   component: SDGIcons,
   tags: ['autodocs'],
-  argTypes: {
-    sdg: {
-      control: { type: 'select' },
-      options: [
-        '1',
-        '2',
-        '3',
-        '4',
-        '5',
-        '6',
-        '7',
-        '8',
-        '9',
-        '10',
-        '11',
-        '12',
-        '13',
-        '14',
-        '15',
-        '16',
-        '17',
-      ],
-    },
-    size: {
-      control: { type: 'number' },
-      defaultValue: { summary: 100 },
-    },
-    background: {
-      control: { type: 'boolean' },
-      defaultValue: { summary: true },
-    },
-  },
-  args: {
-    sdg: '1',
-    size: 100,
-    background: true,
-  },
-  render: ({ ...args }) => <SDGIcons {...args} />,
+  args: { sdg: 1, size: 100, background: true },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof SDGIcons>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `background={false}` for a small or quiet icon, such as one next to a text. */
+export const WithoutBackground: Story = {
+  args: { sdg: 13, background: false },
+};
+
+/** Write the name of each goal under its icon, because the icon only gives screen readers the number. */
+export const GoalsOfAProject: Story = {
+  render: (args) => (
+    <ul className='m-0 flex list-none flex-wrap gap-6 p-0'>
+      {GOALS.map(({ sdg, name }) => (
+        <li key={sdg} className='flex w-28 flex-col gap-2'>
+          <SDGIcons {...args} sdg={sdg} size={112} />
+          <P size='sm' marginBottom='none'>
+            {name}
+          </P>
+        </li>
+      ))}
+    </ul>
+  ),
+};

@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 type ContainerSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | 'full';
@@ -70,6 +71,10 @@ const containerWidth2xlMap: Record<ContainerSize, string> = {
 
 const containerVariants = cva('box-border', {
   variants: {
+    /**
+     * Background of the box. It also sets a text colour.
+     * @default transparent
+     */
     backgroundColor: {
       transparent: 'bg-transparent text-content-primary',
       background: 'bg-background text-content-primary',
@@ -120,6 +125,11 @@ const containerVariants = cva('box-border', {
       female: 'bg-categorical-female text-content-reverse',
       urban: 'bg-categorical-urban text-content-reverse',
       rural: 'bg-categorical-rural text-content-reverse',
+      child: 'bg-categorical-child text-content-reverse',
+      adolescent: 'bg-categorical-adolescent text-content-reverse',
+      'young-adult': 'bg-categorical-young-adult text-content-reverse',
+      adult: 'bg-categorical-adult text-content-reverse',
+      'older-adult': 'bg-categorical-older-adult text-content-reverse',
 
       red: 'bg-accent-red text-content-reverse',
       orange: 'bg-accent-orange text-content-reverse',
@@ -131,11 +141,19 @@ const containerVariants = cva('box-border', {
       blue: 'bg-accent-blue text-content-reverse',
       violet: 'bg-accent-violet text-content-reverse',
       pink: 'bg-accent-pink text-content-reverse',
-    },
+    } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
+    /**
+     * `flex` puts the content next to each other, and on a new line if there is no space. With `default`, it is under each other.
+     * @default default
+     */
     layout: {
       flex: 'flex flex-row items-stretch flex-wrap',
       default: '',
     },
+    /**
+     * Space between the edge and the content.
+     * @default base
+     */
     padding: {
       none: 'p-0',
       '2xs': 'p-1',
@@ -147,6 +165,10 @@ const containerVariants = cva('box-border', {
       '2xl': 'p-7',
       '3xl': 'p-8',
     },
+    /**
+     * Space between the items. It only works with `layout='flex'`.
+     * @default none
+     */
     gap: {
       none: 'gap-0',
       '2xs': 'gap-1',
@@ -203,10 +225,18 @@ const gridColsMaps = {
   '2xl': containerWidth2xlMap,
 };
 
+/**
+ * A box with a width, a background and space around its content.
+ *
+ * For a part of the page over the full width, use `PageSection`. For columns of the same width, use `Grid`.
+ */
 const Container = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> &
-    VariantProps<typeof containerVariants> & { width?: ContainerSize | ResponsiveValue }
+    VariantProps<typeof containerVariants> & {
+      /** Width as a part of the space around it. For a different width on each screen size, use an object such as `{ base: 'full', md: 'base' }`. */
+      width?: ContainerSize | ResponsiveValue;
+    }
 >(({ className, backgroundColor, layout, width = 'full', padding, gap, ...props }, ref) => {
   return (
     <div

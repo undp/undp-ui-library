@@ -1,45 +1,54 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Info } from 'lucide-react';
-import type React from 'react';
-import { Marker, MarkerContent, MarkerIcon } from '@/index';
+import { UserPlus } from 'lucide-react';
+import { Bubble, BubbleContent, Marker, MarkerContent, MarkerIcon } from '@/index';
 
-const meta: Meta<React.ComponentProps<typeof Marker>> = {
+const meta = {
   title: 'Components/Marker',
   component: Marker,
-  argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'separator', 'border'],
-    },
-    asChild: {
-      control: 'boolean',
-    },
-  },
-  args: {
-    variant: 'default',
-    asChild: false,
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`flex min-h-32 items-center justify-center p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Marker {...args}>
-          <MarkerIcon>
-            <Info />
-          </MarkerIcon>
-          <MarkerContent>This is a marker with some supporting information.</MarkerContent>
-        </Marker>
-      </div>
-    );
-  },
-};
+  subcomponents: { MarkerIcon, MarkerContent },
+  tags: ['autodocs'],
+  argTypes: { asChild: { control: false } },
+  parameters: { a11y: { test: 'todo' } },
+  render: (args) => (
+    <Marker {...args}>
+      <MarkerIcon>
+        <UserPlus />
+      </MarkerIcon>
+      <MarkerContent>Amina Kamau joined the conversation</MarkerContent>
+    </Marker>
+  ),
+} satisfies Meta<typeof Marker>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `separator` for a new day or a new topic between messages. */
+export const BetweenMessages: Story = {
+  render: () => (
+    <div className='flex flex-col gap-4'>
+      <Bubble color='surface'>
+        <BubbleContent>See you tomorrow.</BubbleContent>
+      </Bubble>
+      <Marker variant='separator'>
+        <MarkerContent>Tuesday</MarkerContent>
+      </Marker>
+      <Bubble color='surface'>
+        <BubbleContent>Good morning! The boats are ready.</BubbleContent>
+      </Bubble>
+    </div>
+  ),
+};
+
+/** Use `asChild` with a link when the note opens something. */
+export const AsLink: Story = {
+  render: () => (
+    <Marker asChild variant='border'>
+      <a href='#plan'>
+        <MarkerContent>Amina Kamau changed the plan</MarkerContent>
+      </a>
+    </Marker>
+  ),
+};

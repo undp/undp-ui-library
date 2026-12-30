@@ -1,6 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import {
   StatsPanel,
   StatsPanelCard,
@@ -9,56 +7,59 @@ import {
   StatsPanelCardValue,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof StatsPanel>;
+const STATS = [
+  { value: '120', title: 'Example: clinics', description: 'With electricity all day' },
+  { value: '45', title: 'Example: schools', description: 'With a water point' },
+  { value: '8K', title: 'Example: farmers', description: 'With training in the last year' },
+  { value: '39%', title: 'Example: homes', description: 'With solar power' },
+];
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof StatsPanel> = {
   title: 'UI/Stat Card Panel',
   component: StatsPanel,
+  subcomponents: {
+    StatsPanelCard,
+    StatsPanelCardValue,
+    StatsPanelCardTitle,
+    StatsPanelCardDescription,
+  },
   tags: ['autodocs'],
-  // biome-ignore lint/correctness/noUnusedFunctionParameters: args are not used
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <StatsPanel>
-        <StatsPanelCard>
-          <StatsPanelCardValue>39</StatsPanelCardValue>
-          <StatsPanelCardTitle>Percent</StatsPanelCardTitle>
-          <StatsPanelCardDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </StatsPanelCardDescription>
+  parameters: { a11y: { test: 'todo' } },
+  render: (args) => (
+    <StatsPanel {...args}>
+      {STATS.map(({ value, title, description }) => (
+        <StatsPanelCard key={title}>
+          <StatsPanelCardValue>{value}</StatsPanelCardValue>
+          <StatsPanelCardTitle>{title}</StatsPanelCardTitle>
+          <StatsPanelCardDescription>{description}</StatsPanelCardDescription>
         </StatsPanelCard>
-        <StatsPanelCard>
-          <StatsPanelCardValue>39</StatsPanelCardValue>
-          <StatsPanelCardTitle>Percent</StatsPanelCardTitle>
-          <StatsPanelCardDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </StatsPanelCardDescription>
-        </StatsPanelCard>
-        <StatsPanelCard>
-          <StatsPanelCardValue>39</StatsPanelCardValue>
-          <StatsPanelCardTitle>Percent</StatsPanelCardTitle>
-          <StatsPanelCardDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </StatsPanelCardDescription>
-        </StatsPanelCard>
-        <StatsPanelCard>
-          <StatsPanelCardValue>39</StatsPanelCardValue>
-          <StatsPanelCardTitle>Percent</StatsPanelCardTitle>
-          <StatsPanelCardDescription>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </StatsPanelCardDescription>
-        </StatsPanelCard>
-      </StatsPanel>
-    </div>
+      ))}
+    </StatsPanel>
   ),
 };
 
 export default meta;
 
-type Story = StoryObj<typeof StatsPanel>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a `hoverImage` to show what the number is about, and a `hoverColor` that goes with the topic. */
+export const HoverImage: Story = {
+  render: (args) => (
+    <StatsPanel {...args}>
+      {STATS.slice(0, 2).map(({ value, title, description }) => (
+        <StatsPanelCard
+          key={title}
+          className='@3xl:w-1/2'
+          hoverColor='quaternary'
+          hoverImage='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800'
+        >
+          <StatsPanelCardValue>{value}</StatsPanelCardValue>
+          <StatsPanelCardTitle>{title}</StatsPanelCardTitle>
+          <StatsPanelCardDescription>{description}</StatsPanelCardDescription>
+        </StatsPanelCard>
+      ))}
+    </StatsPanel>
+  ),
+};

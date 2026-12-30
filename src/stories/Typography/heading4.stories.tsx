@@ -1,39 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { H3, H4, P } from '@/index';
 
-import { H4 } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H4>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 4',
   component: H4,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <H4 {...args}>Heading 4</H4>
-      </div>
-    );
-  },
-};
+  args: { children: 'Who can apply' },
+} satisfies Meta<typeof H4>;
 
 export default meta;
 
-type Story = StoryObj<typeof H4>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put it under an `H3`, such as for the steps of a long explanation. */
+export const InASection: Story = {
+  render: (args) => (
+    <>
+      <H3>Apply for a grant</H3>
+      <H4 {...args} />
+      <P>Local organizations that work on climate, energy or health.</P>
+    </>
+  ),
+};

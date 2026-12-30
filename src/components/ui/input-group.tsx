@@ -1,20 +1,28 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
-import { Button } from '@/components/ui/button';
+import { Button, type ButtonProps } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
 const inputGroupVariants = cva(
-  'group/input-group relative flex w-full min-w-0 items-stretch outline-none transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-start]]:h-auto has-[>textarea]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col  has-[[data-slot][aria-invalid=true]]:border-error has-disabled:bg-background/50 has-disabled:opacity-disabled has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-error/20 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-start]]:[&>input]:pl-1.5',
+  'group/input-group relative flex w-full min-w-0 items-stretch outline-none transition-colors in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-start]]:h-auto has-[>textarea]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:flex-col  has-[[data-slot][aria-invalid=true]]:border-error has-[[data-slot=input-group-control]:disabled]:bg-background/50 has-[[data-slot=input-group-control]:disabled]:opacity-disabled has-[[data-slot=input-group-control]:focus-visible]:ring-3 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-error/20 has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=inline-end]]:[&>input]:pr-1.5 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-start]]:[&>input]:pl-1.5',
   {
     variants: {
-      variant: {
+      /**
+       * Look of the border: `light` is thin and grey, `normal` is thick and dark.
+       * @default normal
+       */
+      borderWeight: {
         light: 'border border-stroke',
         normal: 'border-2 border-foreground',
       },
+      /**
+       * How round the corners are.
+       * @default base
+       */
       rounded: {
-        base: 'rounded',
+        base: 'rounded-base',
         sm: 'rounded-sm',
         md: 'rounded-md',
         lg: 'rounded-lg',
@@ -24,15 +32,22 @@ const inputGroupVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'normal',
+      borderWeight: 'normal',
       rounded: 'base',
     },
   },
 );
 
+/**
+ * Puts icons, text or buttons inside the same border as a text field, such as a unit, a web address or a send button.
+ *
+ * For a plain field, use `Input` or `Textarea`. For a search field with a button, use `Search`.
+ *
+ * Use `InputGroupInput` or `InputGroupTextarea` for the field, not `Input` or `Textarea`, and put everything else in an `InputGroupAddon`. Give the field a `Label` or an `aria-label`. With `aria-invalid` on the field, the whole group gets the error style.
+ */
 function InputGroup({
   className,
-  variant,
+  borderWeight,
   rounded,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof inputGroupVariants>) {
@@ -41,16 +56,20 @@ function InputGroup({
     <div
       data-slot='input-group'
       role='group'
-      className={cn(inputGroupVariants({ variant, rounded }), className)}
+      className={cn(inputGroupVariants({ borderWeight, rounded }), className)}
       {...props}
     />
   );
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
+  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-content-tertiary select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
+      /**
+       * Background of the addon. It also sets a text colour. With `background`, a line separates the addon from the field.
+       * @default surface
+       */
       variant: {
         transparent: 'bg-transparent text-content-secondary',
         surface: 'bg-surface text-content-secondary',
@@ -64,6 +83,10 @@ const inputGroupAddonVariants = cva(
         info: 'bg-info text-content-reverse',
         success: 'bg-success text-content-reverse',
       },
+      /**
+       * Place of the addon: before (`inline-start`) or after (`inline-end`) the field, or in a row above (`block-start`) or below (`block-end`) it. Use the rows with a textarea.
+       * @default inline-start
+       */
       align: {
         'inline-start': 'order-first px-2',
         'inline-end': 'order-last px-2',
@@ -102,10 +125,12 @@ const inputGroupAddonVariants = cva(
   },
 );
 
+/** Holds the icon, text or buttons next to the field. A click on it moves the focus to the field, unless the click is on a button. */
 function InputGroupAddon({
   className,
   align,
   variant,
+  onClick,
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
@@ -118,10 +143,11 @@ function InputGroupAddon({
       data-variant={variant}
       className={cn(inputGroupAddonVariants({ align, variant }), className)}
       onClick={(e) => {
+        onClick?.(e);
         if ((e.target as HTMLElement).closest('button')) {
           return;
         }
-        e.currentTarget.parentElement?.querySelector('input')?.focus();
+        e.currentTarget.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
       }}
       {...props}
     />
@@ -130,6 +156,10 @@ function InputGroupAddon({
 
 const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-none', {
   variants: {
+    /**
+     * Size of the button. Use `xs` or `sm` for text, and `icon-xs` or `icon-sm` for a square button with only an icon.
+     * @default xs
+     */
     size: {
       xs: "h-6 gap-1 rounded-[calc(var(--radius)-3px)] px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
       sm: '',
@@ -141,23 +171,22 @@ const inputGroupButtonVariants = cva('flex items-center gap-2 text-sm shadow-non
     size: 'xs',
   },
 });
-
+/** A small button inside an `InputGroupAddon`. It doesn't submit a form, unless you set `type="submit"`. If it only has an icon, give it an `aria-label`. */
 function InputGroupButton({
   className,
   type = 'button',
   variant = 'icon',
   size = 'xs',
   ...props
-}: Omit<React.ComponentProps<typeof Button>, 'size' | 'color'> &
-  VariantProps<typeof inputGroupButtonVariants>) {
+}: Omit<ButtonProps, 'size' | 'color'> & VariantProps<typeof inputGroupButtonVariants>) {
+  const buttonProps = { ...props, variant } as ButtonProps;
   return (
     <Button
       type={type}
       data-size={size}
-      variant={variant}
       color='surface-xs'
       className={cn(inputGroupButtonVariants({ size }), className)}
-      {...props}
+      {...buttonProps}
     />
   );
 }
@@ -166,6 +195,10 @@ const inputGroupTextVariants = cva(
   "flex items-center gap-2 text-xs [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none",
   {
     variants: {
+      /**
+       * Colour of the text. Use `reverse` on a dark addon.
+       * @default secondary
+       */
       variant: {
         primary: 'text-content-primary',
         secondary: 'text-content-secondary',
@@ -180,10 +213,11 @@ const inputGroupTextVariants = cva(
       },
     },
     defaultVariants: {
-      variant: 'tertiary',
+      variant: 'secondary',
     },
   },
 );
+/** Text or an icon inside an `InputGroupAddon`, such as a unit. */
 function InputGroupText({
   className,
   variant,
@@ -192,7 +226,8 @@ function InputGroupText({
   return <span className={cn(inputGroupTextVariants({ variant }), className)} {...props} />;
 }
 
-function InputGroupInput({ className, ...props }: React.ComponentProps<'input'>) {
+/** The one-line text field of an `InputGroup`. It works like `Input`, without its own border. */
+function InputGroupInput({ className, ...props }: Omit<React.ComponentProps<'input'>, 'size'>) {
   return (
     <Input
       data-slot='input-group-control'
@@ -205,6 +240,7 @@ function InputGroupInput({ className, ...props }: React.ComponentProps<'input'>)
   );
 }
 
+/** The field for longer text in an `InputGroup`. It works like `Textarea`, without its own border. */
 function InputGroupTextarea({ className, ...props }: React.ComponentProps<'textarea'>) {
   return (
     <Textarea

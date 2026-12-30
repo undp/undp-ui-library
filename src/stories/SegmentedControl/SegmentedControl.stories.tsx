@@ -1,128 +1,76 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Badge, Li, SegmentedControl, Ul } from '@/index';
 
-import { SegmentedControl } from '@/index';
+const OPTIONS = [
+  { label: 'Chart', value: 'chart' },
+  { label: 'Map', value: 'map' },
+  { label: 'Table', value: 'table' },
+];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof SegmentedControl>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Segmented Control',
   component: SegmentedControl,
   tags: ['autodocs'],
-  argTypes: {
-    defaultValue: { control: { type: 'text' } },
-    classNames: { control: { type: 'object' } },
-    value: { control: { type: 'text' } },
-    size: {
-      control: { type: 'inline-radio' },
-      options: ['sm', 'base'],
-      defaultValue: { summary: 'base' },
-    },
-    variant: {
-      control: { type: 'inline-radio' },
-      options: ['normal', 'light'],
-      defaultValue: { summary: 'normal' },
-    },
-    color: {
-      control: { type: 'inline-radio' },
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
+  args: { 'aria-label': 'View', options: OPTIONS, defaultValue: 'chart', onValueChange: fn() },
+} satisfies Meta<typeof SegmentedControl>;
 
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
+export default meta;
 
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
+type Story = StoryObj<typeof meta>;
 
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-    rounded: {
-      control: { type: 'inline-radio' },
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-  },
+export const Default: Story = {};
+
+/** Use `light` where the dark border and the filled colour of `normal` stand out too much. */
+export const Light: Story = {
+  args: { variant: 'light' },
+};
+
+/** Use `disabled` on an option that exists but has nothing to show now. */
+export const DisabledOption: Story = {
   args: {
-    defaultValue: 'option 1',
-    size: 'base',
-    variant: 'normal',
-    color: 'primary',
-    rounded: 'base',
+    'aria-label': 'Level of detail',
+    options: [
+      { label: 'Country', value: 'country' },
+      { label: 'Province', value: 'province' },
+      { label: 'District (no data)', value: 'district', disabled: true },
+    ],
+    defaultValue: 'country',
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
+};
+
+const COUNTRIES = ['Kenya', 'Nepal', 'Peru'];
+
+/** Use `value` with `onValueChange` to change the view next to the control. */
+export const SwitchView: Story = {
+  render: function Render() {
+    const [view, setView] = useState('list');
     return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
+      <div className='flex flex-col items-start gap-4'>
         <SegmentedControl
-          {...args}
-          onValueChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
+          aria-label='View'
           options={[
-            {
-              label: 'Option 1',
-              value: 'option 1',
-            },
-            {
-              label: 'Option 2',
-              value: 'option 2',
-            },
-            {
-              label: 'Option 3',
-              value: 'option 3',
-            },
+            { label: 'List', value: 'list' },
+            { label: 'Tags', value: 'tags' },
           ]}
+          value={view}
+          onValueChange={setView}
         />
+        {view === 'list' ? (
+          <Ul>
+            {COUNTRIES.map((country) => (
+              <Li key={country}>{country}</Li>
+            ))}
+          </Ul>
+        ) : (
+          <div className='flex gap-2'>
+            {COUNTRIES.map((country) => (
+              <Badge key={country}>{country}</Badge>
+            ))}
+          </div>
+        )}
       </div>
     );
   },
 };
-
-export default meta;
-
-type Story = StoryObj<typeof SegmentedControl>;
-
-export const Default: Story = {};

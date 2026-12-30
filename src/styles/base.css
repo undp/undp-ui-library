@@ -209,6 +209,7 @@
     --sans-font: var(--body-font);
     --heading-font: SohneBreit;
     --mono-font: Consolas;
+    --serif-font: Georgia;
 
     --font-size-h1: 6.25rem;
     --font-size-h1-sm: 5.125rem;
@@ -252,7 +253,7 @@
     --line-height-base: 1.4;
     --line-height-sm: 1.2;
     --line-height-xs: 1;
-    --line-height-none: 0;
+    --line-height-none: 1;
 
     --rounded-base: 0;
     --rounded-sm: 0.125rem;
@@ -445,8 +446,6 @@
   background-color: #fff;
   border: solid 2px #96dbfa;
   border-radius: 50%;
-  cursor: pointer;
-  cursor: -webkit-grab;
   cursor: grab;
   opacity: 0.8;
   user-select: none;
@@ -477,7 +476,6 @@
 .rc-slider-handle:active {
   border-color: #57c5f7;
   box-shadow: 0 0 5px #57c5f7;
-  cursor: -webkit-grabbing;
   cursor: grabbing;
 }
 .rc-slider-mark {
@@ -490,13 +488,13 @@
 .rc-slider-mark-text {
   position: absolute;
   display: inline-block;
-  color: #999;
+  color: var(--content-secondary);
   text-align: center;
   vertical-align: middle;
   cursor: pointer;
 }
 .rc-slider-mark-text-active {
-  color: #666;
+  color: var(--content-primary);
 }
 .rc-slider-step {
   position: absolute;

@@ -8,6 +8,10 @@ const markerVariants = cva(
   "group/marker relative flex min-h-4 w-full items-center gap-2 text-left text-sm text-content-tertiary [&_svg:not([class*='size-'])]:size-4 [a]:underline [a]:underline-offset-3 [a]:hover:text-foreground",
   {
     variants: {
+      /**
+       * `separator` puts a line on both sides of the text. `border` puts a line under it.
+       * @default default
+       */
       variant: {
         default: '',
         separator:
@@ -18,6 +22,13 @@ const markerVariants = cva(
   },
 );
 
+/**
+ * A small grey note between messages, such as a date or "Ana joined".
+ *
+ * For a message of a person, use `Bubble`. For a line without text, use `Separator`.
+ *
+ * Put a `MarkerContent` in it, and a `MarkerIcon` for an icon.
+ */
 function Marker({
   className,
   variant = 'default',
@@ -25,6 +36,10 @@ function Marker({
   ...props
 }: React.ComponentProps<'div'> &
   VariantProps<typeof markerVariants> & {
+    /**
+     * Uses the element inside it instead of a `div`, such as a link.
+     * @default false
+     */
     asChild?: boolean;
   }) {
   const Comp = asChild ? Slot.Root : 'div';
@@ -39,6 +54,7 @@ function Marker({
   );
 }
 
+/** A small icon. Screen readers don't read it out. */
 function MarkerIcon({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
@@ -50,6 +66,7 @@ function MarkerIcon({ className, ...props }: React.ComponentProps<'span'>) {
   );
 }
 
+/** The text of the note. */
 function MarkerContent({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span

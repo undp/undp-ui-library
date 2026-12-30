@@ -1,39 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { H2, H3, P } from '@/index';
 
-import { H3 } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H3>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 3',
   component: H3,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <H3 {...args}>Heading 3</H3>
-      </div>
-    );
-  },
-};
+  args: { children: 'Solar power for rural clinics' },
+} satisfies Meta<typeof H3>;
 
 export default meta;
 
-type Story = StoryObj<typeof H3>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put it under an `H2` for the parts of that section. */
+export const InASection: Story = {
+  render: (args) => (
+    <>
+      <H2>Energy</H2>
+      <H3 {...args} />
+      <P>Clinics stay open at night, and vaccines stay cold.</P>
+    </>
+  ),
+};

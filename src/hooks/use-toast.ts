@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import type React from 'react';
+import { useSyncExternalStore } from 'react';
 
 import type { ToastActionElement, ToastProps } from '@/components/ui/toast';
 
@@ -7,8 +8,11 @@ const TOAST_REMOVE_DELAY = 1000000;
 
 type ToasterToast = ToastProps & {
   id: string;
+  /** Short heading of the message. */
   title?: React.ReactNode;
+  /** Text under the title. */
   description?: React.ReactNode;
+  /** A `ToastAction` button, such as "Undo". */
   action?: ToastActionElement;
 };
 
@@ -85,9 +89,6 @@ export const reducer = (state: State, action: Action): State => {
 
     case 'DISMISS_TOAST': {
       const { toastId } = action;
-
-      // ! Side effects ! - This could be extracted into a dismissToast() action,
-      // but I'll keep it here for simplicity
       if (toastId) {
         addToRemoveQueue(toastId);
       } else {
@@ -124,19 +125,21 @@ export const reducer = (state: State, action: Action): State => {
   }
 };
 
-const listeners: Array<(state: State) => void> = [];
+const listeners = new Set<() => void>();
 
-let memoryState: State = { toasts: [] };
+const emptyState: State = { toasts: [] };
+let memoryState: State = emptyState;
 
 function dispatch(action: Action) {
   memoryState = reducer(memoryState, action);
   listeners.forEach((listener) => {
-    listener(memoryState);
+    listener();
   });
 }
 
 type Toast = Omit<ToasterToast, 'id'>;
 
+/** Shows a message in the `Toaster`. It gives back `dismiss` to close the message and `update` to change it. */
 function toast({ ...props }: Toast) {
   const id = genId();
 
@@ -155,6 +158,7 @@ function toast({ ...props }: Toast) {
       open: true,
       onOpenChange: (open) => {
         if (!open) dismiss();
+        props.onOpenChange?.(open);
       },
     },
   });
@@ -166,19 +170,20 @@ function toast({ ...props }: Toast) {
   };
 }
 
-function useToast() {
-  const [state, setState] = React.useState<State>(memoryState);
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: this come from shad/cn
-  useEffect(() => {
-    listeners.push(setState);
-    return () => {
-      const index = listeners.indexOf(setState);
-      if (index > -1) {
-        listeners.splice(index, 1);
-      }
-    };
-  }, [state]);
+/** Gives the messages that are in the `Toaster`, with `toast` to show a message and `dismiss` to close one or all of them. */
+function useToast() {
+  const state = useSyncExternalStore(
+    subscribe,
+    () => memoryState,
+    () => emptyState,
+  );
 
   return {
     ...state,

@@ -1,0 +1,14 @@
+{
+  "name": "undp-ui-library",
+  "description": "Claude Code plugins for the UNDP design system for React",
+  "owner": {
+    "name": "UNDP"
+  },
+  "plugins": [
+    {
+      "name": "undp",
+      "source": "./plugins/undp",
+      "description": "Build UNDP pages with @undp/design-system-react"
+    }
+  ]
+}

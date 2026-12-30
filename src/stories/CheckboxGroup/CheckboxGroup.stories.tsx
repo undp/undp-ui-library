@@ -1,110 +1,89 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, CheckboxGroup, CheckboxGroupItem, P } from '@/index';
 
-import { CheckboxGroup, CheckboxGroupItem } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof CheckboxGroup>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof CheckboxGroup> = {
   title: 'Components/Checkbox Group',
   component: CheckboxGroup,
+  subcomponents: { CheckboxGroupItem },
   tags: ['autodocs'],
-  argTypes: {
-    color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-    variant: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
-    rounded: {
-      control: { type: 'select' },
-      type: 'string',
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-  },
   args: {
-    color: 'primary',
-    variant: 'normal',
-    rounded: 'base',
+    'aria-label': 'Languages',
+    defaultValue: ['en'],
+    onValueChange: fn(),
+    children: (
+      <>
+        <CheckboxGroupItem value='en' label='English' />
+        <CheckboxGroupItem value='fr' label='French' />
+        <CheckboxGroupItem value='es' label='Spanish' />
+      </>
+    ),
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <CheckboxGroup
-          {...args}
-          onValueChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
-        >
-          <CheckboxGroupItem value='Value 1' label='label 1' />
-          <CheckboxGroupItem value='Value 2' label='label 2' />
-        </CheckboxGroup>
-      </div>
-    );
-  },
+  argTypes: { children: { control: false } },
 };
 
 export default meta;
 
-type Story = StoryObj<typeof CheckboxGroup>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Put the options below each other when the text is long. Use `disabled` on an option that people can't choose. */
+export const Vertical: Story = {
+  render: () => (
+    <div className='flex flex-col gap-2'>
+      <P id='documents-label' marginBottom='none'>
+        Which documents do you want to receive?
+      </P>
+      <CheckboxGroup
+        aria-labelledby='documents-label'
+        className='flex-col'
+        defaultValue={['summary']}
+      >
+        <CheckboxGroupItem value='summary' label='Summary for decision makers' />
+        <CheckboxGroupItem value='report' label='Full report with all annexes' />
+        <CheckboxGroupItem value='data' label='Data tables (available after the launch)' disabled />
+      </CheckboxGroup>
+    </div>
+  ),
+};
+
+const REGIONS = [
+  'Africa',
+  'Arab States',
+  'Asia and the Pacific',
+  'Latin America and the Caribbean',
+];
+
+/** Use `value` with `onValueChange` when something else can change the selection too, such as a button that clears it. */
+export const FilterWithClearButton: Story = {
+  render: function Render() {
+    const [regions, setRegions] = useState(['Africa']);
+    return (
+      <div className='flex flex-col items-start gap-4'>
+        <CheckboxGroup
+          aria-label='Regions'
+          className='flex-col'
+          value={regions}
+          onValueChange={setRegions}
+        >
+          {REGIONS.map((region) => (
+            <CheckboxGroupItem key={region} value={region} label={region} />
+          ))}
+        </CheckboxGroup>
+        <P marginBottom='none' role='status'>
+          {regions.length ? `Showing ${regions.join(', ')}` : 'Showing all regions'}
+        </P>
+        <Button
+          variant='outline'
+          endIcon='none'
+          disabled={!regions.length}
+          onClick={() => setRegions([])}
+        >
+          Clear regions
+        </Button>
+      </div>
+    );
+  },
+};

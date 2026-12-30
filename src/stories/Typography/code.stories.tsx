@@ -1,33 +1,24 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Code, P } from '@/index';
 
-import { Code } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Code>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Code text',
   component: Code,
   tags: ['autodocs'],
-  argTypes: { className: { control: { type: 'text' } } },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => (
-    <div
-      dir={direction}
-      className={`p-4 ${theme} ${language} ${
-        theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-      }`}
-    >
-      <Code {...args}>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis
-        facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos
-        himenaeos.
-      </Code>
-    </div>
-  ),
-};
+  args: { children: 'npm install @undp/design-system-react' },
+} satisfies Meta<typeof Code>;
 
 export default meta;
 
-type Story = StoryObj<typeof Code>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use it in a sentence for a file name or a value that people type. */
+export const InASentence: Story = {
+  render: () => (
+    <P>
+      Save your data as <Code>projects.csv</Code>, and use <Code>YYYY-MM-DD</Code> for the dates.
+    </P>
+  ),
+};

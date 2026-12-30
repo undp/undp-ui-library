@@ -1,8 +1,7 @@
-import Slider from 'rc-slider';
-import type React from 'react';
-import 'rc-slider/assets/index.css';
 import { cva, type VariantProps } from 'class-variance-authority';
+import Slider, { type SliderProps as RcSliderProps } from 'rc-slider';
 
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const trackVariants = cva('h-1', {
@@ -13,6 +12,10 @@ const trackVariants = cva('h-1', {
       tertiary: 'bg-tertiary!',
       quaternary: 'bg-quaternary!',
       foreground: 'bg-foreground!',
+      error: 'bg-error!',
+      warning: 'bg-warning!',
+      info: 'bg-info!',
+      success: 'bg-success!',
 
       red: 'bg-accent-red!',
       orange: 'bg-accent-orange!',
@@ -52,7 +55,13 @@ const trackVariants = cva('h-1', {
       'young-adult': 'bg-categorical-young-adult!',
       adult: 'bg-categorical-adult!',
       'older-adult': 'bg-categorical-older-adult!',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });
@@ -65,6 +74,10 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
       tertiary: 'border-tertiary! bg-tertiary!',
       quaternary: 'border-quaternary! bg-quaternary!',
       foreground: 'border-foreground! bg-foreground!',
+      error: 'border-error! bg-error!',
+      warning: 'border-warning! bg-warning!',
+      info: 'border-info! bg-info!',
+      success: 'border-success! bg-success!',
 
       red: 'border-accent-red! bg-accent-red!',
       orange: 'border-accent-orange! bg-accent-orange!',
@@ -104,34 +117,79 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
       'young-adult': 'border-categorical-young-adult! bg-categorical-young-adult!',
       adult: 'border-categorical-adult! bg-categorical-adult!',
       'older-adult': 'border-categorical-older-adult! bg-categorical-older-adult!',
-    },
+    } satisfies Record<
+      Exclude<
+        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        'surface' | 'background'
+      >,
+      string
+    >,
   },
   defaultVariants: { color: 'primary' },
 });
 
-interface SliderProps extends React.ComponentPropsWithoutRef<typeof Slider> {
-  trackClassName?: string;
+interface SliderProps extends Omit<RcSliderProps, 'classNames'> {
+  /** Classes for the element around the slider. */
   className?: string;
-  sliderClassName?: string;
-  railClassName?: string;
-  handleClassName?: string;
+  /** Classes for the parts: `slider` for the slider itself, `rail` for the whole line, `track` for the selected part of the line and `handle` for the round handle. */
+  classNames?: {
+    slider?: string;
+    track?: string;
+    rail?: string;
+    handle?: string;
+  };
+  /**
+   * Shows the current number above each handle.
+   * @default false
+   */
   showHandleValue?: boolean;
+  /**
+   * Colour of the handle and the selected part of the line.
+   * @default primary
+   */
   color?: VariantProps<typeof trackVariants>['color'];
 }
 
-function SliderUI(sliderProps: SliderProps) {
-  const {
-    min = 0,
-    max = 100,
-    disabled,
-    trackClassName,
-    className,
-    railClassName,
-    sliderClassName,
-    handleClassName,
-    color,
-    showHandleValue = false,
-  } = sliderProps;
+const mainColors = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'quaternary',
+  'error',
+  'warning',
+  'info',
+  'success',
+];
+const categoricalColors = [
+  'male',
+  'female',
+  'urban',
+  'rural',
+  'child',
+  'adolescent',
+  'young-adult',
+  'adult',
+  'older-adult',
+];
+
+const getActiveDotColor = (color: SliderProps['color']) => {
+  if (!color) return 'var(--primary-hover)';
+  if (color === 'foreground') return 'var(--foreground-soft)';
+  if (mainColors.includes(color)) return `var(--${color}-hover)`;
+  if (color.startsWith('sdg-')) return `var(--color-${color}-hover)`;
+  if (categoricalColors.includes(color)) return `var(--color-categorical-${color}-hover)`;
+  return `var(--accent-${color}-hover, var(--primary-hover))`;
+};
+
+/**
+ * Lets people choose a number, or with `range` a lowest and a highest number, by moving a handle.
+ *
+ * Use it when people try out values and the exact number matters less. For an exact number, use `Input` with `type="number"`.
+ *
+ * Always set `ariaLabelForHandle`, because the handle has no name for screen readers. With `range`, pass a list with one name for each handle. The numbers go from 0 to 100, unless you set `min` and `max`. Use `defaultValue` if the slider can keep its own state, and `value` with `onChange` if you keep the state yourself. It is built on rc-slider.
+ */
+function SliderUI({ classNames, ...sliderProps }: SliderProps) {
+  const { min = 0, max = 100, disabled, className, color, showHandleValue = false } = sliderProps;
   return (
     <div className={cn('w-full px-4 py-6 [&_.rc-slider-disabled]:bg-transparent!', className)}>
       <Slider
@@ -144,7 +202,7 @@ function SliderUI(sliderProps: SliderProps) {
               {node}
               {showHandleValue ? (
                 <div
-                  className='mb-4 border border-primary-gray-200 bg-surface px-1 text-content-primary text-sm'
+                  className='mb-4 border border-stroke bg-surface px-1 text-content-primary text-sm'
                   style={{
                     left: node.props.style?.left,
                     position: 'absolute',
@@ -161,40 +219,15 @@ function SliderUI(sliderProps: SliderProps) {
         className={cn(
           'h-2',
           disabled ? 'cursor-not-allowed opacity-disabled' : 'cursor-pointer',
-          sliderClassName,
+          classNames?.slider,
         )}
         classNames={{
-          rail: cn('bg-surface-sm! h-1', railClassName),
-          track: cn(trackVariants({ color }), trackClassName),
-          handle: cn(handleVariants({ color }), handleClassName),
+          rail: cn('bg-surface-sm! h-1', classNames?.rail),
+          track: cn(trackVariants({ color }), classNames?.track),
+          handle: cn(handleVariants({ color }), classNames?.handle),
         }}
         dotStyle={{ borderColor: 'var(--surface-md)' }}
-        activeDotStyle={{
-          borderColor:
-            color === 'primary' ||
-            color === 'secondary' ||
-            color === 'tertiary' ||
-            color === 'quaternary'
-              ? `var(--${color}-hover)`
-              : color === 'foreground'
-                ? 'var(--foreground-soft)'
-                : color === 'male' || color === 'female' || color === 'urban' || color === 'rural' || color === 'child' || color === 'adolescent' || color === 'young-adult' || color === 'adult' || color === 'older-adult'
-                  ? `var(--categorical-${color}-hover)`
-                  : color === 'red' ||
-                      color === 'orange' ||
-                      color === 'yellow' ||
-                      color === 'lime' ||
-                      color === 'green' ||
-                      color === 'teal' ||
-                      color === 'azure' ||
-                      color === 'blue' ||
-                      color === 'violet' ||
-                      color === 'pink'
-                    ? `var(--accent-${color}-hover)`
-                    : color?.startsWith('sdg-')
-                      ? `var(--sdg-${color}-hover)`
-                      : 'var(--primary-hover)',
-        }}
+        activeDotStyle={{ borderColor: getActiveDotColor(color) }}
       />
     </div>
   );

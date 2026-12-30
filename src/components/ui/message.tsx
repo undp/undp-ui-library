@@ -2,6 +2,7 @@ import type * as React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/** Puts messages of the same person close together. */
 function MessageGroup({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -12,11 +13,21 @@ function MessageGroup({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/**
+ * One message in a conversation, with a place for a picture, a name and the text.
+ *
+ * It is only the layout: put a `Bubble` in it for the coloured box around the text. For a list of messages that scrolls, put each one in a `MessageScrollerItem`.
+ *
+ * Put a `MessageAvatar` and a `MessageContent` in it.
+ */
 function Message({
   className,
   align = 'start',
   ...props
-}: React.ComponentProps<'div'> & { align?: 'start' | 'end' }) {
+}: React.ComponentProps<'div'> & {
+  /** Side of the message: `start` for other people, and `end` for the user. */
+  align?: 'start' | 'end';
+}) {
   return (
     <div
       data-slot='message'
@@ -30,6 +41,7 @@ function Message({
   );
 }
 
+/** The picture of the person, at the bottom of the message. */
 function MessageAvatar({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -43,6 +55,7 @@ function MessageAvatar({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** Holds the `MessageHeader`, the text and the `MessageFooter`. */
 function MessageContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -56,12 +69,13 @@ function MessageContent({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** A line above the text, such as the name of the person. */
 function MessageHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot='message-header'
       className={cn(
-        'flex min-w-0 max-w-full items-center px-3 font-medium text-tertiary text-xs group-has-data-[variant=ghost]/message:px-0',
+        'flex min-w-0 max-w-full items-center px-3 font-medium text-content-secondary text-xs group-has-data-[variant=ghost]/message:px-0',
         className,
       )}
       {...props}
@@ -69,6 +83,7 @@ function MessageHeader({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** A line under the text, such as the time or "Read". */
 function MessageFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div

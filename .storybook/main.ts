@@ -4,6 +4,7 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
     '@storybook/addon-docs',
+    '@storybook/addon-a11y',
     'storybook/actions',
     'storybook/viewport',
     'storybook/highlight',
@@ -11,6 +12,23 @@ const config: StorybookConfig = {
   framework: {
     name: '@storybook/react-vite',
     options: {},
+  },
+  typescript: {
+    reactDocgen: 'react-docgen-typescript',
+    reactDocgenTypescriptOptions: {
+      tsconfigPath: './.storybook/tsconfig.docgen.json',
+      shouldExtractLiteralValuesFromEnum: true,
+      shouldRemoveUndefinedFromOptional: true,
+      propFilter: (prop) => {
+        prop.type.name = prop.type.name.replace(' | null', '');
+        return (
+          prop.name === 'className' ||
+          (prop.name === 'color' && prop.type.name !== 'string') ||
+          !prop.declarations?.length ||
+          prop.declarations.some(({ fileName }) => !fileName.includes('node_modules/@types/react'))
+        );
+      },
+    },
   },
   staticDirs: ['../public'],
   managerHead: () => `

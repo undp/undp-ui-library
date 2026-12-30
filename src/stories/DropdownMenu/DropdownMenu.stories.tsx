@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
+import { MoreHorizontal, Pencil, Share2, Trash2 } from 'lucide-react';
+import { fn } from 'storybook/test';
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -13,64 +14,147 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof DropdownMenu>;
+const REPORTS = ['Annual report', 'Donor report', 'Mission report'];
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Dropdown Menu',
   component: DropdownMenu,
-  tags: ['autodocs'],
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <DropdownMenu {...args}>
-          <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
-          <DropdownMenuContent className='w-56'>
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>Profile</DropdownMenuItem>
-              <DropdownMenuItem>Billing</DropdownMenuItem>
-              <DropdownMenuItem>Settings</DropdownMenuItem>
-              <DropdownMenuItem>Keyboard shortcuts</DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>Team</DropdownMenuItem>
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuItem>Email</DropdownMenuItem>
-                    <DropdownMenuItem>Message</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>More...</DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <DropdownMenuItem>New Team</DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>GitHub</DropdownMenuItem>
-            <DropdownMenuItem>Support</DropdownMenuItem>
-            <DropdownMenuItem disabled>API</DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Log out</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    );
+  subcomponents: {
+    DropdownMenuTrigger,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuGroup,
+    DropdownMenuSeparator,
+    DropdownMenuSub,
+    DropdownMenuSubTrigger,
+    DropdownMenuSubContent,
+    DropdownMenuPortal,
   },
-};
+  tags: ['autodocs'],
+  argTypes: { children: { control: false } },
+  args: {
+    onOpenChange: fn(),
+  },
+  render: (args) => (
+    <DropdownMenu {...args}>
+      <DropdownMenuTrigger asChild>
+        <Button variant='outline' endIcon='none'>
+          Project actions
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align='start'>
+        <DropdownMenuItem>Edit</DropdownMenuItem>
+        <DropdownMenuItem>Make a copy</DropdownMenuItem>
+        <DropdownMenuItem disabled>Publish</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>Archive</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+} satisfies Meta<typeof DropdownMenu>;
 
 export default meta;
 
-type Story = StoryObj<typeof DropdownMenu>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use icons for actions that people know, and `inset` for the items without an icon. */
+export const WithIcons: Story = {
+  render: (args) => (
+    <DropdownMenu {...args}>
+      <DropdownMenuTrigger asChild>
+        <Button variant='outline' endIcon='none'>
+          Report actions
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align='start' className='w-56'>
+        <DropdownMenuLabel>Annual report</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem>
+          <Pencil />
+          Edit
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Share2 />
+          Share
+        </DropdownMenuItem>
+        <DropdownMenuItem inset>Show older versions</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem className='text-error'>
+          <Trash2 />
+          Delete
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+};
+
+/** Use a menu inside the menu when one action has a few options, such as the type of a file. */
+export const WithSubmenu: Story = {
+  render: (args) => (
+    <DropdownMenu {...args}>
+      <DropdownMenuTrigger asChild>
+        <Button variant='outline' endIcon='none'>
+          Share the data
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align='start' className='w-56'>
+        <DropdownMenuItem>Copy link</DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Download</DropdownMenuSubTrigger>
+          <DropdownMenuPortal>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>CSV</DropdownMenuItem>
+              <DropdownMenuItem>Excel</DropdownMenuItem>
+              <DropdownMenuItem>JSON</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuPortal>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+};
+
+/** Use a button with three dots for the actions of each row in a table. Its `aria-label` says which row it is for. */
+export const InTable: Story = {
+  render: () => (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Report</TableHead>
+          <TableHead>Actions</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {REPORTS.map((report) => (
+          <TableRow key={report}>
+            <TableCell>{report}</TableCell>
+            <TableCell>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant='icon' padding='none' aria-label={`Actions for ${report}`}>
+                    <MoreHorizontal />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align='end'>
+                  <DropdownMenuItem>Open</DropdownMenuItem>
+                  <DropdownMenuItem>Download</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+};

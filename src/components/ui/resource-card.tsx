@@ -2,6 +2,13 @@ import { cva } from 'class-variance-authority';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
+/**
+ * Links to a publication, report or other document, with its cover on a shelf.
+ *
+ * For a link to a page or a story, use `Card`.
+ *
+ * The whole card is one link: give it an `href`, and don't put other links or buttons in it.
+ */
 const ResourceCard = React.forwardRef<
   HTMLAnchorElement,
   React.AnchorHTMLAttributes<HTMLAnchorElement>
@@ -18,10 +25,18 @@ const ResourceCard = React.forwardRef<
 ResourceCard.displayName = 'ResourceCard';
 
 interface ResourceCardImageProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Address of the cover. */
   imageSrc: string;
+  /** What the cover shows, for screen readers. Leave it out if it only repeats the title. */
+  imageAlt?: string;
+  /** Adds a colour over the cover when people hover over the card. */
   hoverColor?: boolean;
+  /** Shape of the cover. The cover gets cut to fit. */
   aspectRatio?: 'landscape' | 'portrait' | 'square';
-  imageClassNames?: string;
+  /** Classes for the parts: `image` for the cover. */
+  classNames?: {
+    image?: string;
+  };
 }
 const imgVariants = cva('relative w-full object-cover object-center opacity-100', {
   variants: {
@@ -36,9 +51,18 @@ const imgVariants = cva('relative w-full object-cover object-center opacity-100'
   },
 });
 
+/** The cover of the document, on a grey shelf. */
 const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProps>(
   (
-    { className, imageSrc, aspectRatio = 'portrait', hoverColor = true, imageClassNames, ...props },
+    {
+      className,
+      imageSrc,
+      imageAlt = '',
+      aspectRatio = 'portrait',
+      hoverColor = true,
+      classNames,
+      ...props
+    },
     ref,
   ) => (
     <div
@@ -51,8 +75,8 @@ const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProp
     >
       <img
         src={imageSrc}
-        alt='resource cover'
-        className={cn(imgVariants({ aspectRatio }), imageClassNames)}
+        alt={imageAlt}
+        className={cn(imgVariants({ aspectRatio }), classNames?.image)}
       />
       {hoverColor ? (
         <div className='absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />
@@ -62,6 +86,7 @@ const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProp
 );
 ResourceCardImage.displayName = 'ResourceCardImage';
 
+/** Holds the `ResourceCardTitle` and the `ResourceCardDescription`. */
 const ResourceCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div ref={ref} className={cn('flex grow flex-col p-6', className)} {...props} />
@@ -69,20 +94,19 @@ const ResourceCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttribute
 );
 ResourceCardContent.displayName = 'ResourceCardContent';
 
+/** The title. It is not a heading for screen readers: put a heading in it if the page needs one. */
 const ResourceCardTitle = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn(
-        'mb-1 flex gap-2 font-body font-normal text-p-xs md:text-p-sm lg:text-p',
-        className,
-      )}
+      className={cn('mb-1 flex gap-2 font-body font-normal text-p-responsive', className)}
       {...props}
     />
   ),
 );
 ResourceCardTitle.displayName = 'ResourceCardTitle';
 
+/** One or two sentences about the document. */
 const ResourceCardDescription = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -95,6 +119,7 @@ const ResourceCardDescription = React.forwardRef<
 ));
 ResourceCardDescription.displayName = 'ResourceCardDescription';
 
+/** Content at the bottom, such as the date or "Download". It has no space around it: add it with a class such as `px-6 pb-6`. */
 const ResourceCardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div ref={ref} className={cn('font-body', className)} {...props} />

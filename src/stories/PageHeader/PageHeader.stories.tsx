@@ -1,85 +1,81 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import {
   Breadcrumb,
-  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
+  Button,
   H1,
-  H3,
+  P,
   PageHeader,
   PageHeaderContent,
   PageHeaderHead,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof PageHeader>;
+const IMAGE = 'https://design.undp.org/static/media/herooption.6baa1d2d.jpg';
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'UI/Page header',
   component: PageHeader,
+  subcomponents: { PageHeaderHead, PageHeaderContent },
   tags: ['autodocs'],
-  argTypes: {
-    backgroundImage: { control: { type: 'text' } },
-    minHeight: {
-      control: { type: 'inline-radio' },
-      options: [true, false],
-      defaultValue: { summary: false },
-    },
-    contentMode: {
-      control: { type: 'inline-radio' },
-      options: ['dark', 'light'],
-      defaultValue: { summary: 'dark' },
-    },
-  },
-  args: {
-    backgroundImage: 'https://design.undp.org/static/media/herooption.6baa1d2d.jpg',
-    minHeight: false,
-    contentMode: 'dark',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <PageHeader {...args}>
-          <PageHeaderHead>
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href='/'>Home</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink href='/docs/components'>Components</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbEllipsis />
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </PageHeaderHead>
-          <PageHeaderContent>
-            <H1>Page title</H1>
-            <H3>This is a subtitle</H3>
-          </PageHeaderContent>
-        </PageHeader>
-      </div>
-    );
-  },
-};
+  args: { backgroundImage: IMAGE, minHeight: false },
+  render: (args) => (
+    <PageHeader {...args}>
+      <PageHeaderHead>
+        <Breadcrumb variant='reverse'>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href='#home'>Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Climate</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </PageHeaderHead>
+      <PageHeaderContent>
+        <H1>Climate and nature</H1>
+        <P>How we work with countries to protect people and the planet.</P>
+      </PageHeaderContent>
+    </PageHeader>
+  ),
+} satisfies Meta<typeof PageHeader>;
 
 export default meta;
 
-type Story = StoryObj<typeof PageHeader>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `contentMode='light'` with a light `backgroundColor` for a page without a good image, such as a list of publications. */
+export const WithoutImage: Story = {
+  args: { backgroundImage: undefined, backgroundColor: 'surface', contentMode: 'light' },
+  render: (args) => (
+    <PageHeader {...args}>
+      <PageHeaderContent>
+        <H1>Publications</H1>
+        <P>Reports, guides and data from our country offices.</P>
+      </PageHeaderContent>
+    </PageHeader>
+  ),
+};
+
+/** Use `variant='secondary'` if the text is hard to read on the image, or if it covers an important part of it. */
+export const ImageNextToText: Story = {
+  args: { variant: 'secondary', backgroundColor: 'foreground' },
+  render: (args) => (
+    <PageHeader {...args}>
+      <PageHeaderContent>
+        <H1>Work with us</H1>
+        <P>Find a job or an internship in one of our offices.</P>
+        <div>
+          <Button>See all jobs</Button>
+        </div>
+      </PageHeaderContent>
+    </PageHeader>
+  ),
+};

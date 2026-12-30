@@ -1,7 +1,6 @@
 import { X } from 'lucide-react';
 import { VisuallyHidden } from 'radix-ui';
-import React from 'react';
-
+import type { ReactNode } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -12,20 +11,45 @@ import {
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows content on top of the page, and blocks the page until people close it.
+ *
+ * For content that slides in from the side, use `Drawer`. For something small next to the element people clicked, use `Popover`. For a short hint, use `Tooltip`.
+ *
+ * It has no trigger of its own: keep the open state yourself, and set `open` to `false` in `onClose`. Always give it a `title`, because screen readers use it as the name.
+ */
 function Modal(props: {
+  /** Heading at the top, and the name that screen readers read out. Without it, they only hear "Dialog". */
   title?: string;
+  /** Short text under the title. Screen readers read it out when the modal opens. */
   description?: string;
-  children?: React.ReactNode;
-  footer?: React.ReactNode;
+  /** Content between the description and the footer. */
+  children?: ReactNode;
+  /** Content at the bottom, such as the buttons to save or cancel. */
+  footer?: ReactNode;
+  /** Shows the modal. It only opens and closes with this prop. */
   open?: boolean;
+  /** Called when people click the close button or outside the modal, or press Escape. Set `open` to `false` here. */
   onClose?: () => void;
+  /** Classes for the modal itself, for example to change its width. */
   className?: string;
+  /**
+   * Shows the round close button in the corner. If you hide it, add another way to close the modal.
+   * @default true
+   */
   showCloseButton?: boolean;
-  titleClassName?: string;
-  footerClassName?: string;
-  descriptionClassName?: string;
-  overlayClassName?: string;
-  closeButtonClassName?: string;
+  /** Classes for the parts: `title`, `description` and `footer`, `overlay` for the layer behind the modal, and `closeButton` for the round button in the corner. */
+  classNames?: {
+    title?: string;
+    description?: string;
+    footer?: string;
+    overlay?: string;
+    closeButton?: string;
+  };
+  /**
+   * Adds the modal at the end of the page. With `false`, it stays where you put it in the page.
+   * @default true
+   */
   inPortal?: boolean;
 }) {
   const {
@@ -36,16 +60,10 @@ function Modal(props: {
     open,
     onClose,
     className,
-    titleClassName,
-    footerClassName,
-    descriptionClassName,
-    overlayClassName,
-    closeButtonClassName,
+    classNames,
     showCloseButton = true,
-    inPortal = false,
+    inPortal = true,
   } = props;
-  const descriptionId = React.useId();
-  const titleId = React.useId();
   return (
     <Dialog
       open={open}
@@ -63,50 +81,44 @@ function Modal(props: {
           'data-[state=closed]:slide-out-to-top-[2%] data-[state=open]:slide-in-from-top-[2%]',
           className,
         )}
-        overlayClassName={overlayClassName}
-        onOpenChange={(state) => {
-          if (!state) onClose?.();
-        }}
-        aria-describedby={description ? descriptionId : undefined}
-        aria-labelledby={title ? titleId : undefined}
+        classNames={{ overlay: classNames?.overlay }}
       >
         {showCloseButton && (
           <button
             type='button'
+            aria-label='Close'
             onClick={() => {
               onClose?.();
             }}
             className={cn(
               'absolute top-6 right-6 rounded-full border border-stroke bg-surface p-2 ring-offset-background transition-opacity hover:bg-surface-hover disabled:pointer-events-none data-[state=open]:bg-surface data-[state=open]:text-content-primary',
-              closeButtonClassName,
+              classNames?.closeButton,
             )}
           >
             <X className='h-6 w-6' />
           </button>
         )}
 
+        {!title && (
+          <VisuallyHidden.Root>
+            <DialogTitle>Dialog</DialogTitle>
+          </VisuallyHidden.Root>
+        )}
+
         {title || description ? (
           <DialogHeader>
-            {title && (
-              <DialogTitle id={titleId} className={titleClassName}>
-                {title}
-              </DialogTitle>
-            )}
+            {title && <DialogTitle className={classNames?.title}>{title}</DialogTitle>}
             {description && (
-              <DialogDescription className={descriptionClassName} id={descriptionId}>
+              <DialogDescription className={classNames?.description}>
                 {description}
               </DialogDescription>
             )}
           </DialogHeader>
-        ) : (
-          <VisuallyHidden.Root>
-            <DialogTitle>This a modal</DialogTitle>
-          </VisuallyHidden.Root>
-        )}
+        ) : null}
 
         {children}
 
-        {footer && <DialogFooter className={footerClassName}>{footer}</DialogFooter>}
+        {footer && <DialogFooter className={classNames?.footer}>{footer}</DialogFooter>}
       </DialogContent>
     </Dialog>
   );

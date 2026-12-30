@@ -572,3 +572,87 @@
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-spin: spin 1s linear infinite;
 }
+
+@utility text-h1-responsive {
+  font-size: var(--font-size-h1-xs);
+  line-height: var(--tw-leading, var(--line-height-h1));
+  @variant md {
+    font-size: var(--font-size-h1-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h1);
+  }
+}
+
+@utility text-h2-responsive {
+  font-size: var(--font-size-h2-xs);
+  line-height: var(--tw-leading, var(--line-height-h2));
+  @variant md {
+    font-size: var(--font-size-h2-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h2);
+  }
+}
+
+@utility text-h3-responsive {
+  font-size: var(--font-size-h3-xs);
+  line-height: var(--tw-leading, var(--line-height-h3));
+  @variant md {
+    font-size: var(--font-size-h3-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h3);
+  }
+}
+
+@utility text-h4-responsive {
+  font-size: var(--font-size-h4-xs);
+  line-height: var(--tw-leading, var(--line-height-h4));
+  @variant md {
+    font-size: var(--font-size-h4-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h4);
+  }
+}
+
+@utility text-h5-responsive {
+  font-size: var(--font-size-h5-xs);
+  line-height: var(--tw-leading, var(--line-height-h5));
+  @variant md {
+    font-size: var(--font-size-h5-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h5);
+  }
+}
+
+@utility text-h6-responsive {
+  font-size: var(--font-size-h6-xs);
+  line-height: var(--tw-leading, var(--line-height-h6));
+  @variant md {
+    font-size: var(--font-size-h6-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-h6);
+  }
+}
+
+@utility text-p-responsive {
+  font-size: var(--font-size-p-xs);
+  line-height: var(--tw-leading, var(--line-height-p));
+  @variant md {
+    font-size: var(--font-size-p-sm);
+  }
+  @variant lg {
+    font-size: var(--font-size-p);
+  }
+}
+
+@utility mb-responsive {
+  margin-bottom: --spacing(3);
+  @variant md {
+    margin-bottom: --spacing(4);
+  }
+}

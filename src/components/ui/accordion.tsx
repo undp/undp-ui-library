@@ -2,17 +2,25 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
 import React from 'react';
-
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const accordionVariants = cva('', {
   variants: {
+    /**
+     * Look of the items: `primary` are grey blocks with space between them, `secondary` is one grey block with lines, `tertiary` has only lines and `quaternary` has neither, with the arrow before the title.
+     * @default primary
+     */
     variant: {
       primary: 'bg-surface text-content-primary mb-4 px-4 py-1 border-b-0',
       secondary: 'bg-surface text-content-primary mb-0 px-4 py-1 border-b  last:border-b-0',
       tertiary: 'bg-transparent text-content-primary mb-0 py-2 px-0 border-b',
       quaternary: 'bg-transparent text-content-primary mb-0 py-0 px-0 border-b-0',
     },
+    /**
+     * Light text and lines, for a dark background. Use it with `tertiary` or `quaternary`, because the other two have a light background of their own.
+     * @default false
+     */
     reverse: { true: 'border-b-background/70', false: 'border-b-stroke' },
   },
   defaultVariants: { variant: 'primary', reverse: false },
@@ -52,6 +60,10 @@ const accordionContentVariants = cva(
 
 const chevronVariants = cva('h-6 w-6 shrink-0 transition-transform duration-200', {
   variants: {
+    /**
+     * Colour of the arrow, such as `primary` or `sdg-5`.
+     * @default primary
+     */
     color: {
       primary: 'text-primary',
       secondary: 'text-secondary',
@@ -103,7 +115,10 @@ const chevronVariants = cva('h-6 w-6 shrink-0 transition-transform duration-200'
       'sdg-15': 'text-sdg-15',
       'sdg-16': 'text-sdg-16',
       'sdg-17': 'text-sdg-17',
-    },
+    } satisfies Record<
+      ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+      string
+    >,
   },
   defaultVariants: {
     color: 'primary',
@@ -119,6 +134,13 @@ type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.R
   VariantProps<typeof accordionVariants> &
   VariantProps<typeof chevronVariants>;
 
+/**
+ * A list of titles that show their content when people click them, such as frequently asked questions.
+ *
+ * To show one part at a time without a list, use `Tabs`.
+ *
+ * Put an `AccordionItem` in it for each title. With `type='single'`, one item is open at a time, and people can only close it again if you set `collapsible`. With `type='multiple'`, any number can be open. Use `defaultValue` to open items at the start, or `value` with `onValueChange` if you keep the state yourself.
+ */
 const Accordion = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Root>,
   AccordionProps
@@ -131,8 +153,9 @@ const Accordion = React.forwardRef<
     </AccordionContext.Provider>
   );
 });
-Accordion.displayName = AccordionPrimitive.Root.displayName;
+Accordion.displayName = 'Accordion';
 
+/** One title with its content. It needs a `value` that no other item has. */
 const AccordionItem = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
@@ -149,6 +172,7 @@ const AccordionItem = React.forwardRef<
 });
 AccordionItem.displayName = 'AccordionItem';
 
+/** The title that opens and closes the item. It is an `h3` heading with a button in it. */
 const AccordionTrigger = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
@@ -179,8 +203,9 @@ const AccordionTrigger = React.forwardRef<
     </AccordionPrimitive.Header>
   );
 });
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+AccordionTrigger.displayName = 'AccordionTrigger';
 
+/** The content of an item. It is only in the page while the item is open. */
 const AccordionContent = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
@@ -195,10 +220,10 @@ const AccordionContent = React.forwardRef<
         className,
       )}
     >
-      <div className={className}>{children}</div>
+      {children}
     </AccordionPrimitive.Content>
   );
 });
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = 'AccordionContent';
 
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

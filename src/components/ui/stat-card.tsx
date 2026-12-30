@@ -1,12 +1,17 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { H4, Metric, P } from '@/components/ui/typography';
+import type { ColorName } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
   'group bg-surface box-border items-stretch p-8 transition-all duration-400',
   {
     variants: {
+      /**
+       * Background of the card on hover. Use `none` to turn it off, and also set `hoverColor='none'` on `StatCardValue` to turn off the hover effect of the number.
+       * @default default
+       */
       hoverColor: {
         default: 'hover:bg-card-hover-color',
         primary: 'hover:bg-primary',
@@ -62,7 +67,19 @@ const cardVariants = cva(
         'sdg-17': 'hover:bg-sdg-17',
 
         none: '',
-      },
+      } satisfies Record<
+        | 'default'
+        | 'none'
+        | Exclude<
+            ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+            'surface'
+          >,
+        string
+      >,
+      /**
+       * Width of the card, as a part of the space it is in.
+       * @default full
+       */
       size: {
         sm: 'w-1/4',
         base: 'w-1/3',
@@ -79,8 +96,15 @@ const cardVariants = cva(
 );
 type StatCardProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>;
 
+/**
+ * Shows one important number with a short explanation.
+ *
+ * For up to four numbers in a dark band over the full width, use `StatsPanel`.
+ *
+ * Put a `StatCardValue`, a `StatCardTitle` and a `StatCardDescription` in it, in this order.
+ */
 const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
-  ({ className, hoverColor = 'primary', children, size, ...props }, ref) => (
+  ({ className, hoverColor, children, size, ...props }, ref) => (
     <div ref={ref} className={cn(cardVariants({ size, hoverColor }), className)} {...props}>
       {children}
     </div>
@@ -88,21 +112,16 @@ const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
 );
 StatCard.displayName = 'StatCard';
 
+/** The number, as an outline that gets a colour on hover. It is an `h2` heading. */
 const StatCardValue = React.forwardRef<
   HTMLHeadingElement,
-  {
-    className?: string;
-    color?: 'default' | 'reverse';
-    hoverColor?: 'default' | 'reverse';
-    children?: React.ReactNode;
-  }
->(({ className, color = 'default', hoverColor = 'default', children }, ref) => (
-  <Metric ref={ref} className={className} color={color} hoverColor={hoverColor}>
-    {children}
-  </Metric>
+  React.ComponentPropsWithoutRef<typeof Metric>
+>(({ color = 'default', hoverColor = 'default', ...props }, ref) => (
+  <Metric ref={ref} color={color} hoverColor={hoverColor} {...props} />
 ));
 StatCardValue.displayName = 'StatCardValue';
 
+/** What the number is about. It is an `h4` heading. */
 const StatCardTitle = React.forwardRef<
   HTMLHeadingElement,
   React.HTMLAttributes<HTMLHeadingElement>
@@ -111,6 +130,7 @@ const StatCardTitle = React.forwardRef<
 ));
 StatCardTitle.displayName = 'StatCardTitle';
 
+/** More about the number, such as the source and the year. */
 const StatCardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>

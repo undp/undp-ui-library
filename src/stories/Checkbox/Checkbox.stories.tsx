@@ -1,110 +1,110 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { Button, Checkbox, P } from '@/index';
+import { colorGroups } from '@/lib/colors';
 
-import { Checkbox } from '@/index';
+const { brand, status, accent, sdg, categorical } = colorGroups;
+const COLORS = ['surface', 'foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Checkbox>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
   argTypes: {
     color: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-      ],
-      defaultValue: { summary: 'primary' },
+      control: 'select',
+      options: COLORS,
+      description: 'Colour of the border and the tick, such as `primary`, `error` or `sdg-5`.',
+      table: {
+        type: { summary: COLORS.map((color) => `"${color}"`).join(' | ') },
+        defaultValue: { summary: 'primary' },
+      },
     },
-    variant: {
-      control: { type: 'inline-radio' },
-      type: 'string',
-      options: ['light', 'normal'],
-      defaultValue: { summary: 'normal' },
-    },
-    rounded: {
-      control: { type: 'select' },
-      type: 'string',
-      options: ['base', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
-      defaultValue: { summary: 'base' },
-    },
-    checkBoxClassName: { control: { type: 'text' } },
-    checkIconClassName: { control: { type: 'text' } },
+    checked: { control: 'inline-radio', options: [false, true, 'indeterminate'] },
+    defaultChecked: { control: false },
   },
-  args: {
-    label: 'Checkbox',
-    color: 'primary',
-    variant: 'normal',
-    rounded: 'base',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
+  args: { label: 'Send me the monthly newsletter', onCheckedChange: fn() },
+} satisfies Meta<typeof Checkbox>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+/** Use `disabled` for an option that people can see but not change, and say why in the label. */
+export const Disabled: Story = {
+  render: () => (
+    <div className='flex flex-col gap-2'>
+      <Checkbox disabled label='Offline access (not available in your region)' />
+      <Checkbox disabled defaultChecked label='Essential cookies (always on)' />
+    </div>
+  ),
+};
+
+const COUNTRIES = ['Kenya', 'Nepal', 'Peru'];
+
+/** Use `indeterminate` for a checkbox that selects a whole list, while only some items are selected. */
+export const SelectAll: Story = {
+  render: function Render() {
+    const [selected, setSelected] = useState(['Kenya']);
+    const allSelected = selected.length === COUNTRIES.length;
     return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
+      <div className='flex flex-col gap-2'>
         <Checkbox
-          {...args}
-          onCheckedChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log(d);
-          }}
+          label='All countries'
+          checked={allSelected || (selected.length > 0 && 'indeterminate')}
+          onCheckedChange={() => setSelected(allSelected ? [] : COUNTRIES)}
         />
+        {COUNTRIES.map((country) => (
+          <Checkbox
+            key={country}
+            className='ml-6'
+            label={country}
+            checked={selected.includes(country)}
+            onCheckedChange={(checked) =>
+              setSelected(
+                checked ? [...selected, country] : selected.filter((item) => item !== country),
+              )
+            }
+          />
+        ))}
       </div>
     );
   },
 };
 
-export default meta;
-
-type Story = StoryObj<typeof Checkbox>;
-
-export const Default: Story = {};
+/** Use the `error` colour with a message when a form can't be sent without the checkbox. */
+export const WithError: Story = {
+  render: function Render() {
+    const [accepted, setAccepted] = useState(false);
+    const [hasError, setHasError] = useState(true);
+    return (
+      <form
+        className='flex flex-col items-start gap-4'
+        onSubmit={(event) => {
+          event.preventDefault();
+          setHasError(!accepted);
+        }}
+      >
+        <div>
+          <Checkbox
+            label='I agree to the terms of use'
+            color={hasError ? 'error' : 'primary'}
+            checked={accepted}
+            onCheckedChange={(checked) => setAccepted(checked === true)}
+            aria-invalid={hasError}
+            aria-describedby={hasError ? 'terms-error' : undefined}
+          />
+          {hasError && (
+            <P id='terms-error' size='sm' marginBottom='none' className='text-error'>
+              Agree to the terms of use to continue.
+            </P>
+          )}
+        </div>
+        <Button type='submit'>Create account</Button>
+      </form>
+    );
+  },
+};

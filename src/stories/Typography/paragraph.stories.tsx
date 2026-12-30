@@ -1,57 +1,35 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import { P } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof P>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Paragraph',
   component: P,
   tags: ['autodocs'],
-  argTypes: {
-    size: {
-      control: { type: 'select' },
-      options: ['xs', 'sm', 'base', 'base-responsive', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    leading: {
-      control: { type: 'select' },
-      options: ['none', 'xs', 'sm', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base' },
-    },
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '3xs', '2xs', 'xs', 'sm', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base' },
-    },
-    className: { control: { type: 'text' } },
-  },
   args: {
-    size: 'base-responsive',
-    leading: 'base',
-    marginBottom: 'base',
+    children:
+      'Mangroves protect the coast against storms, and give fish a place to grow. We plant new trees with the people who live there.',
   },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <P {...args}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec blandit augue eu sagittis
-          facilisis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per
-          inceptos himenaeos.
-        </P>
-      </div>
-    );
-  },
-};
+} satisfies Meta<typeof P>;
 
 export default meta;
 
-type Story = StoryObj<typeof P>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `base-responsive` for the text of a page, `base` for text in a tool or a small card, and `sm` or `xs` for notes. */
+export const Sizes: Story = {
+  render: () => (
+    <>
+      <P size='base-responsive'>We plant new trees with the people who live there.</P>
+      <P size='base'>We plant new trees with the people who live there.</P>
+      <P size='sm'>We plant new trees with the people who live there.</P>
+      <P size='xs'>We plant new trees with the people who live there.</P>
+    </>
+  ),
+};
+
+/** Use `center` for a short text on its own, such as in an empty list. Leave longer texts at the `start`. */
+export const Centered: Story = {
+  args: { alignment: 'center', children: 'You have no saved projects yet.' },
+};
