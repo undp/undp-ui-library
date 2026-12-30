@@ -101,6 +101,8 @@ TypeScript does not report these changes.
 - MarkdownRenderer shows lists and tables in the same text size as paragraphs.
 - The default Separator is darker.
 - Card has less space under the tag: 16px, with and without an image.
+- DrawerHeader lines up with the DrawerBody. Add `indented` to keep the title further to the right, as before.
+- Drawer has the same space on both sides when it opens from the top or the bottom.
 - StatCard uses the hover colour of the other cards.
 - VisualizationWidget always shows its filters above the chart in a small space, and people can't close them there.
 - P and H1 to H6 start on the right on right-to-left pages.

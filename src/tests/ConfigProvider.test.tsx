@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { ConfigProvider } from './ConfigProvider';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from './components/ui/dropdown-menu';
-import { Tabs, TabsList, TabsTrigger } from './components/ui/tabs';
+import { ConfigProvider } from '../ConfigProvider';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from '../components/ui/dropdown-menu';
+import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
 
 const root = document.documentElement;
 const getVar = (name: string) => root.style.getPropertyValue(name);

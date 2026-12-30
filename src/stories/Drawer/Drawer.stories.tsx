@@ -92,6 +92,58 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+/** On bigger screens, a drawer from the right or the left has more space on the left than on the right. From the top or the bottom, both sides are the same. */
+export const AllDirections: Story = {
+  argTypes: {
+    direction: { control: false },
+  },
+  render: ({ direction: _, ...args }) => (
+    <div className='flex flex-wrap gap-4'>
+      {(['right', 'left', 'top', 'bottom'] as const).map((direction) => (
+        <Drawer key={direction} {...args} direction={direction}>
+          <DrawerTrigger asChild>
+            <Button variant='outline'>From the {direction}</Button>
+          </DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>{PROJECTS[0].name}</DrawerTitle>
+              <DrawerDescription>{PROJECTS[0].place}</DrawerDescription>
+            </DrawerHeader>
+            <DrawerBody className='pb-12'>
+              <P>{PROJECTS[0].text}</P>
+              <DrawerClose asChild>
+                <Button variant='outline' endIcon='none'>
+                  Close
+                </Button>
+              </DrawerClose>
+            </DrawerBody>
+          </DrawerContent>
+        </Drawer>
+      ))}
+    </div>
+  ),
+};
+
+/** The title lines up with the body. With `indented` on the `DrawerHeader`, it starts further to the right. */
+export const IndentedHeader: Story = {
+  render: (args) => (
+    <Drawer {...args}>
+      <DrawerTrigger asChild>
+        <Button variant='outline'>About the project</Button>
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader indented>
+          <DrawerTitle>{PROJECTS[0].name}</DrawerTitle>
+          <DrawerDescription>{PROJECTS[0].place}</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>
+          <P>{PROJECTS[0].text}</P>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  ),
+};
+
 /** Use a `DrawerFooter` for buttons that people must always see, such as those of a list with filters. */
 export const WithFooter: Story = {
   render: (args) => (

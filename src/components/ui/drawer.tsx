@@ -95,6 +95,7 @@ function DrawerContent({
           'data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh]',
           'data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:w-[95%] sm:data-[vaul-drawer-direction=right]:w-[83.33%]',
           'data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-[95%] sm:data-[vaul-drawer-direction=left]:w-[83.33%]',
+          'data-[vaul-drawer-direction=left]:[--drawer-pr:--spacing(3)] data-[vaul-drawer-direction=right]:[--drawer-pr:--spacing(3)]',
           className,
         )}
         {...props}
@@ -133,13 +134,26 @@ function DrawerContent({
   return content;
 }
 
+const sidePadding = 'pr-3 pl-3 md:pr-(--drawer-pr,--spacing(11)) md:pl-11';
+
+type DrawerHeaderProps = React.ComponentProps<'div'> & {
+  /**
+   * Starts the title further to the right than the `DrawerBody`. With `false`, they line up.
+   * @default false
+   */
+  indented?: boolean;
+};
+
 /** Space at the top for the `DrawerTitle` and the `DrawerDescription`. */
-function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
+function DrawerHeader({ className, indented = false, ...props }: DrawerHeaderProps) {
   return (
     <div
       data-slot='drawer-header'
       className={cn(
-        'pt-17.5 pr-3 pb-4 pl-10.5 group-data-[vaul-drawer-direction=bottom]:pt-24 group-data-[vaul-drawer-direction=left]:pt-24 group-data-[vaul-drawer-direction=right]:pt-24 group-data-[vaul-drawer-direction=top]:pt-24 group-data-[vaul-drawer-direction=right]:pr-35 group-data-[vaul-drawer-direction=bottom]:pl-35 group-data-[vaul-drawer-direction=right]:pl-3 group-data-[vaul-drawer-direction=top]:pl-24 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:pt-24 md:pr-3 md:pb-6 md:pl-35 md:text-left',
+        'pt-17.5 pb-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:pt-24 md:pb-6 md:text-left',
+        indented
+          ? 'pr-(--drawer-pr,--spacing(10.5)) pl-10.5 md:pr-(--drawer-pr,--spacing(35)) md:pl-35'
+          : sidePadding,
         className,
       )}
       {...props}
@@ -147,18 +161,9 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-/** The main content of the drawer. */
+/** The main content of the drawer. On bigger screens, it has more space on the left than on the right. In a drawer from the top or the bottom, both sides are the same. */
 function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot='drawer-body'
-      className={cn(
-        'pr-3 pl-3 group-data-[vaul-drawer-direction=right]:pl-3 md:pl-11 md:group-data-[vaul-drawer-direction=right]:pr-11',
-        className,
-      )}
-      {...props}
-    />
-  );
+  return <div data-slot='drawer-body' className={cn(sidePadding, className)} {...props} />;
 }
 
 /** Content at the bottom, such as buttons. It stays on top of the body, so leave space under a long body. */

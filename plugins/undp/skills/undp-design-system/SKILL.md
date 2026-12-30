@@ -94,12 +94,27 @@ Read up to the line `export { }`. What comes after it is not useful. The file na
   ```
 
 - If a card has more than one link or button, the card itself is not a link: use `<Button asChild>` with a real link for each, and `hoverColor={false}` on the card.
+- A button in a card is always `variant='link'` or `variant='text'`, with `padding='none'` so that it lines up with the text: `link` to go to a page, `text` for an action such as "Show on map". Never `primary`, `outline` or `icon`, unless the user or a design asks for it.
 - If a card goes nowhere, use `hoverColor={false}` and no button.
 - Publications with a cover are a `ResourceCard`. Without a cover, use a `Card` without a `CardImage`, and don't make up a cover.
+- If a `ResourceCard` has a link or button, it says "Download" and has `endIcon='download'`, unless the user or a design asks for something else. The whole `ResourceCard` is already a link, so use a `span` here too:
+
+  ```tsx
+  <ResourceCard href={url}>
+    <ResourceCardImage imageSrc={cover} />
+    <ResourceCardContent>…</ResourceCardContent>
+    <ResourceCardFooter className='px-6 pb-6'>
+      <Button asChild variant='link' padding='none' endIcon='download'>
+        <span>Download</span>
+      </Button>
+    </ResourceCardFooter>
+  </ResourceCard>
+  ```
+
 - `StatCard` is grey, so put it in a white section.
 
 **Buttons**
-- At most one primary button in each section, for the most important action. Use `variant='outline'` or `variant='link'` for the rest.
+- At most one primary button in each section, for the most important action. Use `variant='outline'` or `variant='link'` for the rest. In a card, only use `link` or `text`: see "Cards".
 - For a link to another page, use `<Button asChild>` with a real link.
 
 **Forms and filters**
@@ -138,11 +153,77 @@ Read up to the line `export { }`. What comes after it is not useful. The file na
 - Missing numbers, quotes, names and sources: use a clear placeholder such as `[00]` or `[Name of the source, year]`. Never invent them. Real people read UNDP pages as facts.
 - Sites are in English, unless the user asks for more languages.
 
+## Coding guidelines (Karpathy)
+
+For all code that you write or change. From the [Karpathy guidelines](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md) (MIT), based on [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on the mistakes of AI tools in code.
+
+They are careful rather than fast. For very small tasks, use your judgment.
+
+**If they don't agree with the rest of this skill, the rest of this skill counts.** So don't stop to ask about details such as the look or the layout: use the defaults, and name them in your list of choices. Only ask first if the answer changes what you build, such as which page the user means or where the data comes from.
+
+### 1. Think Before Coding
+
+**Don't assume. Don't hide confusion. Surface tradeoffs.**
+
+Before implementing:
+- State your assumptions explicitly. If uncertain, ask.
+- If multiple interpretations exist, present them - don't pick silently.
+- If a simpler approach exists, say so. Push back when warranted.
+- If something is unclear, stop. Name what's confusing. Ask.
+
+### 2. Simplicity First
+
+**Minimum code that solves the problem. Nothing speculative.**
+
+- No features beyond what was asked.
+- No abstractions for single-use code.
+- No "flexibility" or "configurability" that wasn't requested.
+- No error handling for impossible scenarios.
+- If you write 200 lines and it could be 50, rewrite it.
+
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
+### 3. Surgical Changes
+
+**Touch only what you must. Clean up only your own mess.**
+
+When editing existing code:
+- Don't "improve" adjacent code, comments, or formatting.
+- Don't refactor things that aren't broken.
+- Match existing style, even if you'd do it differently.
+- If you notice unrelated dead code, mention it - don't delete it.
+
+When your changes create orphans:
+- Remove imports/variables/functions that YOUR changes made unused.
+- Don't remove pre-existing dead code unless asked.
+
+The test: Every changed line should trace directly to the user's request.
+
+### 4. Goal-Driven Execution
+
+**Define success criteria. Loop until verified.**
+
+Transform tasks into verifiable goals:
+- "Add validation" → "Write tests for invalid inputs, then make them pass"
+- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Refactor X" → "Ensure tests pass before and after"
+
+For multi-step tasks, state a brief plan:
+```
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+```
+
+Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+
 ## Checklist
 
 - [ ] The type check, the linter and the build pass
 - [ ] Looked at in a browser at about 375, 800, 1300 and 1600 pixels wide: no text runs out of its box, no column is very narrow or very wide. Long words and large numbers in cards are the most common problem, just after the number of columns goes up
 - [ ] One `H1`, and at most one primary button in each section
+- [ ] Every button in a card is `link` or `text`, unless the user or a design asked for another one
+- [ ] A link or button in a `ResourceCard` says "Download" and has the download icon, unless the user or a design asked for something else
 - [ ] The footer has the copyright and the terms of use
 - [ ] No padding on `PageSection`, no hex colours, no own cards, no real button in a link
 - [ ] A `Spacer` between each title and the cards, filters or charts under it, and cards that stand out from their section
