@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting started/Use with AI' />
+
+# Use with AI
+
+The plugin teaches an AI tool to build UNDP pages with this library. It helps the AI to choose the right components, follow the rules for pages, cards, forms and charts, and read the real props instead of guessing them. It also has example pages, and works with Figma designs.
+
+It is one skill, `undp-design-system`, in the open [Agent Skills](https://agentskills.io) format, so it also works in tools other than Claude.
+
+## Claude Code
+
+Run this in a Claude Code session:
+
+```
+/plugin marketplace add undp/undp-ui-library
+/plugin install undp@undp-ui-library
+/reload-plugins
+```
+
+To get the newest version later, run `/plugin marketplace update undp-ui-library`.
+
+## Codex, Cursor, GitHub Copilot, Gemini CLI and others
+
+Run this in the folder of your project. It uses the [skills](https://github.com/vercel-labs/skills) command line tool:
+
+```bash
+npx skills add undp/undp-ui-library
+```
+
+It asks which AI tools you use, and adds the skill to your project. Commit the new files, and everyone in your team has it. You can also name the tool in the command:
+
+- **Codex:** `npx skills add undp/undp-ui-library -a codex`
+- **Cursor:** `npx skills add undp/undp-ui-library -a cursor`
+- **GitHub Copilot:** `npx skills add undp/undp-ui-library -a github-copilot`
+- **Gemini CLI:** `npx skills add undp/undp-ui-library -a gemini-cli`
+
+To get the newest version later, run `npx skills update`.
+
+## An AI tool without skills
+
+Copy the folder [`plugins/undp/skills/undp-design-system`](https://github.com/undp/undp-ui-library/tree/main/plugins/undp/skills/undp-design-system) to your project. Then ask the AI to read its `SKILL.md` before it starts.
+
+## Use it
+
+Ask for what you need. The AI uses the skill when your request is about a UNDP page:
+
+```text
+Build a page with our publications, with a search field and a filter for the country.
+```
+
+If it doesn't, name the skill:
+
+- **Claude Code:** start your message with `/undp:undp-design-system`.
+- **Other tools:** write "Use the undp-design-system skill" in your message.
+
+At the end, the AI lists the choices it made, and which texts and numbers are only placeholders. Check these before you publish the page.
