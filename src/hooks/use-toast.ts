@@ -8,8 +8,11 @@ const TOAST_REMOVE_DELAY = 1000000;
 
 type ToasterToast = ToastProps & {
   id: string;
+  /** Short heading of the message. */
   title?: React.ReactNode;
+  /** Text under the title. */
   description?: React.ReactNode;
+  /** A `ToastAction` button, such as "Undo". */
   action?: ToastActionElement;
 };
 
@@ -136,6 +139,7 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, 'id'>;
 
+/** Shows a message in the `Toaster`. It gives back `dismiss` to close the message and `update` to change it. */
 function toast({ ...props }: Toast) {
   const id = genId();
 
@@ -173,6 +177,7 @@ const subscribe = (listener: () => void) => {
   };
 };
 
+/** Gives the messages that are in the `Toaster`, with `toast` to show a message and `dismiss` to close one or all of them. */
 function useToast() {
   const state = useSyncExternalStore(
     subscribe,

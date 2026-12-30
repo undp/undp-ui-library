@@ -11,6 +11,13 @@ import {
   NavigationMenuTrigger,
 } from './navigation-menu';
 
+/**
+ * The bar at the top of a site, with the logo, the menu and actions such as a login button.
+ *
+ * For the pages of one section, use `Sidebar`.
+ *
+ * Put a `HeaderLogoUnit` and a `HeaderMainNavUnit` in it. The `HeaderMainNavUnit` holds a `HeaderMenuUnit` with the links and the `HeaderActions`.
+ */
 function Header({ className, children, ...props }: React.HTMLAttributes<HTMLElement>) {
   return (
     <header
@@ -25,6 +32,7 @@ function Header({ className, children, ...props }: React.HTMLAttributes<HTMLElem
   );
 }
 
+/** The UNDP logo with the name of the site. */
 function HeaderLogoUnit({
   className,
   siteName,
@@ -34,10 +42,24 @@ function HeaderLogoUnit({
   siteSubNameUrl,
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
+  /** Name of the site. It links to the same page as the logo. */
   siteName: string;
+  /** Small text above the name, such as "UNDP" or the name of an office. */
   siteSubName?: string;
+  /**
+   * Page that the small text links to.
+   * @default https://www.undp.org/
+   */
   siteSubNameUrl?: string;
+  /**
+   * Page that the logo and the name link to. Usually the home page of the site.
+   * @default ./
+   */
   hyperlink?: string;
+  /**
+   * Language of the logo: `fr` and `es` show the PNUD logo.
+   * @default en
+   */
   locale?: 'en' | 'fr' | 'es';
 }) {
   return (
@@ -79,6 +101,7 @@ function HeaderLogoUnit({
   );
 }
 
+/** Holds the menu and the actions. On a small screen, it shows a menu button that opens them. Its content is then in the page twice, so don't use an `id` in it. */
 function HeaderMainNavUnit({
   className,
   children,
@@ -129,12 +152,14 @@ function HeaderMainNavUnit({
   );
 }
 
+/** The links of the menu. Put `HeaderMenuLink`s and `HeaderMenuDropdown`s in it. */
 function HeaderMenuUnit({
   className,
   children,
   align = 'center',
   ...props
 }: React.HTMLAttributes<HTMLDivElement> & {
+  /** Place of the links on a large screen: in the middle, or at the end next to the actions. */
   align?: 'center' | 'end';
 }) {
   return (
@@ -151,6 +176,7 @@ function HeaderMenuUnit({
   );
 }
 
+/** Holds what comes after the menu, such as a button or a `LanguageSwitcher`. */
 function HeaderActions({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
@@ -162,6 +188,7 @@ function HeaderActions({ className, children, ...props }: React.HTMLAttributes<H
   );
 }
 
+/** A menu item that opens a list of links. */
 function HeaderMenuDropdown({
   label,
   items,
@@ -170,19 +197,25 @@ function HeaderMenuDropdown({
   isResponsive = true,
   showArrowInMobile = true,
 }: {
+  /** Text of the menu item. */
   label: string;
+  /** The links in the list. Each `label` must be different. Use `target` to open a link in a new tab. */
   items: { label: string; href?: string; target?: string }[];
+  /** Classes for the parts: `trigger` for the menu item, `menu` for the list and `item` for each link. They don't change the list on a small screen. */
   classNames?: {
     trigger?: string;
     menu?: string;
     item?: string;
   };
+  /** Inline styles for the same parts as `classNames`. */
   styles?: {
     trigger?: React.CSSProperties;
     menu?: React.CSSProperties;
     item?: React.CSSProperties;
   };
+  /** Shows the links as a plain list on a small screen. With `false`, it is a dropdown on every screen. */
   isResponsive?: boolean;
+  /** Shows an arrow after each link on a small screen. */
   showArrowInMobile?: boolean;
 }) {
   return (
@@ -236,6 +269,7 @@ function HeaderMenuDropdown({
   );
 }
 
+/** One link in the menu. */
 function HeaderMenuLink({
   children,
   className,
@@ -244,6 +278,7 @@ function HeaderMenuLink({
   target,
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  /** Shows an arrow after the link on a small screen. */
   showArrowInMobile?: boolean;
 }) {
   return (

@@ -4,8 +4,16 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows a list of actions when people click a button, such as edit, share and delete.
+ *
+ * To choose a value in a form, use `DropdownSelect`. For links in the header, use `HeaderMenuDropdown`. For other content, use `Popover`.
+ *
+ * Put a `DropdownMenuTrigger` and a `DropdownMenuContent` with `DropdownMenuItem`s in it. It opens and closes on its own: use `open` with `onOpenChange` to do that from your own code.
+ */
 const DropdownMenu = DropdownMenuPrimitive.Root;
 
+/** Opens the menu. It is a button without style: use `asChild` with a `Button` in it. */
 const DropdownMenuTrigger = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
@@ -20,15 +28,20 @@ const DropdownMenuTrigger = React.forwardRef<
 ));
 DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
 
+/** Keeps items that belong together in one group for screen readers. To show the group, add a `DropdownMenuSeparator`. */
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
+/** Adds a menu at the end of the page. Put it around `DropdownMenuSubContent`. `DropdownMenuContent` already does this. */
 const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
 
+/** A menu inside the menu. Put a `DropdownMenuSubTrigger` and a `DropdownMenuSubContent` in it. */
 const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 
+/** The item that opens a menu inside the menu. It has an arrow at the end. */
 const DropdownMenuSubTrigger = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
+    /** Adds space before the text, so that it lines up with the items that have an icon. */
     inset?: boolean;
   }
 >(({ className, inset, children, ...props }, ref) => (
@@ -47,6 +60,7 @@ const DropdownMenuSubTrigger = React.forwardRef<
 ));
 DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
 
+/** The list of a menu inside the menu. */
 const DropdownMenuSubContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubContent>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubContent>
@@ -62,9 +76,14 @@ const DropdownMenuSubContent = React.forwardRef<
 ));
 DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
 
+/** The list with the items. Use `align` and `side` to change its place. */
 const DropdownMenuContent = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content> & {
+    /**
+     * Adds the menu at the end of the page. With `false`, it stays where you put it in the page.
+     * @default true
+     */
     inPortal?: boolean;
   }
 >(({ className, sideOffset = 4, inPortal = true, ...props }, ref) => {
@@ -91,9 +110,11 @@ const DropdownMenuContent = React.forwardRef<
 
 DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
 
+/** One action. Use `onSelect` to run it, and `disabled` when it is not possible now. */
 const DropdownMenuItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
+    /** Adds space before the text, so that it lines up with the items that have an icon. */
     inset?: boolean;
   }
 >(({ className, inset, ...props }, ref) => (
@@ -109,9 +130,11 @@ const DropdownMenuItem = React.forwardRef<
 ));
 DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
 
+/** A heading for the items under it. People can't choose it. */
 const DropdownMenuLabel = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
+    /** Adds space before the text, so that it lines up with the items that have an icon. */
     inset?: boolean;
   }
 >(({ className, inset, ...props }, ref) => (
@@ -123,6 +146,7 @@ const DropdownMenuLabel = React.forwardRef<
 ));
 DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
 
+/** A line between groups of items. */
 const DropdownMenuSeparator = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>

@@ -9,6 +9,10 @@ const tabVariants = cva(
   'inline-flex text-base rtl:[direction:rtl] uppercase font-bold justify-center whitespace-nowrap border-b-2 border-stroke-sm p-0 pb-2 mt-3 mr-6 -mb-0.5 transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-ring disabled:pointer-events-none disabled:opacity-disabled',
   {
     variants: {
+      /**
+       * Colour of the line under the open tab, such as `primary` or `sdg-5`.
+       * @default primary
+       */
       color: {
         primary: 'data-[state=active]:border-primary',
         secondary: 'data-[state=active]:border-secondary',
@@ -73,6 +77,13 @@ const tabVariants = cva(
 
 const TabContext = React.createContext<VariantProps<typeof tabVariants>>({ color: undefined });
 
+/**
+ * Splits content into parts, and shows one part at a time.
+ *
+ * To let people see more than one part, use `Accordion`. To choose between a few options, such as a map or a table, use `SegmentedControl`. For links to other pages, use `Sidebar` or `Header`.
+ *
+ * Put a `TabsList` with a `TabsTrigger` for each tab in it, and a `TabsContent` with the same `value`. Don't use spaces in a `value`. Set `defaultValue` to open a tab at the start, or no tab is open. Use `value` with `onValueChange` if you keep the state yourself.
+ */
 const Tabs = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> & VariantProps<typeof tabVariants>
@@ -86,6 +97,7 @@ const Tabs = React.forwardRef<
 });
 Tabs.displayName = TabsPrimitive.Root.displayName;
 
+/** The row with the tabs. Give it an `aria-label` that says what the tabs are about. */
 const TabsList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.List>
@@ -101,6 +113,7 @@ const TabsList = React.forwardRef<
 ));
 TabsList.displayName = TabsPrimitive.List.displayName;
 
+/** One tab. Its `value` must be the same as the one of its `TabsContent`. */
 const TabsTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>
@@ -113,6 +126,7 @@ const TabsTrigger = React.forwardRef<
 
 TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
 
+/** The content of one tab. It is only in the page while its tab is open. */
 const TabsContent = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Content>

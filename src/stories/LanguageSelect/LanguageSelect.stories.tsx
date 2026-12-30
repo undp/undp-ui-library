@@ -1,56 +1,49 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { useState } from 'react';
+import { fn } from 'storybook/test';
+import { LanguageSwitcher, P } from '@/index';
 
-import { LanguageSwitcher } from '@/index';
+const OPTIONS = [
+  { id: 'en', label: 'English' },
+  { id: 'fr', label: 'Français' },
+  { id: 'es', label: 'Español' },
+];
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof LanguageSwitcher>;
+const TEXTS: Record<string, string> = {
+  en: 'United Nations Development Programme',
+  fr: 'Programme des Nations Unies pour le développement',
+  es: 'Programa de las Naciones Unidas para el Desarrollo',
+};
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Components/Language Select',
   component: LanguageSwitcher,
   tags: ['autodocs'],
-  args: {
-    options: [
-      {
-        label: 'English',
-        id: 'en',
-      },
-      {
-        label: 'Français',
-        id: 'fr',
-      },
-      {
-        label: 'Español',
-        id: 'es',
-      },
-    ],
-    defaultValue: 'en',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <LanguageSwitcher
-          {...args}
-          onValueChange={(d) => {
-            // biome-ignore lint/suspicious/noConsole: This is to test in storybook
-            console.log('Change:', d);
-          }}
-        />
-      </div>
-    );
-  },
-};
+  args: { options: OPTIONS, defaultValue: 'en', onValueChange: fn() },
+} satisfies Meta<typeof LanguageSwitcher>;
 
 export default meta;
 
-type Story = StoryObj<typeof LanguageSwitcher>;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  // The trigger has no accessible name.
-  parameters: { a11y: { test: 'todo' } },
+export const Default: Story = {};
+
+/** Use `value` with `onValueChange` to change the text of the page. Set `lang` on the text, so that screen readers say it right. */
+export const ChangesThePage: Story = {
+  render: function Render() {
+    const [language, setLanguage] = useState('en');
+    return (
+      <div className='flex flex-col items-start gap-4'>
+        <LanguageSwitcher
+          options={OPTIONS}
+          defaultValue='en'
+          value={language}
+          onValueChange={setLanguage}
+        />
+        <P marginBottom='none' lang={language}>
+          {TEXTS[language]}
+        </P>
+      </div>
+    );
+  },
 };

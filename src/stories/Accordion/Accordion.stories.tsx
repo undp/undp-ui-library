@@ -1,122 +1,91 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, P } from '@/index';
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/index';
+const VARIANTS = ['primary', 'secondary', 'tertiary', 'quaternary'] as const;
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Accordion>;
+const QUESTIONS = [
+  {
+    value: 'who',
+    title: 'Who can apply for a grant?',
+    text: 'Community groups that work on nature and climate.',
+  },
+  {
+    value: 'how',
+    title: 'How do I apply?',
+    text: 'Send the form with a short plan to the country office. You can write it in English, French or Spanish.',
+  },
+  {
+    value: 'when',
+    title: 'When do I get an answer?',
+    text: 'The country office tells you when you send the form.',
+  },
+];
 
-const meta: Meta<PagePropsAndCustomArgs> = {
+const ITEMS = QUESTIONS.map(({ value, title, text }) => (
+  <AccordionItem key={value} value={value}>
+    <AccordionTrigger>{title}</AccordionTrigger>
+    <AccordionContent>{text}</AccordionContent>
+  </AccordionItem>
+));
+
+const meta = {
   title: 'Components/Accordion',
   component: Accordion,
+  subcomponents: { AccordionItem, AccordionTrigger, AccordionContent },
   tags: ['autodocs'],
   argTypes: {
-    variant: {
-      control: { type: 'select' },
-      options: ['primary', 'secondary', 'tertiary', 'quaternary'],
-      defaultValue: { summary: 'primary' },
+    type: {
+      control: 'inline-radio',
+      options: ['single', 'multiple'],
+      description: 'Lets people open one item at a time, or any number of items.',
     },
     collapsible: {
-      control: { type: 'inline-radio' },
-      options: [true, false],
-      defaultValue: { summary: false },
+      control: 'boolean',
+      description: "Lets people close the open item. Only for `type='single'`.",
+      table: { type: { summary: 'boolean' }, defaultValue: { summary: 'false' } },
     },
-    color: {
-      control: { type: 'select' },
-      options: [
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'foreground',
-        'surface',
-        'error',
-        'warning',
-        'info',
-        'success',
-        'male',
-        'female',
-        'urban',
-        'rural',
-        'child',
-        'adolescent',
-        'young-adult',
-        'adult',
-        'older-adult',
-        'red',
-        'orange',
-        'yellow',
-        'lime',
-        'green',
-        'teal',
-        'azure',
-        'blue',
-        'violet',
-        'pink',
-        'sdg-1',
-        'sdg-2',
-        'sdg-3',
-        'sdg-4',
-        'sdg-5',
-        'sdg-6',
-        'sdg-7',
-        'sdg-8',
-        'sdg-9',
-        'sdg-10',
-        'sdg-11',
-        'sdg-12',
-        'sdg-13',
-        'sdg-14',
-        'sdg-15',
-        'sdg-16',
-        'sdg-17',
-      ],
-      defaultValue: { summary: 'primary' },
-    },
-    type: {
-      control: { type: 'inline-radio' },
-      options: ['single', 'multiple'],
-      defaultValue: { summary: 'single' },
-    },
+    children: { control: false },
   },
-  args: {
-    variant: 'primary',
-    collapsible: false,
-    type: 'single',
-    color: 'primary',
-  },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Accordion {...args}>
-          <AccordionItem value='item-1'>
-            <AccordionTrigger>Is it accessible?</AccordionTrigger>
-            <AccordionContent>Yes. It adheres to the WAI-ARIA design pattern.</AccordionContent>
-          </AccordionItem>
-          <AccordionItem value='item-2'>
-            <AccordionTrigger>Is it styled?</AccordionTrigger>
-            <AccordionContent>
-              Yes. It comes with default styles that matches the other components&apos; aesthetic.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value='item-3'>
-            <AccordionTrigger>Is it animated?</AccordionTrigger>
-            <AccordionContent>
-              Yes. It&apos;s animated by default, but you can disable it if you prefer.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
-    );
-  },
-};
+  args: { type: 'single', collapsible: true, children: ITEMS },
+} satisfies Meta<typeof Accordion>;
 
 export default meta;
 
-type Story = StoryObj<typeof Accordion>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `primary` for questions that stand on their own, and the others inside other content or where there is little space. */
+export const Variants: Story = {
+  render: () => (
+    <div className='grid gap-12 lg:grid-cols-2'>
+      {VARIANTS.map((variant) => (
+        <div key={variant}>
+          <P size='sm'>{variant}</P>
+          <Accordion type='single' collapsible variant={variant}>
+            {ITEMS}
+          </Accordion>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** Use `type='multiple'` when people want to compare the items, and `defaultValue` to open the most important ones. */
+export const MultipleOpen: Story = {
+  render: () => (
+    <Accordion type='multiple' defaultValue={['who', 'how']}>
+      {ITEMS}
+    </Accordion>
+  ),
+};
+
+/** Use `reverse` with the `tertiary` or `quaternary` variant on a dark background. */
+export const OnDarkBackground: Story = {
+  args: { variant: 'tertiary', reverse: true, color: 'background', defaultValue: 'who' },
+  render: (args) => (
+    <div className='bg-foreground p-8'>
+      <Accordion {...args} />
+    </div>
+  ),
+};

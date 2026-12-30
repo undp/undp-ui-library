@@ -3,8 +3,16 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows more about a link when people move the mouse over it or go to it with the keyboard.
+ *
+ * For a hint of a few words about a button, use `Tooltip`. For content that people can click, use `Popover`.
+ *
+ * Put a `HoverCardTrigger` and a `HoverCardContent` in it. It doesn't open on a touch screen, and screen readers don't read it out. Only use it for content that people can also find in another place, such as on the page of the link.
+ */
 const HoverCard = HoverCardPrimitive.Root;
 
+/** The link that shows the card. Without an `href`, people can't reach it with the keyboard. */
 const HoverCardTrigger = React.forwardRef<
   React.ComponentRef<typeof HoverCardPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Trigger>
@@ -19,6 +27,7 @@ const HoverCardTrigger = React.forwardRef<
 ));
 
 HoverCardTrigger.displayName = 'HoverCardTrigger';
+/** The card. It stays where you put it in the page, so a parent that hides its overflow can cut it off, and a `p` can't hold it. */
 const HoverCardContent = React.forwardRef<
   React.ComponentRef<typeof HoverCardPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Content>

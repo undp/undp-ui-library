@@ -30,6 +30,10 @@ const toastVariants = cva(
   'group bg-background pointer-events-auto relative shadow-xs flex w-full text-content-primary items-center justify-between flex gap-2 overflow-hidden rounded-sm border border-stroke p-4 pr-6 transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full sm:data-[state=open]:slide-in-from-bottom-full',
   {
     variants: {
+      /**
+       * What the message is about. All but `default` have a coloured line at the top, an icon and a coloured title.
+       * @default default
+       */
       variant: {
         default: 'border border-stroke',
         success: 'border-t-4 border-success',
@@ -71,6 +75,7 @@ const Toast = React.forwardRef<
 });
 Toast.displayName = ToastPrimitives.Root.displayName;
 
+/** A button in a toast, such as "Undo". Use it in `action` of `toast()`. Say in `altText` how people can do the same without the toast, because it disappears. */
 const ToastAction = React.forwardRef<
   React.ComponentRef<typeof ToastPrimitives.Action>,
   React.ComponentPropsWithoutRef<typeof ToastPrimitives.Action>

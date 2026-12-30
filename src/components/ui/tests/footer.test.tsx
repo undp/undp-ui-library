@@ -23,6 +23,24 @@ test('is the footer of the page, and gets className and other props', () => {
   expect(footer.contains(screen.getByText('Content'))).toBe(true);
 });
 
+test('only FooterContent limits the width, and className can change it', () => {
+  const { rerender } = render(
+    <Footer>
+      <FooterContent>Content</FooterContent>
+    </Footer>,
+  );
+  const content = screen.getByText('Content');
+  expect(content.parentElement).toBe(screen.getByRole('contentinfo'));
+  expect(content.classList.contains('sm:w-[83.333%]')).toBe(true);
+  rerender(
+    <Footer>
+      <FooterContent className='sm:w-full'>Content</FooterContent>
+    </Footer>,
+  );
+  expect(content.classList.contains('sm:w-full')).toBe(true);
+  expect(content.classList.contains('sm:w-[83.333%]')).toBe(false);
+});
+
 test.each([
   [undefined, 'undp-logo-white.svg'],
   ['en', 'undp-logo-white.svg'],
@@ -32,6 +50,24 @@ test.each([
   const { container } = render(<FooterLogoUnit locale={locale} />);
   expect(screen.getByRole('img').getAttribute('src')?.endsWith(`/${file}`)).toBe(true);
   expect(container.firstElementChild?.hasAttribute('locale')).toBe(false);
+});
+
+test.each([
+  [undefined, 'United Nations Development Programme', 'Terms of use'],
+  ['en', 'United Nations Development Programme', 'Terms of use'],
+  ['fr', 'Programme des Nations Unies pour le développement', "Conditions d'utilisation"],
+  ['es', 'Programa de las Naciones Unidas para el Desarrollo', 'Términos de uso'],
+] as const)('locale %s translates the name, the copyright and the terms of use', (locale, name, terms) => {
+  const { container } = render(
+    <>
+      <FooterLogoUnit locale={locale} />
+      <FooterCopyrightUnit locale={locale} />
+    </>,
+  );
+  expect(screen.getByRole('heading').innerHTML.replace('<br>', ' ')).toBe(name);
+  expect(screen.getByText(`© ${name}`)).toBeTruthy();
+  expect(getLink(terms).href).toBe('https://www.undp.org/copyright-terms-use');
+  expect(container.lastElementChild?.hasAttribute('locale')).toBe(false);
 });
 
 test('the logo links to undp.org, unless there is a link', () => {

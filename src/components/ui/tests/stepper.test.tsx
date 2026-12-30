@@ -13,11 +13,11 @@ test.each([
   [1, [false, false, false]],
   [3, [true, true, false]],
   [4, [true, true, true]],
-])('with currentStep={%s}, finished steps have a check instead of a number', (currentStep, finished) => {
+])('with currentStep={%s}, finished steps have a check and a text for screen readers', (currentStep, finished) => {
   render(<Stepper steps={steps} currentStep={currentStep} />);
   const items = screen.getAllByRole('listitem');
   expect(items.map((item) => item.querySelector('svg') !== null)).toEqual(finished);
-  expect(items.map((item) => /\d/.test(item.textContent))).toEqual(finished.map((done) => !done));
+  expect(items.map((item) => /^Completed step \d/.test(item.textContent))).toEqual(finished);
 });
 
 test('shows the steps in an ordered list that gets className and other props', () => {

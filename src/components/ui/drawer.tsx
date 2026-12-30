@@ -4,6 +4,13 @@ import { useSyncExternalStore } from 'react';
 import { Drawer as DrawerPrimitive } from 'vaul';
 import { cn } from '@/lib/utils';
 
+/**
+ * Slides content in from a side of the page, and blocks the page until people close it.
+ *
+ * For content in the middle of the page, use `Modal`. For something small next to the button people clicked, use `Popover`.
+ *
+ * Put a `DrawerTrigger` and a `DrawerContent` in it. To open or close it from your own code, use `open` with `onOpenChange`. Always put a `DrawerTitle` in the content, because screen readers use it as the name. A drawer from the top or the bottom has no close button, so add a `DrawerClose`.
+ */
 function Drawer({ direction, ...props }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return (
     <DrawerPrimitive.Root
@@ -17,18 +24,22 @@ function Drawer({ direction, ...props }: React.ComponentProps<typeof DrawerPrimi
   );
 }
 
+/** Opens the drawer. It is a button without style: use `asChild` with a `Button` in it. */
 function DrawerTrigger({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
   return <DrawerPrimitive.Trigger data-slot='drawer-trigger' {...props} />;
 }
 
+/** Adds the drawer at the end of the page. `DrawerContent` already does this. */
 function DrawerPortal({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
   return <DrawerPrimitive.Portal data-slot='drawer-portal' {...props} />;
 }
 
+/** Closes the drawer. Use `asChild` with a `Button` in it. */
 function DrawerClose({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
   return <DrawerPrimitive.Close data-slot='drawer-close' {...props} />;
 }
 
+/** The blurred layer between the page and the drawer. `DrawerContent` already has one. */
 function DrawerOverlay({
   className,
   ...props
@@ -48,13 +59,19 @@ function DrawerOverlay({
 const subscribe = () => () => {};
 
 type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> & {
+  /**
+   * Adds the drawer at the end of the page. With `false`, it stays where you put it in the page.
+   * @default true
+   */
   inPortal?: boolean;
+  /** Classes for the parts: `overlay` for the layer behind the drawer, and `closeButton` for the round button. */
   classNames?: {
     overlay?: string;
     closeButton?: string;
   };
 };
 
+/** The drawer itself, with the layer behind it. From the left or the right, it also has a round close button. */
 function DrawerContent({
   className,
   children,
@@ -116,6 +133,7 @@ function DrawerContent({
   return content;
 }
 
+/** Space at the top for the `DrawerTitle` and the `DrawerDescription`. */
 function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -129,6 +147,7 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** The main content of the drawer. */
 function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -142,6 +161,7 @@ function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** Content at the bottom, such as buttons. It stays on top of the body, so leave space under a long body. */
 function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
@@ -152,6 +172,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
+/** The heading, and the name that screen readers read out. */
 function DrawerTitle({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
   return (
     <DrawerPrimitive.Title
@@ -162,6 +183,7 @@ function DrawerTitle({ ...props }: React.ComponentProps<typeof DrawerPrimitive.T
   );
 }
 
+/** Short text under the title. Screen readers read it out when the drawer opens. */
 function DrawerDescription({ ...props }: React.ComponentProps<typeof DrawerPrimitive.Description>) {
   return (
     <DrawerPrimitive.Description

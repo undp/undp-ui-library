@@ -1,92 +1,134 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: Any for args */
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { Button, P, ToastAction, Toaster, toast } from '@/index';
 
-import { Button, Toaster, useToast } from '@/index';
+const VARIANTS = ['default', 'success', 'info', 'warning', 'error'] as const;
 
-function ToastButton() {
-  const { toast } = useToast();
-
-  return (
-    <div className='p-4'>
-      <Button
-        onClick={() => {
-          // define 'toast' as  const { toast } = useToast();
-          toast({
-            title: 'Notification Title',
-            variant: 'error',
-            description: 'This is a sample toast message.',
-            duration: 3000,
-          });
-        }}
-      >
-        Show Toast
+const meta: Meta<Parameters<typeof toast>[0]> = {
+  title: 'Components/ToastButton',
+  component: Toaster,
+  subcomponents: { ToastAction },
+  tags: ['autodocs'],
+  argTypes: {
+    title: { control: 'text', description: 'Short heading of the message.' },
+    description: { control: 'text', description: 'Text under the title.' },
+    variant: {
+      control: 'select',
+      options: VARIANTS,
+      description:
+        'What the message is about. All but `default` have a coloured line at the top, an icon and a coloured title.',
+      table: { defaultValue: { summary: 'default' } },
+    },
+    duration: {
+      control: 'number',
+      description: 'Time in milliseconds until the message disappears.',
+      table: { defaultValue: { summary: '5000' } },
+    },
+    action: { control: false, description: 'A `ToastAction` button, such as "Undo".' },
+  },
+  args: { title: 'Report saved', description: 'You can find it in your documents.' },
+  render: (args) => (
+    <>
+      <Button endIcon='none' onClick={() => toast(args)}>
+        Save report
       </Button>
       <Toaster />
-    </div>
-  );
-}
-
-const meta: Meta<typeof ToastButton> = {
-  title: 'Components/ToastButton',
-  component: ToastButton,
-  tags: ['autodocs'],
-  args: {},
-  argTypes: {},
-  decorators: [
-    (Story) => (
-      <div>
-        <Story />
-      </div>
-    ),
-  ],
+    </>
+  ),
 };
 
 export default meta;
-type Story = StoryObj<typeof ToastButton>;
+
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
+/** Use `duration` to give people more time for a longer text. Change the controls to try your own message. */
 export const ConfigurableToast: Story = {
-  render: (args, { globals: { theme, direction, language } }) => {
-    const { toast } = useToast();
+  args: {
+    title: 'You are offline',
+    description: 'Your changes are kept on this device until you have a connection again.',
+    variant: 'warning',
+    duration: 10000,
+  },
+  render: (args) => (
+    <>
+      <Button endIcon='none' onClick={() => toast(args)}>
+        Show message
+      </Button>
+      <Toaster />
+    </>
+  ),
+};
 
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
+/** Use a `variant` that fits what happened, so that people see it before they read the text. */
+export const Variants: Story = {
+  render: () => (
+    <>
+      <div className='flex flex-wrap gap-4'>
         <Button
+          variant='outline'
+          endIcon='none'
+          onClick={() => toast({ variant: 'success', title: 'Application sent' })}
+        >
+          Success
+        </Button>
+        <Button
+          variant='outline'
+          endIcon='none'
+          onClick={() => toast({ variant: 'info', title: 'There is a new version of this page' })}
+        >
+          Info
+        </Button>
+        <Button
+          variant='outline'
+          endIcon='none'
+          onClick={() => toast({ variant: 'warning', title: 'You will be logged out soon' })}
+        >
+          Warning
+        </Button>
+        <Button
+          variant='outline'
+          endIcon='none'
+          onClick={() => toast({ variant: 'error', title: 'The file could not be uploaded' })}
+        >
+          Error
+        </Button>
+      </div>
+      <Toaster />
+    </>
+  ),
+};
+
+/** Use a `ToastAction` to let people undo what they did, instead of asking them to confirm it first. */
+export const WithUndo: Story = {
+  render: function Render() {
+    const [archived, setArchived] = useState(false);
+    return (
+      <>
+        <P>Annual report: {archived ? 'archived' : 'active'}</P>
+        <Button
+          endIcon='none'
+          disabled={archived}
           onClick={() => {
+            setArchived(true);
             toast({
-              title: (args as any).title,
-              description: (args as any).description,
-              variant: (args as any).variant,
-              duration: (args as any).duration,
+              title: 'Report archived',
+              action: (
+                <ToastAction
+                  altText='Open the archive to restore the report'
+                  onClick={() => setArchived(false)}
+                >
+                  Undo
+                </ToastAction>
+              ),
             });
           }}
         >
-          Click here
+          Archive
         </Button>
         <Toaster />
-      </div>
+      </>
     );
-  },
-  tags: ['autodocs'],
-  args: {
-    title: 'Custom Notification',
-    description: 'This toast message can be configured through Storybook controls.',
-    variant: 'default',
-    duration: 5000,
-  },
-  argTypes: {
-    variant: {
-      control: 'select',
-      options: ['default', 'error', 'success', 'warning', 'info'],
-    },
-    duration: { control: { type: 'number' } },
-    title: { control: 'text' },
-    description: { control: 'text' },
   },
 };

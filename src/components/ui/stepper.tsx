@@ -3,6 +3,13 @@ import type React from 'react';
 
 import { cn } from '@/lib/utils';
 
+/**
+ * Shows the steps of a long task, such as an application form, and where people are in it.
+ *
+ * People can't click the steps: to let them switch between parts, use `Tabs`.
+ *
+ * Give it an `aria-label` that says what the steps are for. The steps are always in one row, so keep the titles short.
+ */
 function Stepper({
   className,
   steps,
@@ -10,16 +17,20 @@ function Stepper({
   classNames,
   ...props
 }: React.HTMLAttributes<HTMLOListElement> & {
+  /** Classes for the list. */
   className?: string;
+  /** Classes for each step: `finished` for the steps before the current one, `active` for the current step and `unfinished` for the steps after it. */
   classNames?: {
     unfinished?: string;
     finished?: string;
     active?: string;
   };
+  /** The steps in the right order. Every `title` must be different. The `description` is a short text under the title. */
   steps: {
     title: string;
     description?: string;
   }[];
+  /** Number of the step where people are. The first step is 1. With 0, no step has started. With one more than the number of steps, all steps are finished. */
   currentStep?: number;
 }) {
   return (
@@ -56,7 +67,10 @@ function Stepper({
               )}
             >
               {i + 1 < currentStep ? (
-                <CheckIcon className='h-4 w-4 shrink-0 stroke-background' />
+                <>
+                  <div className='sr-only'>Completed step {i + 1}</div>
+                  <CheckIcon className='h-4 w-4 shrink-0 stroke-background' />
+                </>
               ) : (
                 <div
                   className={

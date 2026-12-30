@@ -1,63 +1,88 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-import { HeaderMenuDropdown, HeaderMenuLink } from '@/components/ui/header';
 import {
   Button,
   Header,
   HeaderActions,
   HeaderLogoUnit,
   HeaderMainNavUnit,
+  HeaderMenuDropdown,
+  HeaderMenuLink,
   HeaderMenuUnit,
+  LanguageSwitcher,
 } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof Header>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'UI/Header',
   component: Header,
-  tags: ['autodocs'],
-  render: (_args, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${direction} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <Header>
-          <HeaderLogoUnit hyperlink='./' siteName='Data Futures Exchange' siteSubName='UNDP' />
-          <HeaderMainNavUnit>
-            <HeaderMenuUnit>
-              <HeaderMenuLink>Nav 1</HeaderMenuLink>
-              <HeaderMenuLink>Nav 2</HeaderMenuLink>
-              <HeaderMenuLink>Nav 3</HeaderMenuLink>
-              <HeaderMenuDropdown
-                label='Nav 4'
-                items={[
-                  {
-                    label: 'Page 1',
-                  },
-                  {
-                    label: 'Page 2',
-                  },
-                  {
-                    label: 'Page 3',
-                  },
-                ]}
-              />
-            </HeaderMenuUnit>
-            <HeaderActions>
-              <Button>Log in</Button>
-            </HeaderActions>
-          </HeaderMainNavUnit>
-        </Header>
-      </div>
-    );
+  subcomponents: {
+    HeaderLogoUnit,
+    HeaderMainNavUnit,
+    HeaderMenuUnit,
+    HeaderMenuLink,
+    HeaderMenuDropdown,
+    HeaderActions,
   },
-};
+  tags: ['autodocs'],
+  render: (args) => (
+    <Header {...args}>
+      <HeaderLogoUnit hyperlink='#home' siteName='Data Futures Exchange' siteSubName='UNDP' />
+      <HeaderMainNavUnit>
+        <HeaderMenuUnit>
+          <HeaderMenuLink href='#about'>About</HeaderMenuLink>
+          <HeaderMenuLink href='#data'>Data</HeaderMenuLink>
+          <HeaderMenuDropdown
+            label='Topics'
+            items={[
+              { label: 'Climate', href: '#climate' },
+              { label: 'Energy', href: '#energy' },
+              { label: 'Governance', href: '#governance' },
+            ]}
+          />
+        </HeaderMenuUnit>
+        <HeaderActions>
+          <Button>Log in</Button>
+        </HeaderActions>
+      </HeaderMainNavUnit>
+    </Header>
+  ),
+} satisfies Meta<typeof Header>;
 
 export default meta;
 
-type Story = StoryObj<typeof Header>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use `align='end'` for a short menu, and put a `LanguageSwitcher` in the actions of a site in more than one language. */
+export const WithLanguages: Story = {
+  render: (args) => (
+    <Header {...args}>
+      <HeaderLogoUnit hyperlink='#home' siteName='Climate Promise' siteSubName='UNDP' />
+      <HeaderMainNavUnit>
+        <HeaderMenuUnit align='end'>
+          <HeaderMenuLink href='#news'>News</HeaderMenuLink>
+          <HeaderMenuLink href='#contact'>Contact</HeaderMenuLink>
+        </HeaderMenuUnit>
+        <HeaderActions>
+          <LanguageSwitcher
+            defaultValue='en'
+            options={[
+              { id: 'en', label: 'English' },
+              { id: 'fr', label: 'Français' },
+              { id: 'es', label: 'Español' },
+            ]}
+          />
+        </HeaderActions>
+      </HeaderMainNavUnit>
+    </Header>
+  ),
+};
+
+/** Use only a `HeaderLogoUnit` for a site with one page, such as a dashboard. */
+export const WithoutMenu: Story = {
+  render: (args) => (
+    <Header {...args}>
+      <HeaderLogoUnit hyperlink='#home' siteName='Energy dashboard' />
+    </Header>
+  ),
+};
