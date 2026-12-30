@@ -59,7 +59,7 @@ const PageWideCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttribute
     <div
       ref={ref}
       {...props}
-      className={cn('card-content flex flex-col justify-between pl-4 rtl:pr-4 rtl:pl-0', className)}
+      className={cn('card-content flex flex-col justify-between pl-0 pr-0 md:pl-4 md:rtl:pr-4 rtl:pl-0', className)}
     />
   ),
 );
@@ -76,7 +76,7 @@ const PageWideCardContainer = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} {...props} className={cn('flex flex-row items-stretch gap-6', className)} />
+  <div ref={ref} {...props} className={cn('flex flex-col items-stretch gap-6 md:flex-row flex-wrap-reverse', className)} />
 ));
 PageWideCardContainer.displayName = 'PageWideCardContainer';
 
