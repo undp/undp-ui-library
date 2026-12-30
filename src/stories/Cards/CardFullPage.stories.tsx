@@ -62,7 +62,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Put the image first to show it on the other side, such as for every second card in a list. */
+/** Put the image first to show it on the other side, such as for every second card in a list. On phones, the image is above the text in both. */
 export const ImageFirst: Story = {
   args: { imageWidth: 'sm' },
   render: (args) => (

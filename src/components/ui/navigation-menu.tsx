@@ -4,12 +4,22 @@ import { NavigationMenu as NavigationMenuPrimitive } from 'radix-ui';
 import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
+/**
+ * A menu of links to pages, with items that open a panel of more links.
+ *
+ * For the menu of a site, use `Header`: it already has this menu, and works on phones. For a list of actions, use `DropdownMenu`.
+ *
+ * Put a `NavigationMenuList` in it, with a `NavigationMenuItem` for each item. An item is a `NavigationMenuLink`, or a `NavigationMenuTrigger` with a `NavigationMenuContent`. Give it an `aria-label` if the page has more than one menu.
+ *
+ * It keeps track of the open item itself. Use `value` with `onValueChange` to control it.
+ */
 function NavigationMenu({
   className,
   children,
   viewport = true,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  /** With `true`, all the items open in one shared panel under the menu. With `false`, each item opens its own panel. */
   viewport?: boolean;
 }) {
   return (
@@ -28,6 +38,7 @@ function NavigationMenu({
   );
 }
 
+/** The row of items. */
 function NavigationMenuList({
   className,
   ...props
@@ -41,6 +52,7 @@ function NavigationMenuList({
   );
 }
 
+/** One item of the menu. */
 function NavigationMenuItem({
   className,
   ...props
@@ -54,10 +66,12 @@ function NavigationMenuItem({
   );
 }
 
+/** Classes of the `NavigationMenuTrigger`, to give a `NavigationMenuLink` in the row the same look. */
 const navigationMenuTriggerStyle = cva(
   'group/navigation-menu-trigger font-bold text-base text-content-primary uppercase md:font-medium md:text-sm inline-flex h-9 w-max items-center justify-center rounded-base px-2.5 py-1.5 text-sm font-medium transition-all outline-none hover:text-content-secondary focus:text-content-secondary focus-visible:ring-3 focus-visible:ring-foreground/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-disabled',
 );
 
+/** The button with an arrow that opens the `NavigationMenuContent` of its item. */
 function NavigationMenuTrigger({
   className,
   children,
@@ -78,6 +92,7 @@ function NavigationMenuTrigger({
   );
 }
 
+/** The panel with the links of one item. */
 function NavigationMenuContent({
   className,
   ...props
@@ -112,6 +127,7 @@ function NavigationMenuViewport({
   );
 }
 
+/** One link. Add `active` for the page that is open. */
 function NavigationMenuLink({
   className,
   ...props
@@ -128,6 +144,7 @@ function NavigationMenuLink({
   );
 }
 
+/** A small arrow from the panel to the open item. Put it in the `NavigationMenuList`, after the items. It needs `viewport={false}` on the `NavigationMenu`: the shared panel covers it. */
 function NavigationMenuIndicator({
   className,
   ...props
@@ -141,7 +158,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div className='relative top-[60%] h-2 w-2 rotate-45 rounded-tl-base' />
+      <div className='relative top-[60%] h-2 w-2 rotate-45 rounded-tl-base bg-surface' />
     </NavigationMenuPrimitive.Indicator>
   );
 }

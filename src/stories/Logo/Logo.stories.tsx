@@ -1,34 +1,29 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
-
 import { UNDPLogo } from '@/index';
 
-type PagePropsAndCustomArgs = React.ComponentProps<typeof UNDPLogo>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta: Meta<typeof UNDPLogo> = {
   title: 'Icons/Logo',
   component: UNDPLogo,
   tags: ['autodocs'],
-  argTypes: {
-    variant: {
-      control: { type: 'inline-radio' },
-      options: ['blue', 'white'],
-      defaultValue: { summary: 'blue' },
-    },
-    width: {
-      control: { type: 'number' },
-      defaultValue: { summary: 60 },
-    },
-  },
-  args: {
-    variant: 'blue',
-    width: 60,
-  },
-  render: ({ ...args }) => <UNDPLogo {...args} />,
 };
 
 export default meta;
 
-type Story = StoryObj<typeof UNDPLogo>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use the `white` logo on a dark background or a photo. */
+export const OnADarkBackground: Story = {
+  args: { variant: 'white' },
+  render: (args) => (
+    <div className='w-fit bg-blue-600 p-6'>
+      <UNDPLogo {...args} />
+    </div>
+  ),
+};
+
+/** Use `locale` on a page in French or Spanish. Then also give the `alt` in that language. */
+export const OtherLanguages: Story = {
+  args: { locale: 'fr', alt: 'Logo du PNUD' },
+};

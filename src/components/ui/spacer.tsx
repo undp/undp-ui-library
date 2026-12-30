@@ -5,6 +5,10 @@ import { cn } from '@/lib/utils';
 
 const spacerVariants = cva('h-0 w-full', {
   variants: {
+    /**
+     * Height of the space, from 2px (`xs`) to 160px (`9xl`).
+     * @default base
+     */
     size: {
       xs: 'py-px',
       sm: 'py-[2px]',
@@ -24,6 +28,11 @@ const spacerVariants = cva('h-0 w-full', {
   defaultVariants: { size: 'base' },
 });
 
+/**
+ * Empty space between two blocks that are above each other.
+ *
+ * For a line between them, use `Separator`. For the space under a text, use the `marginBottom` of that text. For items in columns, use `Grid`.
+ */
 const Spacer = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof spacerVariants>

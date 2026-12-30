@@ -6,16 +6,16 @@ import { cn } from '@/lib/utils';
 const cardVariants = cva('flex flex-col items-stretch w-full', {
   variants: {
     /**
-     * Width of the image. The content gets the rest. `zero` hides the image.
+     * Width of the image. The content gets the rest. `zero` hides the image. On phones, the image is as wide as the card.
      * @default base
      */
     imageWidth: {
-      zero: '[&_.card-img]:hidden [&_.card-content]:w-full',
-      xs: '[&_.card-img]:w-1/4 [&_.card-content]:w-3/4',
-      sm: '[&_.card-img]:w-1/3 [&_.card-content]:w-2/3',
-      base: '[&_.card-img]:w-1/2 [&_.card-content]:w-1/2',
-      lg: '[&_.card-img]:w-2/3 [&_.card-content]:w-1/3',
-      xl: '[&_.card-img]:w-3/4 [&_.card-content]:w-1/4',
+      zero: '[&_.card-img]:hidden',
+      xs: 'sm:[&_.card-img]:w-1/4 sm:[&_.card-content]:w-3/4',
+      sm: 'sm:[&_.card-img]:w-1/3 sm:[&_.card-content]:w-2/3',
+      base: 'sm:[&_.card-img]:w-1/2 sm:[&_.card-content]:w-1/2',
+      lg: 'sm:[&_.card-img]:w-2/3 sm:[&_.card-content]:w-1/3',
+      xl: 'sm:[&_.card-img]:w-3/4 sm:[&_.card-content]:w-1/4',
     },
   },
   defaultVariants: { imageWidth: 'base' },
@@ -36,7 +36,7 @@ interface CardProps
  *
  * For a list of items, use `Card` in a `Grid`. For one item without an image next to it, use `FeaturedCard`.
  *
- * Put a `PageWideCardTag` and a `PageWideCardContainer` in it. The `PageWideCardContainer` holds a `PageWideCardContent` and a `PageWideCardImage`, in the order you want to see them.
+ * Put a `PageWideCardTag` and a `PageWideCardContainer` in it. The `PageWideCardContainer` holds a `PageWideCardContent` and a `PageWideCardImage`, in the order you want to see them. On phones, the image is always above the text.
  */
 const PageWideCard = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, border, imageWidth, ...props }, ref) => (
@@ -59,7 +59,10 @@ const PageWideCardContent = React.forwardRef<HTMLDivElement, React.HTMLAttribute
     <div
       ref={ref}
       {...props}
-      className={cn('card-content flex flex-col justify-between pl-0 pr-0 md:pl-4 md:rtl:pr-4 rtl:pl-0', className)}
+      className={cn(
+        'card-content flex w-full flex-col justify-between sm:pl-4 sm:rtl:pr-4 sm:rtl:pl-0',
+        className,
+      )}
     />
   ),
 );
@@ -71,12 +74,16 @@ const PageWideCardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 );
 PageWideCardHeader.displayName = 'PageWideCardHeader';
 
-/** The row with the text and the image. It stays a row on small screens. */
+/** The row with the text and the image. On phones, they are under each other. */
 const PageWideCardContainer = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} {...props} className={cn('flex flex-col items-stretch gap-6 md:flex-row flex-wrap-reverse', className)} />
+  <div
+    ref={ref}
+    {...props}
+    className={cn('flex flex-col items-stretch gap-6 sm:flex-row', className)}
+  />
 ));
 PageWideCardContainer.displayName = 'PageWideCardContainer';
 
@@ -157,7 +164,12 @@ const PageWideCardImage = React.forwardRef<
     alt?: string;
   }
 >(({ className, alt = '', ...props }, ref) => (
-  <img ref={ref} {...props} alt={alt} className={cn('card-img object-cover', className)} />
+  <img
+    ref={ref}
+    {...props}
+    alt={alt}
+    className={cn('card-img w-full object-cover max-sm:order-first', className)}
+  />
 ));
 PageWideCardImage.displayName = 'PageWideCardImage';
 

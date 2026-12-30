@@ -6,6 +6,10 @@ import { cn } from '@/lib/utils';
 
 const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block box-border', {
   variants: {
+    /**
+     * Colour of the circle.
+     * @default primary
+     */
     color: {
       primary: 'border-primary !border-b-stroke',
       secondary: 'border-secondary !border-b-stroke',
@@ -62,6 +66,10 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
       >,
       string
     >,
+    /**
+     * Size of the circle: 24, 32 or 48px.
+     * @default base
+     */
     size: {
       sm: 'border-[2px] h-6 w-6',
       base: 'border-[4px] h-8 w-8',
@@ -77,9 +85,17 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
 interface SpinnerProps
   extends Omit<React.ComponentProps<'span'>, 'color'>,
     VariantProps<typeof loaderVariants> {
+  /** Hides the spinner if it is `false`. */
   show?: boolean;
 }
 
+/**
+ * A turning circle that shows that something is loading.
+ *
+ * For a grey block in the place and size of the content, use `Skeleton`.
+ *
+ * Put a text in it, such as "Loading projects". Without it, screen readers have nothing to say. `className` goes to the circle.
+ */
 export function Spinner({ size, color, show = true, children, className, ...props }: SpinnerProps) {
   return (
     <span

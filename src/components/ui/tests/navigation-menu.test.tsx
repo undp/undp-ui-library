@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { expect, test, vi } from 'vitest';
 import {
   NavigationMenu,
   NavigationMenuContent,
+  NavigationMenuIndicator,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
@@ -69,4 +70,36 @@ test('className goes to each part and other props to the nav', () => {
   expect(screen.getByRole('link').classList.contains('my-link')).toBe(true);
   expect(screen.getByRole('link').closest('.my-content')).not.toBeNull();
   expect(nav.querySelector('ul.my-list > li.my-item > .my-trigger')).not.toBeNull();
+});
+
+test('the indicator only shows when an item is open, and has a color', async () => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(private callback: () => void) {}
+      observe() {
+        this.callback();
+      }
+      unobserve() {}
+    },
+  );
+  const getMenu = (value: string) => (
+    <NavigationMenu value={value} viewport={false}>
+      <NavigationMenuList>
+        <NavigationMenuItem value='topics'>
+          <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
+          <NavigationMenuContent>Climate</NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuIndicator className='my-indicator' />
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+  const { container, rerender, unmount } = render(getMenu(''));
+  expect(container.querySelector('.my-indicator')).toBeNull();
+  rerender(getMenu('topics'));
+  await waitFor(() => expect(container.querySelector('.my-indicator')).not.toBeNull());
+  const mark = container.querySelector('.my-indicator')?.firstElementChild;
+  expect(mark?.classList.contains('bg-surface')).toBe(true);
+  unmount();
+  vi.unstubAllGlobals();
 });

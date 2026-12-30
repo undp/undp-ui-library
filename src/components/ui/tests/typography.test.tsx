@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
-import { H1, H2, H3, H4, H5, H6, P } from '../typography';
+import { Code, H1, H2, H3, H4, H5, H6, Metric, P } from '../typography';
 
 test.each([
   ['H1', H1, 'font-heading'],
@@ -49,8 +49,40 @@ describe.each([
     expect(textSizes(screen.getByText('Text'))).toEqual(['text-lg']);
   });
 
+  test('starts at the side where the language starts, unless alignment changes it', () => {
+    const { rerender } = render(<Component>Text</Component>);
+    const { classList } = screen.getByText('Text');
+    expect(classList.contains('text-start')).toBe(true);
+    rerender(<Component alignment='end'>Text</Component>);
+    expect(classList.contains('text-end')).toBe(true);
+    expect(classList.contains('text-start')).toBe(false);
+  });
+
   test('a bottom margin in className replaces the default one', () => {
     render(<Component className='mb-0'>Text</Component>);
     expect(bottomMargins(screen.getByText('Text'))).toEqual(['mb-0']);
   });
+});
+
+test('Metric starts at the side where the language starts, and className can change it', () => {
+  const { rerender } = render(<Metric>120</Metric>);
+  const getAlignment = () =>
+    [...screen.getByText('120').classList].filter((name) =>
+      ['text-start', 'text-center', 'text-left', 'text-right'].includes(withoutVariant(name)),
+    );
+  expect(getAlignment()).toEqual(['text-start']);
+  rerender(<Metric className='text-center'>120</Metric>);
+  expect(getAlignment()).toEqual(['text-center']);
+});
+
+test('Code takes weight and className', () => {
+  render(
+    <Code weight='bold' className='my-code'>
+      projects.csv
+    </Code>,
+  );
+  const { classList } = screen.getByText('projects.csv');
+  expect(classList.contains('font-bold')).toBe(true);
+  expect(classList.contains('font-normal')).toBe(false);
+  expect(classList.contains('my-code')).toBe(true);
 });

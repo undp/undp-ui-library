@@ -28,3 +28,8 @@ test('is horizontal by default, and gets className, ref and other props', () => 
   expect(ref.current?.classList.contains('my-separator')).toBe(true);
   expect(ref.current?.dataset.test).toBe('yes');
 });
+
+test('is dark enough to see by default', () => {
+  render(<Separator />);
+  expect(screen.getByRole('separator').classList.contains('bg-surface-md')).toBe(true);
+});

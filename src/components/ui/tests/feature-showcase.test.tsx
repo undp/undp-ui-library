@@ -60,3 +60,11 @@ test('says which section is open', () => {
   expect(screen.getByRole('button', { name: 'One', pressed: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Two', pressed: false })).toBeTruthy();
 });
+
+test('only the slide that people see can be used', () => {
+  const items = ['A', 'B', 'C'].map((content) => ({ headerImage: 'a.png', content }));
+  const { container } = render(<FeatureShowcaseCard sections={[{ section: 'One', items }]} />);
+  expect(screen.getByText('A').closest('[inert]')).toBeNull();
+  expect(screen.getByText('B').closest('[inert]')).toBeTruthy();
+  expect(container.querySelectorAll('[inert]')).toHaveLength(2);
+});

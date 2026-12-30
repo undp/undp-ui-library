@@ -152,3 +152,15 @@ test('a list has the same text size as a paragraph', () => {
   rerender(<MarkdownRenderer text={text} size='base-responsive' />);
   expect(getItem().contains('text-p-responsive')).toBe(true);
 });
+
+test('a table has the same text size as a paragraph', () => {
+  const text = 'Hello\n\n| Name |\n| --- |\n| North |';
+  const { rerender } = render(<MarkdownRenderer text={text} />);
+  const getCells = () =>
+    [screen.getByRole('columnheader'), screen.getByRole('cell')].map((cell) =>
+      ['text-base', 'text-p-responsive'].filter((name) => cell.classList.contains(name)),
+    );
+  expect(getCells()).toEqual([['text-base'], ['text-base']]);
+  rerender(<MarkdownRenderer text={text} size='base-responsive' />);
+  expect(getCells()).toEqual([['text-p-responsive'], ['text-p-responsive']]);
+});

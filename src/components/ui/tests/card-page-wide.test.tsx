@@ -17,14 +17,14 @@ test('has a border unless border is false, and imageWidth sets the image width',
   const { rerender } = render(<PageWideCard>Card</PageWideCard>);
   const card = screen.getByText('Card');
   expect(card.classList.contains('border-t-2')).toBe(true);
-  expect(card.classList.contains('[&_.card-img]:w-1/2')).toBe(true);
+  expect(card.classList.contains('sm:[&_.card-img]:w-1/2')).toBe(true);
   rerender(
     <PageWideCard border={false} imageWidth='xs'>
       Card
     </PageWideCard>,
   );
   expect(card.classList.contains('border-t-2')).toBe(false);
-  expect(card.classList.contains('[&_.card-img]:w-1/4')).toBe(true);
+  expect(card.classList.contains('sm:[&_.card-img]:w-1/4')).toBe(true);
   expect(card.getAttributeNames()).toEqual(['class']);
 });
 
@@ -62,4 +62,19 @@ test.each(parts)('%s: className, ref and other props go to its element', (_name,
   expect(element.tagName).toBe(tag);
   expect(element.classList.contains('my-part')).toBe(true);
   expect(element.dataset.test).toBe('yes');
+});
+
+test('on phones the image is above the text and both are as wide as the card', () => {
+  render(
+    <PageWideCardContainer data-testid='row'>
+      <PageWideCardContent>Text</PageWideCardContent>
+      <PageWideCardImage src='a.png' alt='School' />
+    </PageWideCardContainer>,
+  );
+  const row = screen.getByTestId('row').classList;
+  expect(row.contains('flex-col')).toBe(true);
+  expect(row.contains('sm:flex-row')).toBe(true);
+  expect(screen.getByText('Text').classList.contains('w-full')).toBe(true);
+  expect(screen.getByRole('img').classList.contains('w-full')).toBe(true);
+  expect(screen.getByRole('img').classList.contains('max-sm:order-first')).toBe(true);
 });

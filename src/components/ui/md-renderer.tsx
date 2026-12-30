@@ -90,16 +90,42 @@ const defaultComponents: MarkdownComponents = {
     />
   ),
 
-  table: ({ className, ...props }) => <Table {...props} className={useClass('table', cn(useSize() === 'base' && 'text-base', className))} />,
+  table: ({ className, ...props }) => (
+    <Table
+      {...props}
+      className={useClass('table', cn(useSize() === 'base' && 'text-base', className))}
+    />
+  ),
   thead: ({ className, ...props }) => (
-    <TableHeader {...props} className={useClass('thead', cn(useSize() === 'base' && 'text-base', className))} />
+    <TableHeader
+      {...props}
+      className={useClass('thead', cn(useSize() === 'base' && 'text-base', className))}
+    />
   ),
-  th: ({ className, ...props }) => <TableHead {...props} className={useClass('th', cn(useSize() === 'base' && 'text-base', className))} />,
+  th: ({ className, ...props }) => (
+    <TableHead
+      {...props}
+      className={useClass('th', cn(useSize() === 'base' && 'text-base', className))}
+    />
+  ),
   tbody: ({ className, ...props }) => (
-    <TableBody {...props} className={useClass('tbody', cn(useSize() === 'base' && 'text-base', className))} />
+    <TableBody
+      {...props}
+      className={useClass('tbody', cn(useSize() === 'base' && 'text-base', className))}
+    />
   ),
-  tr: ({ className, ...props }) => <TableRow {...props} className={useClass('tr', cn(useSize() === 'base' && 'text-base', className))} />,
-  td: ({ className, ...props }) => <TableCell {...props} className={useClass('td', cn(useSize() === 'base' && 'text-base', className))} />,
+  tr: ({ className, ...props }) => (
+    <TableRow
+      {...props}
+      className={useClass('tr', cn(useSize() === 'base' && 'text-base', className))}
+    />
+  ),
+  td: ({ className, ...props }) => (
+    <TableCell
+      {...props}
+      className={useClass('td', cn(useSize() === 'base' && 'text-base', className))}
+    />
+  ),
 };
 
 /**

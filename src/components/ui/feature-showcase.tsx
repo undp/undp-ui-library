@@ -140,10 +140,11 @@ function FeatureShowcaseCard(props: {
       <div className='mx-auto w-full'>
         <div className='relative overflow-hidden' ref={emblaRef}>
           <div className='flex'>
-            {items.map((d) => (
+            {items.map((d, i) => (
               <div
                 className='min-w-0 flex-[0_0_100%] border-b-16'
                 key={`${d.section}_${d.index}`}
+                inert={i !== selectedIndex}
                 style={{ borderColor: d.stripColor || 'var(--blue-600)' }}
               >
                 <div className='flex h-full flex-col'>

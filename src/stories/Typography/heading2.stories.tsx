@@ -1,39 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type React from 'react';
+import { H2, P } from '@/index';
 
-import { H2 } from '@/index';
-
-type PagePropsAndCustomArgs = React.ComponentProps<typeof H2>;
-
-const meta: Meta<PagePropsAndCustomArgs> = {
+const meta = {
   title: 'Typography/Heading 2',
   component: H2,
   tags: ['autodocs'],
-  argTypes: {
-    marginBottom: {
-      control: { type: 'select' },
-      options: ['none', '2xs', 'xs', 'sm', 'base-responsive', 'base', 'lg', 'xl'],
-      defaultValue: { summary: 'base-responsive' },
-    },
-    className: { control: { type: 'text' } },
-  },
-  args: { marginBottom: 'base-responsive' },
-  render: ({ ...args }, { globals: { theme, direction, language } }) => {
-    return (
-      <div
-        dir={direction}
-        className={`p-4 ${theme} ${language} ${
-          theme === 'dark' ? 'bg-surface-2xl' : 'bg-primary-white'
-        }`}
-      >
-        <H2 {...args}>Heading 2</H2>
-      </div>
-    );
-  },
-};
+  args: { children: 'Our projects' },
+} satisfies Meta<typeof H2>;
 
 export default meta;
 
-type Story = StoryObj<typeof H2>;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Use a small `marginBottom` if the text under it belongs close to the title. */
+export const WithText: Story = {
+  args: { marginBottom: 'xs' },
+  render: (args) => (
+    <>
+      <H2 {...args} />
+      <P>See where we work, and what we do with our partners.</P>
+    </>
+  ),
+};

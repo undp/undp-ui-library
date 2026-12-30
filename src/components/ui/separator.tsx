@@ -6,10 +6,18 @@ import { cn } from '@/lib/utils';
 
 const separatorVariants = cva('', {
   variants: {
+    /**
+     * Direction of the line. A `vertical` line needs a parent with `flex`, and gets as high as that parent.
+     * @default horizontal
+     */
     orientation: {
       horizontal: 'w-full',
       vertical: 'h-auto',
     },
+    /**
+     * How thick the line is, from 1px to 6px.
+     * @default xs
+     */
     thickness: {
       xs: '',
       sm: '',
@@ -18,6 +26,10 @@ const separatorVariants = cva('', {
       xl: '',
       '2xl': '',
     },
+    /**
+     * Colour of the line.
+     * @default surface-md
+     */
     color: {
       primary: 'bg-primary',
       secondary: 'bg-secondary',
@@ -149,11 +161,18 @@ const separatorVariants = cva('', {
   ],
   defaultVariants: {
     orientation: 'horizontal',
-    color: 'surface',
+    color: 'surface-md',
     thickness: 'xs',
   },
 });
 
+/**
+ * A line between two parts of the page.
+ *
+ * For only space, use `Spacer`. For a line with a text in it, use `Marker` with `variant='separator'`.
+ *
+ * Screen readers say that there is a separator. Add `decorative` if the line has no meaning.
+ */
 const Separator = React.forwardRef<
   React.ComponentRef<typeof SeparatorPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof SeparatorPrimitive.Root> &

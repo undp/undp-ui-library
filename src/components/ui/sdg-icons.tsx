@@ -19,6 +19,7 @@ import {
 } from '../icons/icons';
 
 interface Props {
+  /** Number of the goal. */
   sdg:
     | '1'
     | '2'
@@ -54,10 +55,22 @@ interface Props {
     | 15
     | 16
     | 17;
+  /**
+   * Width and height in pixels.
+   * @default 161
+   */
   size?: number;
+  /** With `true`, the icon is white on the colour of the goal. With `false`, only the icon has that colour. */
   background: boolean;
 }
 
+/**
+ * The official icon of one of the 17 Sustainable Development Goals (SDGs).
+ *
+ * For a bar with the colours of the goals, use `SDGBorder`.
+ *
+ * Its name for screen readers is only "SDG 1 icon", so write the name of the goal next to it.
+ */
 function SDGIcons(props: Props) {
   const { sdg, size, background } = props;
   switch (`${sdg}`) {

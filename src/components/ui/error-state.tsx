@@ -8,6 +8,10 @@ const errorStateVariants = cva(
   'flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center',
   {
     variants: {
+      /**
+       * Colour of the background.
+       * @default surface
+       */
       backgroundColor: {
         background: 'bg-background',
         'background-soft': 'bg-background-soft',
@@ -34,6 +38,13 @@ const errorStateVariants = cva(
   },
 );
 
+/**
+ * A message in the place of content that could not be loaded, such as a chart or a list.
+ *
+ * For a short message at the edge of the screen, use `toast`. For an error under a form field, use the `error` of that field.
+ *
+ * It fills its parent. Screen readers read it as soon as it appears. `children` are between the text and the button.
+ */
 function ErrorState({
   description = 'Error loading',
   actionButton,
@@ -43,7 +54,9 @@ function ErrorState({
   ...props
 }: React.HTMLAttributes<HTMLDivElement> &
   VariantProps<typeof errorStateVariants> & {
+    /** What went wrong. */
     description?: string;
+    /** A button under the text, such as one to try again. */
     actionButton?: React.ReactNode;
   }) {
   return (

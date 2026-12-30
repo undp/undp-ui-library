@@ -198,7 +198,9 @@ interface ConfigDataType {
 
 interface ConfigProviderProps {
   children: ReactNode;
+  /** Your own colours, fonts and sizes. See the page "Theme configuration". It changes the whole page, not only what is inside. */
   config?: ConfigDataType;
+  /** Turns the page around for a right-to-left language, such as Arabic. */
   rtl?: boolean;
 }
 
@@ -226,6 +228,7 @@ const setAccentGroup = (themeVariables: ThemeVariableTypes, name: string, group?
   setVar(themeVariables, `--${name}-600`, group['600']);
 };
 
+/** Changes the look of all the components, or turns the page around for a right-to-left language. Put it once around your app. */
 export const ConfigProvider = ({ children, config, rtl }: ConfigProviderProps) => {
   useEffect(() => {
     if (config) {
