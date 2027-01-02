@@ -54,7 +54,7 @@ test('passes variant to its parts, also when it changes', () => {
   expect(screen.getByRole('navigation').hasAttribute('variant')).toBe(false);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Breadcrumb', Breadcrumb, 'NAV'],
   ['BreadcrumbList', BreadcrumbList, 'OL'],
   ['BreadcrumbItem', BreadcrumbItem, 'LI'],
@@ -62,7 +62,7 @@ const parts: [string, ElementType, string][] = [
   ['BreadcrumbPage', BreadcrumbPage, 'SPAN'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

@@ -7,13 +7,13 @@ import {
   ToastAction,
   ToastClose,
   ToastDescription,
-  type ToastProps,
+  type ToastPropsType,
   ToastProvider,
   ToastTitle,
   ToastViewport,
 } from '../toast';
 
-const Example = (props: ToastProps) => (
+const Example = (props: ToastPropsType) => (
   <ToastProvider>
     <Toast {...props}>
       <ToastTitle>Report deleted</ToastTitle>

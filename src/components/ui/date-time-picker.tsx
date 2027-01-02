@@ -8,7 +8,7 @@ import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 import { Separator } from './separator';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
+type SingleCalendarPropsType = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
 
 const dateTimePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
@@ -52,14 +52,15 @@ const dateTimePickerVariants = cva(
   },
 );
 
-const getNextAllowed = (value: number, count: number, disabled: number[]) =>
-  Array.from({ length: count }, (_, i) => (value + i) % count).find((i) => !disabled.includes(i)) ??
-  value;
+const getNextAllowed = (value: number, noOfOptions: number, disabled: number[]) =>
+  Array.from({ length: noOfOptions }, (_, option) => (value + option) % noOfOptions).find(
+    (option) => !disabled.includes(option),
+  ) ?? value;
 
 const getNextAllowedDay = (disabledDates: Matcher | Matcher[] = []) => {
   const today = startOfDay(new Date());
   return (
-    Array.from({ length: 366 }, (_, i) => addDays(today, i)).find(
+    Array.from({ length: 366 }, (_, noOfDays) => addDays(today, noOfDays)).find(
       (day) => !dateMatchModifiers(day, disabledDates),
     ) ?? today
   );
@@ -93,7 +94,7 @@ export function DateTimePicker({
   disabledMinutes = [],
   placeholder = 'Pick a date and time',
   ...props
-}: SingleCalendarProps &
+}: SingleCalendarPropsType &
   VariantProps<typeof dateTimePickerVariants> & {
     /** Use it in the `htmlFor` of a `Label`. */
     id?: string;
@@ -205,23 +206,27 @@ export function DateTimePicker({
                   <p className='sticky top-0 mb-0 bg-surface font-bold text-content-primary text-sm'>
                     HH
                   </p>
-                  {Array.from({ length: 24 }, (_, i) => (
+                  {Array.from({ length: 24 }, (_, hourOption) => (
                     <button
                       // biome-ignore lint/suspicious/noArrayIndexKey: This array is not expected to change
-                      key={i}
+                      key={hourOption}
                       type='button'
                       className={cn(
                         'mb-0 cursor-pointer rounded-sm p-1 text-content-primary text-sm hover:bg-surface hover:text-content-primary disabled:pointer-events-none disabled:opacity-disabled',
-                        i === hour &&
+                        hourOption === hour &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      aria-pressed={i === hour}
+                      aria-pressed={hourOption === hour}
                       onClick={() =>
-                        updateDate(displayDate ?? getNextAllowedDay(disabledDates), i, minute)
+                        updateDate(
+                          displayDate ?? getNextAllowedDay(disabledDates),
+                          hourOption,
+                          minute,
+                        )
                       }
-                      disabled={disabledHours.includes(i)}
+                      disabled={disabledHours.includes(hourOption)}
                     >
-                      {String(i).padStart(2, '0')}
+                      {String(hourOption).padStart(2, '0')}
                     </button>
                   ))}
                 </div>
@@ -232,23 +237,27 @@ export function DateTimePicker({
                   <p className='sticky top-0 mb-0 bg-surface font-bold text-content-primary text-sm'>
                     MM
                   </p>
-                  {Array.from({ length: 60 }, (_, i) => (
+                  {Array.from({ length: 60 }, (_, minuteOption) => (
                     <button
                       // biome-ignore lint/suspicious/noArrayIndexKey: This array is not expected to change
-                      key={i}
+                      key={minuteOption}
                       type='button'
                       className={cn(
                         'mb-0 cursor-pointer rounded-sm p-1 text-content-primary text-sm hover:bg-surface hover:text-content-primary disabled:pointer-events-none disabled:opacity-disabled',
-                        i === minute &&
+                        minuteOption === minute &&
                           'bg-surface-hard font-bold text-content-primary hover:bg-surface-hard-hover',
                       )}
-                      aria-pressed={i === minute}
+                      aria-pressed={minuteOption === minute}
                       onClick={() =>
-                        updateDate(displayDate ?? getNextAllowedDay(disabledDates), hour, i)
+                        updateDate(
+                          displayDate ?? getNextAllowedDay(disabledDates),
+                          hour,
+                          minuteOption,
+                        )
                       }
-                      disabled={disabledMinutes.includes(i)}
+                      disabled={disabledMinutes.includes(minuteOption)}
                     >
-                      {String(i).padStart(2, '0')}
+                      {String(minuteOption).padStart(2, '0')}
                     </button>
                   ))}
                 </div>

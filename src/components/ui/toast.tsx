@@ -160,17 +160,17 @@ const ToastDescription = React.forwardRef<
 ));
 ToastDescription.displayName = 'ToastDescription';
 
-type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>;
+type ToastPropsType = React.ComponentPropsWithoutRef<typeof Toast>;
 
-type ToastActionElement = React.ReactElement<typeof ToastAction>;
+type ToastActionElementType = React.ReactElement<typeof ToastAction>;
 
 export {
   Toast,
   ToastAction,
-  type ToastActionElement,
+  type ToastActionElementType,
   ToastClose,
   ToastDescription,
-  type ToastProps,
+  type ToastPropsType,
   ToastProvider,
   ToastTitle,
   ToastViewport,

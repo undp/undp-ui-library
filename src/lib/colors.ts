@@ -1,4 +1,4 @@
-export const colorGroups = {
+export const COLOR_GROUPS = {
   brand: ['primary', 'secondary', 'tertiary', 'quaternary'],
   status: ['warning', 'success', 'error', 'info'],
   accent: ['red', 'orange', 'yellow', 'lime', 'green', 'teal', 'azure', 'blue', 'violet', 'pink'],
@@ -46,5 +46,5 @@ export const colorGroups = {
   ],
 } as const;
 
-export type ColorName<Group extends keyof typeof colorGroups = keyof typeof colorGroups> =
-  (typeof colorGroups)[Group][number];
+export type ColorNameType<Group extends keyof typeof COLOR_GROUPS = keyof typeof COLOR_GROUPS> =
+  (typeof COLOR_GROUPS)[Group][number];

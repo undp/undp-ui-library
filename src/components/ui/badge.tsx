@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
@@ -131,7 +131,7 @@ const badgeVariants = cva(
           '[--badge:var(--color-categorical-adult-light)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-categorical-adult)]',
         'older-adult':
           '[--badge:var(--color-categorical-older-adult-light)] [--badge-ink:var(--color-content-primary)] [--badge-outline:var(--color-categorical-older-adult)]',
-      } satisfies Record<ColorName, string>,
+      } satisfies Record<ColorNameType, string>,
       /**
        * How round the corners are.
        * @default full

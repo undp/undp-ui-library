@@ -2,11 +2,11 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, Minus } from 'lucide-react';
 import { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import React, { useId, useState } from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Label } from './label';
 
-const checkBoxVariants = cva(
+const checkboxVariants = cva(
   'peer h-4 w-4 shrink-0 rounded bg-background focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled',
   {
     variants: {
@@ -68,7 +68,7 @@ const checkBoxVariants = cva(
         pink: 'border-accent-pink group-hover:border-accent-pink-light',
       } satisfies Record<
         Exclude<
-          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
           'background'
         >,
         string
@@ -157,7 +157,7 @@ const checkVariants = cva('h-4 w-4', {
       pink: 'stroke-accent-pink',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'background'
       >,
       string
@@ -182,7 +182,7 @@ const checkVariants = cva('h-4 w-4', {
 const Checkbox = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> &
-    VariantProps<typeof checkBoxVariants> & {
+    VariantProps<typeof checkboxVariants> & {
       /** Text next to the box. A click on it also changes the checkbox. Without it, set an `aria-label`. */
       label?: string;
       /** Classes for the parts: `label` for the text, `checkbox` for the box and `icon` for the tick or dash. `className` goes to the element around them. */
@@ -206,7 +206,7 @@ const Checkbox = React.forwardRef<
           props.onCheckedChange?.(checked);
         }}
         ref={ref}
-        className={cn(checkBoxVariants({ color, borderWeight, rounded }), classNames?.checkbox)}
+        className={cn(checkboxVariants({ color, borderWeight, rounded }), classNames?.checkbox)}
         id={id}
       >
         <CheckboxPrimitive.Indicator
@@ -230,4 +230,4 @@ Checkbox.displayName = 'Checkbox';
 
 export { Checkbox };
 
-export type CheckboxVariantProps = VariantProps<typeof checkBoxVariants>;
+export type CheckboxVariantPropsType = VariantProps<typeof checkboxVariants>;

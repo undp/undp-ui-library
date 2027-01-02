@@ -28,7 +28,7 @@ test('the header has the same side padding as the body, unless it is indented', 
   render(
     <>
       <DrawerHeader>Header</DrawerHeader>
-      <DrawerHeader indented>Indented header</DrawerHeader>
+      <DrawerHeader isIndented>Indented header</DrawerHeader>
       <DrawerBody>Body</DrawerBody>
     </>,
   );
@@ -43,7 +43,7 @@ test.each([
   ['left', true],
   ['top', false],
   ['bottom', false],
-] as const)('a drawer from the %s has less padding on the right: %s', (direction, lessPadding) => {
+] as const)('a drawer from the %s has less padding on the right: %s', (direction, hasLessPadding) => {
   render(
     <Drawer open direction={direction}>
       <DrawerContent aria-describedby={undefined}>
@@ -57,7 +57,7 @@ test.each([
     content.classList.contains(
       `data-[vaul-drawer-direction=${direction}]:[--drawer-pr:--spacing(3)]`,
     ),
-  ).toBe(lessPadding);
+  ).toBe(hasLessPadding);
 });
 
 test('className can change the side padding', () => {
@@ -70,7 +70,7 @@ test('renders on a server, where document does not exist', () => {
   const html = renderToString(
     <Drawer>
       <DrawerTrigger>Open</DrawerTrigger>
-      <DrawerContent inPortal={false}>Content</DrawerContent>
+      <DrawerContent isInPortal={false}>Content</DrawerContent>
     </Drawer>,
   );
   vi.unstubAllGlobals();

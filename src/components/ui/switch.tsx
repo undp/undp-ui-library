@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Check, X } from 'lucide-react';
 import { Switch as SwitchPrimitives } from 'radix-ui';
 import React, { useState } from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { P } from './typography';
 
@@ -65,7 +65,7 @@ const switchVariants = cva(
         'sdg-17': 'data-[state=checked]:bg-sdg-17',
       } satisfies Record<
         Exclude<
-          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
           'surface' | 'background'
         >,
         string
@@ -86,7 +86,7 @@ const switchVariants = cva(
   },
 );
 
-const thumbVariant = cva(
+const thumbVariants = cva(
   'bg-background pointer-events-none block rounded-full shadow-lg ring-0 transition-transform data-[state=unchecked]:translate-x-[4px] data-[state=unchecked]:rtl:translate-x-[-2px]',
   {
     variants: {
@@ -143,21 +143,21 @@ const Switch = React.forwardRef<
     },
     ref,
   ) => {
-    const [internalValue, setInternalValue] = useState(defaultChecked);
-    const value = checked ?? internalValue;
+    const [isInternalChecked, setIsInternalChecked] = useState(defaultChecked);
+    const isChecked = checked ?? isInternalChecked;
     return (
       <div className='flex items-center gap-2'>
         <SwitchPrimitives.Root
           {...props}
-          checked={value}
+          checked={isChecked}
           className={cn(switchVariants({ color, size }), className)}
           ref={ref}
-          onCheckedChange={(d) => {
-            setInternalValue(d);
-            onCheckedChange?.(d);
+          onCheckedChange={(isNextChecked) => {
+            setIsInternalChecked(isNextChecked);
+            onCheckedChange?.(isNextChecked);
           }}
         >
-          {showIcon && value ? (
+          {showIcon && isChecked ? (
             <Check
               size={size === 'base' ? 14 : 10}
               className={
@@ -169,7 +169,7 @@ const Switch = React.forwardRef<
           ) : null}
           <SwitchPrimitives.Thumb
             className={cn(
-              thumbVariant({
+              thumbVariants({
                 size,
                 showIconWithSize: showIcon
                   ? `yes_with_${size as 'sm' | 'base'}`
@@ -177,7 +177,7 @@ const Switch = React.forwardRef<
               }),
             )}
           />
-          {showIcon && !value ? (
+          {showIcon && !isChecked ? (
             <X
               size={size === 'base' ? 14 : 10}
               className={size === 'base' ? 'ml-3 rtl:mr-3 rtl:ml-0' : 'ml-2 rtl:mr-2 rtl:ml-0'}
@@ -186,7 +186,7 @@ const Switch = React.forwardRef<
         </SwitchPrimitives.Root>
         {showValue ? (
           <P size='base' marginBottom='none' leading='none'>
-            {value ? values[0] : values[1]}
+            {isChecked ? values[0] : values[1]}
           </P>
         ) : null}
       </div>

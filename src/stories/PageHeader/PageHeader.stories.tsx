@@ -21,7 +21,7 @@ const meta = {
   component: PageHeader,
   subcomponents: { PageHeaderHead, PageHeaderContent },
   tags: ['autodocs'],
-  args: { backgroundImage: IMAGE, minHeight: false },
+  args: { backgroundImage: IMAGE, hasMinHeight: false },
   render: (args) => (
     <PageHeader {...args}>
       <PageHeaderHead>

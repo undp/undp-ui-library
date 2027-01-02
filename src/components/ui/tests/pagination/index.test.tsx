@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 const ACTIVE = 'my-active';
-const props = { pageSize: 10, classNames: { active: ACTIVE }, onValueChange: () => {} };
+const PROPS = { pageSize: 10, classNames: { active: ACTIVE }, onValueChange: () => {} };
 const getActive = () => document.querySelector(`.${ACTIVE}`)?.textContent;
 const getPages = () =>
   screen
@@ -19,16 +19,16 @@ const getPages = () =>
 
 test('two ellipses have different keys', () => {
   const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-  render(<Pagination {...props} total={100} defaultPage={5} />);
+  render(<Pagination {...PROPS} noOfItems={100} defaultPage={5} />);
   expect(getPages()).toEqual(['1', '…', '4', '5', '6', '…', '10']);
   expect(consoleError).not.toHaveBeenCalled();
 });
 
 test('the page list is right in the first render, without a second pass', () => {
   const onRender = vi.fn();
-  const ui = (total: number) => (
+  const ui = (noOfItems: number) => (
     <Profiler id='pagination' onRender={onRender}>
-      <Pagination {...props} total={total} />
+      <Pagination {...PROPS} noOfItems={noOfItems} />
     </Profiler>
   );
   const { rerender } = render(ui(30));
@@ -39,13 +39,13 @@ test('the page list is right in the first render, without a second pass', () => 
   expect(onRender).toHaveBeenCalledTimes(1);
 });
 
-test('clamps the current page when total shrinks and for an invalid defaultPage', async () => {
+test('clamps the current page when noOfItems shrinks and for an invalid defaultPage', async () => {
   const onValueChange = vi.fn();
   const { rerender } = render(
-    <Pagination {...props} total={100} defaultPage={10} onValueChange={onValueChange} />,
+    <Pagination {...PROPS} noOfItems={100} defaultPage={10} onValueChange={onValueChange} />,
   );
   expect(getActive()).toBe('10');
-  rerender(<Pagination {...props} total={30} defaultPage={10} onValueChange={onValueChange} />);
+  rerender(<Pagination {...PROPS} noOfItems={30} defaultPage={10} onValueChange={onValueChange} />);
   expect(getActive()).toBe('3');
   await userEvent.click(screen.getByLabelText('Go to previous page'));
   expect(onValueChange.mock.calls).toEqual([[2]]);
@@ -56,33 +56,33 @@ test.each([
   [0, '1'],
   [99, '5'],
 ])('defaultPage %s shows page %s', (defaultPage, expected) => {
-  render(<Pagination {...props} total={50} defaultPage={defaultPage} />);
+  render(<Pagination {...PROPS} noOfItems={50} defaultPage={defaultPage} />);
   expect(getActive()).toBe(expected);
 });
 
-test('renders no page numbers and no crash when total is 0', () => {
-  render(<Pagination {...props} total={0} />);
+test('renders no page numbers and no crash when noOfItems is 0', () => {
+  render(<Pagination {...PROPS} noOfItems={0} />);
   expect(getPages()).toEqual([]);
 });
 
 test('a controlled page follows the prop only', async () => {
   const onValueChange = vi.fn();
   const { rerender } = render(
-    <Pagination {...props} total={50} page={2} onValueChange={onValueChange} />,
+    <Pagination {...PROPS} noOfItems={50} page={2} onValueChange={onValueChange} />,
   );
   expect(getActive()).toBe('2');
   await userEvent.click(screen.getByText('4'));
   await userEvent.click(screen.getByLabelText('Go to next page'));
   expect(onValueChange.mock.calls).toEqual([[4], [3]]);
   expect(getActive()).toBe('2');
-  rerender(<Pagination {...props} total={50} page={5} onValueChange={onValueChange} />);
+  rerender(<Pagination {...PROPS} noOfItems={50} page={5} onValueChange={onValueChange} />);
   expect(getActive()).toBe('5');
 });
 
 test('a parent that updates page moves one page per click', async () => {
   function Parent() {
     const [page, setPage] = useState(1);
-    return <Pagination {...props} total={50} page={page} onValueChange={setPage} />;
+    return <Pagination {...PROPS} noOfItems={50} page={page} onValueChange={setPage} />;
   }
   render(<Parent />);
   await userEvent.click(screen.getByLabelText('Go to next page'));
@@ -92,7 +92,7 @@ test('a parent that updates page moves one page per click', async () => {
 });
 
 test('only the current page has aria-current', async () => {
-  render(<Pagination {...props} total={30} />);
+  render(<Pagination {...PROPS} noOfItems={30} />);
   expect(screen.getAllByRole('button', { current: 'page' })).toEqual([
     screen.getByRole('button', { name: '1' }),
   ]);

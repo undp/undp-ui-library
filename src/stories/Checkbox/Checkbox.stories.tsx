@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Button, Checkbox, P } from '@/index';
-import { colorGroups } from '@/lib/colors';
+import { COLOR_GROUPS } from '@/lib/colors';
 
-const { brand, status, accent, sdg, categorical } = colorGroups;
+const { brand, status, accent, sdg, categorical } = COLOR_GROUPS;
 const COLORS = ['surface', 'foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
 const meta = {
@@ -49,13 +49,13 @@ const COUNTRIES = ['Kenya', 'Nepal', 'Peru'];
 export const SelectAll: Story = {
   render: function Render() {
     const [selected, setSelected] = useState(['Kenya']);
-    const allSelected = selected.length === COUNTRIES.length;
+    const isAllSelected = selected.length === COUNTRIES.length;
     return (
       <div className='flex flex-col gap-2'>
         <Checkbox
           label='All countries'
-          checked={allSelected || (selected.length > 0 && 'indeterminate')}
-          onCheckedChange={() => setSelected(allSelected ? [] : COUNTRIES)}
+          checked={isAllSelected || (selected.length > 0 && 'indeterminate')}
+          onCheckedChange={() => setSelected(isAllSelected ? [] : COUNTRIES)}
         />
         {COUNTRIES.map((country) => (
           <Checkbox
@@ -78,22 +78,22 @@ export const SelectAll: Story = {
 /** Use the `error` colour with a message when a form can't be sent without the checkbox. */
 export const WithError: Story = {
   render: function Render() {
-    const [accepted, setAccepted] = useState(false);
+    const [isAccepted, setIsAccepted] = useState(false);
     const [hasError, setHasError] = useState(true);
     return (
       <form
         className='flex flex-col items-start gap-4'
         onSubmit={(event) => {
           event.preventDefault();
-          setHasError(!accepted);
+          setHasError(!isAccepted);
         }}
       >
         <div>
           <Checkbox
             label='I agree to the terms of use'
             color={hasError ? 'error' : 'primary'}
-            checked={accepted}
-            onCheckedChange={(checked) => setAccepted(checked === true)}
+            checked={isAccepted}
+            onCheckedChange={(checked) => setIsAccepted(checked === true)}
             aria-invalid={hasError}
             aria-describedby={hasError ? 'terms-error' : undefined}
           />

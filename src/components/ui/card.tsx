@@ -1,7 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { Slot } from 'radix-ui';
 import * as React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva('flex flex-col justify-between items-stretch', {
@@ -77,7 +78,7 @@ const cardVariants = cva('flex flex-col justify-between items-stretch', {
       | 'background-soft'
       | 'foreground-soft'
       | Exclude<
-          ColorName<
+          ColorNameType<
             'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface' | 'surfaceShades'
           >,
           'surface-2xs' | 'surface-xs' | 'surface-sm' | 'surface-md' | 'surface-lg' | 'surface-4xl'
@@ -103,15 +104,17 @@ const cardVariants = cva('flex flex-col justify-between items-stretch', {
   },
 });
 
-interface CardProps
+interface CardPropsType
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
+  /** Gives the look of the card to the one element inside it, instead of adding a `<div>`. Use it when the whole card is one link: put all parts of the card in that link, and no other link or button. Don't use it for a card with more than one link, or without a link. */
+  asChild?: boolean;
   /** Shows a line at the top of the card. */
-  border?: boolean;
+  hasBorder?: boolean;
   /**
    * Changes the background when people hover over the card, except with `transparent`. `false` turns off every hover effect, also the one of `CardImage`. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
    */
-  hoverColor?: boolean;
+  hasHoverColor?: boolean;
 }
 
 /**
@@ -119,17 +122,29 @@ interface CardProps
  *
  * For a card with an image behind the text, use `FeaturedCard`. For a publication that is one big link, use `ResourceCard`. For one item across the whole page, use `PageWideCard`. For a number, use `StatCard`.
  *
- * Put `CardTag`, `CardImage`, `CardTitle` and `CardDescription` in `CardHeader`, and the buttons in `CardFooter`. In cards of the same height, the footers then line up at the bottom. The card itself isn't a link.
+ * Put `CardTag`, `CardImage`, `CardTitle` and `CardDescription` in `CardHeader`, and the buttons in `CardFooter`. In cards of the same height, the footers then line up at the bottom. To make the whole card a link, use `asChild` with a link inside.
  */
-const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, border = true, hoverColor = true, size, backgroundColor, ...props }, ref) => {
+const Card = React.forwardRef<HTMLDivElement, CardPropsType>(
+  (
+    {
+      className,
+      asChild = false,
+      hasBorder = true,
+      hasHoverColor = true,
+      size,
+      backgroundColor,
+      ...props
+    },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot.Root : 'div';
     const classes = cardVariants({ size, backgroundColor });
     return (
-      <div
+      <Comp
         ref={ref}
         className={cn(
-          hoverColor ? ['group', classes] : classes.replace(/hover:\S+/g, ''),
-          border === false ? '' : 'border-foreground border-t-2',
+          hasHoverColor ? ['group', classes] : classes.replace(/hover:\S+/g, ''),
+          hasBorder === false ? '' : 'border-foreground border-t-2',
           className,
         )}
         {...props}
@@ -216,13 +231,13 @@ const CardImage = React.forwardRef<
     /**
      * Shows a colour over the image when people hover over the card. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
      */
-    hoverColor?: boolean;
+    hasHoverColor?: boolean;
     /** Classes for the parts: `image` for the image. `className` goes to the element around it. */
     classNames?: {
       image?: string;
     };
   }
->(({ className, alt = '', hoverColor = true, classNames, ...props }, ref) => (
+>(({ className, alt = '', hasHoverColor = true, classNames, ...props }, ref) => (
   <div className={cn(`relative box-border w-full`, className)}>
     <img
       {...props}
@@ -230,7 +245,7 @@ const CardImage = React.forwardRef<
       ref={ref}
       className={cn('h-64 w-full object-cover', classNames?.image)}
     />
-    {hoverColor ? (
+    {hasHoverColor ? (
       <div className='pointer-events-none absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />
     ) : null}
   </div>

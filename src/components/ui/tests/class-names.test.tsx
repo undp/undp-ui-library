@@ -52,10 +52,10 @@ test('ResourceCardImage', () => {
 test.each([
   ['Checkbox', false],
   ['CheckboxGroupItem', true],
-])('%s', (_name, inGroup) => {
+])('%s', (_name, isInGroup) => {
   const classNames = { label: 'my-label', checkbox: 'my-checkbox', icon: 'my-icon' };
   render(
-    inGroup ? (
+    isInGroup ? (
       <CheckboxGroup defaultValue={['a']}>
         <CheckboxGroupItem value='a' label='A' classNames={classNames} />
       </CheckboxGroup>

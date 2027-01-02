@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
-import { Button, type ButtonProps } from '@/components/ui/button';
+import { Button, type ButtonPropsType } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
@@ -142,12 +142,12 @@ function InputGroupAddon({
       data-align={align}
       data-variant={variant}
       className={cn(inputGroupAddonVariants({ align, variant }), className)}
-      onClick={(e) => {
-        onClick?.(e);
-        if ((e.target as HTMLElement).closest('button')) {
+      onClick={(event) => {
+        onClick?.(event);
+        if ((event.target as HTMLElement).closest('button')) {
           return;
         }
-        e.currentTarget.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
+        event.currentTarget.parentElement?.querySelector<HTMLElement>('input, textarea')?.focus();
       }}
       {...props}
     />
@@ -178,8 +178,8 @@ function InputGroupButton({
   variant = 'icon',
   size = 'xs',
   ...props
-}: Omit<ButtonProps, 'size' | 'color'> & VariantProps<typeof inputGroupButtonVariants>) {
-  const buttonProps = { ...props, variant } as ButtonProps;
+}: Omit<ButtonPropsType, 'size' | 'color'> & VariantProps<typeof inputGroupButtonVariants>) {
+  const buttonProps = { ...props, variant } as ButtonPropsType;
   return (
     <Button
       type={type}

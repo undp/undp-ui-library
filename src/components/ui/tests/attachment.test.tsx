@@ -56,7 +56,7 @@ test('with asChild, the trigger is the link inside it', () => {
   expect(screen.queryByRole('button')).toBeNull();
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Attachment', Attachment, 'DIV'],
   ['AttachmentMedia', AttachmentMedia, 'DIV'],
   ['AttachmentContent', AttachmentContent, 'DIV'],
@@ -68,7 +68,7 @@ const parts: [string, ElementType, string][] = [
   ['AttachmentGroup', AttachmentGroup, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

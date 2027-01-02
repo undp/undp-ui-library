@@ -24,13 +24,13 @@ const ResourceCard = React.forwardRef<
 ));
 ResourceCard.displayName = 'ResourceCard';
 
-interface ResourceCardImageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ResourceCardImagePropsType extends React.HTMLAttributes<HTMLDivElement> {
   /** Address of the cover. */
   imageSrc: string;
   /** What the cover shows, for screen readers. Leave it out if it only repeats the title. */
   imageAlt?: string;
   /** Adds a colour over the cover when people hover over the card. */
-  hoverColor?: boolean;
+  hasHoverColor?: boolean;
   /** Shape of the cover. The cover gets cut to fit. */
   aspectRatio?: 'landscape' | 'portrait' | 'square';
   /** Classes for the parts: `image` for the cover. */
@@ -52,14 +52,14 @@ const imgVariants = cva('relative w-full object-cover object-center opacity-100'
 });
 
 /** The cover of the document, on a grey shelf. */
-const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProps>(
+const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImagePropsType>(
   (
     {
       className,
       imageSrc,
       imageAlt = '',
       aspectRatio = 'portrait',
-      hoverColor = true,
+      hasHoverColor = true,
       classNames,
       ...props
     },
@@ -78,7 +78,7 @@ const ResourceCardImage = React.forwardRef<HTMLDivElement, ResourceCardImageProp
         alt={imageAlt}
         className={cn(imgVariants({ aspectRatio }), classNames?.image)}
       />
-      {hoverColor ? (
+      {hasHoverColor ? (
         <div className='absolute top-0 left-0 z-1 h-full w-full bg-[linear-gradient(27.66deg,var(--card-hover-color),transparent_70.49%)] opacity-0 group-hover:opacity-75' />
       ) : null}
     </div>

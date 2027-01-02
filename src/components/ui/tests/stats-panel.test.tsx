@@ -47,13 +47,13 @@ test('the value is a heading that gets className, ref and its colours', () => {
   expect(value.classList.contains('[--hover-color:var(--content-reverse)]')).toBe(true);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['StatsPanel', StatsPanel, 'DIV'],
   ['StatsPanelCardTitle', StatsPanelCardTitle, 'H4'],
   ['StatsPanelCardDescription', StatsPanelCardDescription, 'P'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

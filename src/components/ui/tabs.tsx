@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Tabs as TabsPrimitive } from 'radix-ui';
 import React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const tabVariants = cva(
@@ -65,7 +65,7 @@ const tabVariants = cva(
         error: 'data-[state=active]:border-error',
       } satisfies Record<
         Exclude<
-          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
           'surface' | 'background'
         >,
         string

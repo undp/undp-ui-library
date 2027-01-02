@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Circle } from 'lucide-react';
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui';
 import React, { useId } from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Label } from './label';
 
@@ -68,7 +68,7 @@ const radioVariants = cva(
           'border-categorical-older-adult group-hover:border-categorical-older-adult-light',
       } satisfies Record<
         Exclude<
-          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
           'background'
         >,
         string
@@ -143,7 +143,7 @@ const radioCheckVariants = cva('stroke-0', {
       'older-adult': 'fill-categorical-older-adult',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'background'
       >,
       string

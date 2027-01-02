@@ -49,7 +49,7 @@ test('has a size for its parts, base by default', () => {
 test('color, border and status set a class and stay out of the DOM', () => {
   render(
     <Avatar>
-      <AvatarFallback color='sdg-1' border={false}>
+      <AvatarFallback color='sdg-1' hasBorder={false}>
         AL
       </AvatarFallback>
       <AvatarBadge status='busy'>Busy</AvatarBadge>
@@ -68,14 +68,14 @@ test('color, border and status set a class and stay out of the DOM', () => {
   ]);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Avatar', Avatar, 'SPAN'],
   ['AvatarBadge', AvatarBadge, 'SPAN'],
   ['AvatarGroup', AvatarGroup, 'DIV'],
   ['AvatarGroupCount', AvatarGroupCount, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>
@@ -99,7 +99,7 @@ test('border false also removes the line from the default color', () => {
   expect(classList.contains('border-stroke')).toBe(true);
   rerender(
     <Avatar>
-      <AvatarFallback border={false}>AK</AvatarFallback>
+      <AvatarFallback hasBorder={false}>AK</AvatarFallback>
     </Avatar>,
   );
   expect(classList.contains('border-stroke')).toBe(false);

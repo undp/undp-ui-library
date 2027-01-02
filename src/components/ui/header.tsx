@@ -134,8 +134,8 @@ function HeaderMainNavUnit({
         {showMenu ? (
           // biome-ignore lint/a11y/noStaticElementInteractions: this is see if what is clicked is a link or not
           <div
-            onClick={(e) => {
-              const target = e.target as HTMLElement;
+            onClick={(event) => {
+              const target = event.target as HTMLElement;
 
               if (target.closest('a')) {
                 setShowMenu(false);
@@ -220,7 +220,7 @@ function HeaderMenuDropdown({
 }) {
   return (
     <>
-      <NavigationMenu viewport={false} className={isResponsive ? 'hidden md:flex' : 'flex'}>
+      <NavigationMenu hasViewport={false} className={isResponsive ? 'hidden md:flex' : 'flex'}>
         <NavigationMenuList>
           <NavigationMenuItem>
             <NavigationMenuTrigger className={classNames?.trigger} style={styles?.trigger}>

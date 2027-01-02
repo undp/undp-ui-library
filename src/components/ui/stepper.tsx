@@ -41,16 +41,16 @@ function Stepper({
         className,
       )}
     >
-      {steps.map((d, i) => (
+      {steps.map((step, stepIndex) => (
         <li
-          key={d.title}
-          aria-current={i + 1 === currentStep ? 'step' : undefined}
+          key={step.title}
+          aria-current={stepIndex + 1 === currentStep ? 'step' : undefined}
           className={cn(
             'flex grow items-center',
-            i === steps.length - 1 ? 'grow-0' : 'grow',
-            i + 1 < currentStep
+            stepIndex === steps.length - 1 ? 'grow-0' : 'grow',
+            stepIndex + 1 < currentStep
               ? classNames?.finished
-              : i + 1 === currentStep
+              : stepIndex + 1 === currentStep
                 ? classNames?.active
                 : classNames?.unfinished,
           )}
@@ -59,27 +59,27 @@ function Stepper({
             <div
               className={cn(
                 'flex h-8 w-8 shrink-0 items-center justify-center rounded-full',
-                i + 1 < currentStep
+                stepIndex + 1 < currentStep
                   ? 'bg-info'
-                  : i + 1 === currentStep
+                  : stepIndex + 1 === currentStep
                     ? 'bg-foreground-soft'
                     : 'bg-surface',
               )}
             >
-              {i + 1 < currentStep ? (
+              {stepIndex + 1 < currentStep ? (
                 <>
-                  <div className='sr-only'>Completed step {i + 1}</div>
+                  <div className='sr-only'>Completed step {stepIndex + 1}</div>
                   <CheckIcon className='h-4 w-4 shrink-0 stroke-background' />
                 </>
               ) : (
                 <div
                   className={
-                    i + 1 === currentStep
+                    stepIndex + 1 === currentStep
                       ? 'text-content-reverse text-sm'
                       : 'text-content-primary text-sm'
                   }
                 >
-                  {i + 1}
+                  {stepIndex + 1}
                 </div>
               )}
             </div>
@@ -87,18 +87,20 @@ function Stepper({
               <div
                 className={cn(
                   'text-left font-normal text-base rtl:text-right',
-                  i + 1 < currentStep ? 'text-info' : 'text-content-primary',
+                  stepIndex + 1 < currentStep ? 'text-info' : 'text-content-primary',
                 )}
               >
-                {d.title}
+                {step.title}
               </div>
-              {d.description ? (
+              {step.description ? (
                 <div className={cn('text-left text-content-tertiary text-sm rtl:text-right')}>
-                  {d.description}
+                  {step.description}
                 </div>
               ) : null}
             </div>
-            {i === steps.length - 1 ? null : <div className='h-px w-full grow bg-surface' />}
+            {stepIndex === steps.length - 1 ? null : (
+              <div className='h-px w-full grow bg-surface' />
+            )}
           </div>
         </li>
       ))}

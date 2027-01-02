@@ -7,6 +7,7 @@ const meta = {
   subcomponents: { StatCardValue, StatCardTitle, StatCardDescription },
   tags: ['autodocs'],
   parameters: { a11y: { test: 'todo' } },
+  argTypes: { asChild: { control: false } },
   args: { size: 'lg' },
   render: (args) => (
     <StatCard {...args}>
@@ -52,6 +53,19 @@ export const WithoutHover: Story = {
       <StatCardValue hoverColor='none'>17</StatCardValue>
       <StatCardTitle>Sustainable Development Goals</StatCardTitle>
       <StatCardDescription>Agreed by all UN Member States in 2015</StatCardDescription>
+    </StatCard>
+  ),
+};
+
+/** Use `asChild` with a link inside to make the whole card one link. Say in the text where it goes, because every card changes on hover. */
+export const WholeCardIsLink: Story = {
+  render: (args) => (
+    <StatCard {...args} asChild>
+      <a href='https://www.undp.org/'>
+        <StatCardValue>120</StatCardValue>
+        <StatCardTitle>Example: clinics</StatCardTitle>
+        <StatCardDescription>See all clinics with electricity</StatCardDescription>
+      </a>
     </StatCard>
   ),
 };

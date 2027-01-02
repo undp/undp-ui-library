@@ -1,11 +1,12 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { Slot } from 'radix-ui';
 import * as React from 'react';
 import { H4, Metric, P } from '@/components/ui/typography';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const cardVariants = cva(
-  'group bg-surface box-border items-stretch p-8 transition-all duration-400',
+  'group block bg-surface box-border items-stretch p-8 transition-all duration-400',
   {
     variants: {
       /**
@@ -71,7 +72,7 @@ const cardVariants = cva(
         | 'default'
         | 'none'
         | Exclude<
-            ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+            ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
             'surface'
           >,
         string
@@ -94,25 +95,30 @@ const cardVariants = cva(
     },
   },
 );
-type StatCardProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>;
+type StatCardPropsType = React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof cardVariants> & {
+    /** Gives the look of the card to the one element inside it, instead of adding a `<div>`. Use it when the whole card is one link: put all parts of the card in that link, and no other link or button. Don't use it for a card with more than one link, or without a link. */
+    asChild?: boolean;
+  };
 
 /**
  * Shows one important number with a short explanation.
  *
  * For up to four numbers in a dark band over the full width, use `StatsPanel`.
  *
- * Put a `StatCardValue`, a `StatCardTitle` and a `StatCardDescription` in it, in this order.
+ * Put a `StatCardValue`, a `StatCardTitle` and a `StatCardDescription` in it, in this order. To make the whole card a link, use `asChild` with a link inside.
  */
-const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
-  ({ className, hoverColor, children, size, ...props }, ref) => (
-    <div ref={ref} className={cn(cardVariants({ size, hoverColor }), className)} {...props}>
-      {children}
-    </div>
-  ),
+const StatCard = React.forwardRef<HTMLDivElement, StatCardPropsType>(
+  ({ className, asChild = false, hoverColor, size, ...props }, ref) => {
+    const Comp = asChild ? Slot.Root : 'div';
+    return (
+      <Comp ref={ref} className={cn(cardVariants({ size, hoverColor }), className)} {...props} />
+    );
+  },
 );
 StatCard.displayName = 'StatCard';
 
-/** The number, as an outline that gets a colour on hover. It is an `h2` heading. */
+/** The number, as an outline that gets a colour on hover. It is an `h3` heading. */
 const StatCardValue = React.forwardRef<
   HTMLHeadingElement,
   React.ComponentPropsWithoutRef<typeof Metric>

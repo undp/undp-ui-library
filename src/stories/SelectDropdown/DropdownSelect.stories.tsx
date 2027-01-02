@@ -33,12 +33,12 @@ export const Default: Story = {
   parameters: { a11y: { test: 'todo' } },
 };
 
-/** Use `isMulti` when people can choose more than one option, and `maxTagCount` to keep the field small. */
+/** Use `isMulti` when people can choose more than one option, and `maxNoOfTags` to keep the field small. */
 export const MultipleOptions: Story = {
   args: {
     inputId: 'countries',
     isMulti: true,
-    maxTagCount: 2,
+    maxNoOfTags: 2,
     defaultValue: COUNTRIES.slice(0, 3),
   },
 };

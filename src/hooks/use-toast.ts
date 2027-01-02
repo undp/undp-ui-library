@@ -1,22 +1,22 @@
 import type React from 'react';
 import { useSyncExternalStore } from 'react';
 
-import type { ToastActionElement, ToastProps } from '@/components/ui/toast';
+import type { ToastActionElementType, ToastPropsType } from '@/components/ui/toast';
 
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1000000;
 
-type ToasterToast = ToastProps & {
+type ToasterToastType = ToastPropsType & {
   id: string;
   /** Short heading of the message. */
   title?: React.ReactNode;
   /** Text under the title. */
   description?: React.ReactNode;
   /** A `ToastAction` button, such as "Undo". */
-  action?: ToastActionElement;
+  action?: ToastActionElementType;
 };
 
-const actionTypes = {
+const ACTION_TYPES = {
   ADD_TOAST: 'ADD_TOAST',
   UPDATE_TOAST: 'UPDATE_TOAST',
   DISMISS_TOAST: 'DISMISS_TOAST',
@@ -30,28 +30,28 @@ function genId() {
   return count.toString();
 }
 
-type ActionType = typeof actionTypes;
+type ActionNamesType = typeof ACTION_TYPES;
 
-type Action =
+type ToastActionType =
   | {
-      type: ActionType['ADD_TOAST'];
-      toast: ToasterToast;
+      type: ActionNamesType['ADD_TOAST'];
+      toast: ToasterToastType;
     }
   | {
-      type: ActionType['UPDATE_TOAST'];
-      toast: Partial<ToasterToast>;
+      type: ActionNamesType['UPDATE_TOAST'];
+      toast: Partial<ToasterToastType>;
     }
   | {
-      type: ActionType['DISMISS_TOAST'];
-      toastId?: ToasterToast['id'];
+      type: ActionNamesType['DISMISS_TOAST'];
+      toastId?: ToasterToastType['id'];
     }
   | {
-      type: ActionType['REMOVE_TOAST'];
-      toastId?: ToasterToast['id'];
+      type: ActionNamesType['REMOVE_TOAST'];
+      toastId?: ToasterToastType['id'];
     };
 
-interface State {
-  toasts: ToasterToast[];
+interface StateType {
+  toasts: ToasterToastType[];
 }
 
 const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>();
@@ -73,7 +73,7 @@ const addToRemoveQueue = (toastId: string) => {
   toastTimeouts.set(toastId, timeout);
 };
 
-export const reducer = (state: State, action: Action): State => {
+export const reducer = (state: StateType, action: ToastActionType): StateType => {
   switch (action.type) {
     case 'ADD_TOAST':
       return {
@@ -84,7 +84,9 @@ export const reducer = (state: State, action: Action): State => {
     case 'UPDATE_TOAST':
       return {
         ...state,
-        toasts: state.toasts.map((t) => (t.id === action.toast.id ? { ...t, ...action.toast } : t)),
+        toasts: state.toasts.map((item) =>
+          item.id === action.toast.id ? { ...item, ...action.toast } : item,
+        ),
       };
 
     case 'DISMISS_TOAST': {
@@ -99,13 +101,13 @@ export const reducer = (state: State, action: Action): State => {
 
       return {
         ...state,
-        toasts: state.toasts.map((t) =>
-          t.id === toastId || toastId === undefined
+        toasts: state.toasts.map((item) =>
+          item.id === toastId || toastId === undefined
             ? {
-                ...t,
+                ...item,
                 open: false,
               }
-            : t,
+            : item,
         ),
       };
     }
@@ -118,7 +120,7 @@ export const reducer = (state: State, action: Action): State => {
       }
       return {
         ...state,
-        toasts: state.toasts.filter((t) => t.id !== action.toastId),
+        toasts: state.toasts.filter((item) => item.id !== action.toastId),
       };
     default:
       return { ...state };
@@ -127,23 +129,23 @@ export const reducer = (state: State, action: Action): State => {
 
 const listeners = new Set<() => void>();
 
-const emptyState: State = { toasts: [] };
-let memoryState: State = emptyState;
+const EMPTY_STATE: StateType = { toasts: [] };
+let memoryState: StateType = EMPTY_STATE;
 
-function dispatch(action: Action) {
+function dispatch(action: ToastActionType) {
   memoryState = reducer(memoryState, action);
   listeners.forEach((listener) => {
     listener();
   });
 }
 
-type Toast = Omit<ToasterToast, 'id'>;
+type ToastType = Omit<ToasterToastType, 'id'>;
 
 /** Shows a message in the `Toaster`. It gives back `dismiss` to close the message and `update` to change it. */
-function toast({ ...props }: Toast) {
+function toast({ ...props }: ToastType) {
   const id = genId();
 
-  const update = (props: ToasterToast) =>
+  const update = (props: ToasterToastType) =>
     dispatch({
       type: 'UPDATE_TOAST',
       toast: { ...props, id },
@@ -182,7 +184,7 @@ function useToast() {
   const state = useSyncExternalStore(
     subscribe,
     () => memoryState,
-    () => emptyState,
+    () => EMPTY_STATE,
   );
 
   return {

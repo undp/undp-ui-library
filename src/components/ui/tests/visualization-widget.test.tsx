@@ -58,16 +58,16 @@ test('closing the sidebar only hides the filters in a wide widget, and keeps the
   expect(screen.getByRole<HTMLInputElement>('textbox').value).toBe('Kenya');
 });
 
-test('defaultCollapsed closes the sidebar, unless enabled is false', () => {
+test('isDefaultCollapsed closes the sidebar, unless isEnabled is false', () => {
   const { unmount } = render(
-    <VisualizationWidgetBodySidebar collapsible={{ enabled: true, defaultCollapsed: true }}>
+    <VisualizationWidgetBodySidebar collapsible={{ isEnabled: true, isDefaultCollapsed: true }}>
       <input />
     </VisualizationWidgetBodySidebar>,
   );
   expect(isClosedWhenWide()).toBe(true);
   unmount();
   render(
-    <VisualizationWidgetBodySidebar collapsible={{ enabled: false, defaultCollapsed: true }}>
+    <VisualizationWidgetBodySidebar collapsible={{ isEnabled: false, isDefaultCollapsed: true }}>
       <input />
     </VisualizationWidgetBodySidebar>,
   );

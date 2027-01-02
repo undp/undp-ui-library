@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
  */
 const HoverCard = HoverCardPrimitive.Root;
 
-/** The link that shows the card. Without an `href`, people can't reach it with the keyboard. */
+/** The link that shows the card. Without an `href`, people can't reach it with the keyboard. For a link of a router, use `asChild` with that link in it. */
 const HoverCardTrigger = React.forwardRef<
   React.ComponentRef<typeof HoverCardPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof HoverCardPrimitive.Trigger>

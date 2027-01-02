@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { Label, P, Textarea } from '@/index';
 
 const meta = {
-  title: 'Components/Text area',
+  title: 'Components/Textarea',
   component: Textarea,
   tags: ['autodocs'],
   args: { id: 'summary', placeholder: 'What will the project change?', onChange: fn() },

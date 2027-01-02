@@ -124,7 +124,7 @@ export const AllDirections: Story = {
   ),
 };
 
-/** The title lines up with the body. With `indented` on the `DrawerHeader`, it starts further to the right. */
+/** The title lines up with the body. With `isIndented` on the `DrawerHeader`, it starts further to the right. */
 export const IndentedHeader: Story = {
   render: (args) => (
     <Drawer {...args}>
@@ -132,7 +132,7 @@ export const IndentedHeader: Story = {
         <Button variant='outline'>About the project</Button>
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerHeader indented>
+        <DrawerHeader isIndented>
           <DrawerTitle>{PROJECTS[0].name}</DrawerTitle>
           <DrawerDescription>{PROJECTS[0].place}</DrawerDescription>
         </DrawerHeader>

@@ -93,7 +93,7 @@ const entries = {
   VizCarousel: path.resolve(import.meta.dirname, 'src/components/ui/viz-carousel.tsx'),
 
   cn: path.resolve(import.meta.dirname, 'src/lib/utils.ts'),
-  ConfigProvider: path.resolve(import.meta.dirname, 'src/ConfigProvider.tsx'),
+  ConfigProvider: path.resolve(import.meta.dirname, 'src/config-provider.tsx'),
 };
 // https://vitejs.dev/config/
 export default defineConfig(() => {

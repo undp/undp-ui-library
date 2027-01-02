@@ -18,7 +18,7 @@ import {
   SDG17,
 } from '../icons/icons';
 
-interface Props {
+interface SDGIconsPropsType {
   /** Number of the goal. */
   sdg:
     | '1'
@@ -61,7 +61,7 @@ interface Props {
    */
   size?: number;
   /** With `true`, the icon is white on the colour of the goal. With `false`, only the icon has that colour. */
-  background: boolean;
+  hasBackground: boolean;
 }
 
 /**
@@ -71,43 +71,43 @@ interface Props {
  *
  * Its name for screen readers is only "SDG 1 icon", so write the name of the goal next to it.
  */
-function SDGIcons(props: Props) {
-  const { sdg, size, background } = props;
+function SDGIcons(props: SDGIconsPropsType) {
+  const { sdg, size, hasBackground } = props;
   switch (`${sdg}`) {
     case '1':
-      return <SDG1 size={size} background={background} />;
+      return <SDG1 size={size} hasBackground={hasBackground} />;
     case '2':
-      return <SDG2 size={size} background={background} />;
+      return <SDG2 size={size} hasBackground={hasBackground} />;
     case '3':
-      return <SDG3 size={size} background={background} />;
+      return <SDG3 size={size} hasBackground={hasBackground} />;
     case '4':
-      return <SDG4 size={size} background={background} />;
+      return <SDG4 size={size} hasBackground={hasBackground} />;
     case '5':
-      return <SDG5 size={size} background={background} />;
+      return <SDG5 size={size} hasBackground={hasBackground} />;
     case '6':
-      return <SDG6 size={size} background={background} />;
+      return <SDG6 size={size} hasBackground={hasBackground} />;
     case '7':
-      return <SDG7 size={size} background={background} />;
+      return <SDG7 size={size} hasBackground={hasBackground} />;
     case '8':
-      return <SDG8 size={size} background={background} />;
+      return <SDG8 size={size} hasBackground={hasBackground} />;
     case '9':
-      return <SDG9 size={size} background={background} />;
+      return <SDG9 size={size} hasBackground={hasBackground} />;
     case '10':
-      return <SDG10 size={size} background={background} />;
+      return <SDG10 size={size} hasBackground={hasBackground} />;
     case '11':
-      return <SDG11 size={size} background={background} />;
+      return <SDG11 size={size} hasBackground={hasBackground} />;
     case '12':
-      return <SDG12 size={size} background={background} />;
+      return <SDG12 size={size} hasBackground={hasBackground} />;
     case '13':
-      return <SDG13 size={size} background={background} />;
+      return <SDG13 size={size} hasBackground={hasBackground} />;
     case '14':
-      return <SDG14 size={size} background={background} />;
+      return <SDG14 size={size} hasBackground={hasBackground} />;
     case '15':
-      return <SDG15 size={size} background={background} />;
+      return <SDG15 size={size} hasBackground={hasBackground} />;
     case '16':
-      return <SDG16 size={size} background={background} />;
+      return <SDG16 size={size} hasBackground={hasBackground} />;
     case '17':
-      return <SDG17 size={size} background={background} />;
+      return <SDG17 size={size} hasBackground={hasBackground} />;
     default:
       return <div />;
   }

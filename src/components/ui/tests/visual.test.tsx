@@ -10,7 +10,7 @@ test('SDGBorder shows a bar for all 17 goals, or only for the ones in sdgList', 
   const border = container.firstElementChild as HTMLElement;
   const getColors = () =>
     [...border.children].map((bar) => (bar as HTMLElement).style.backgroundColor);
-  expect(getColors()).toEqual(Array.from({ length: 17 }, (_, i) => `var(--sdg-${i + 1})`));
+  expect(getColors()).toEqual(Array.from({ length: 17 }, (_, index) => `var(--sdg-${index + 1})`));
   expect(border.classList.contains('my-border')).toBe(true);
   expect(border.dataset.test).toBe('yes');
   rerender(<SDGBorder sdgList={[13, 5]} classNames={{ bar: 'my-bar' }} />);

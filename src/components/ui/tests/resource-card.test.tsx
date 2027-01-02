@@ -30,7 +30,7 @@ test('imageAlt names the image, and without it the image is decorative', () => {
   expect(screen.getByRole('img', { name: 'Report cover' })).toBe(image);
 });
 
-test('aspectRatio and hoverColor change the image and stay out of the DOM', () => {
+test('aspectRatio and hasHoverColor change the image and stay out of the DOM', () => {
   const ref = createRef<HTMLDivElement>();
   const { rerender } = render(
     <ResourceCardImage ref={ref} imageSrc='a.png' imageAlt='Cover' className='my-image' />,
@@ -46,7 +46,7 @@ test('aspectRatio and hoverColor change the image and stay out of the DOM', () =
       imageSrc='a.png'
       imageAlt='Cover'
       aspectRatio='square'
-      hoverColor={false}
+      hasHoverColor={false}
     />,
   );
   expect(image.classList.contains('aspect-square')).toBe(true);
@@ -54,7 +54,7 @@ test('aspectRatio and hoverColor change the image and stay out of the DOM', () =
   expect(ref.current?.getAttributeNames()).toEqual(['class']);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['ResourceCard', ResourceCard, 'A'],
   ['ResourceCardContent', ResourceCardContent, 'DIV'],
   ['ResourceCardTitle', ResourceCardTitle, 'DIV'],
@@ -62,7 +62,7 @@ const parts: [string, ElementType, string][] = [
   ['ResourceCardFooter', ResourceCardFooter, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

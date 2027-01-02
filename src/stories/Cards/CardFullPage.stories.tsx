@@ -76,7 +76,7 @@ export const ImageFirst: Story = {
   ),
 };
 
-/** Use `imageWidth='zero'` for an item without a good image. Use `border={false}` for the first card under a heading that already has a line. */
+/** Use `imageWidth='zero'` for an item without a good image. Use `hasBorder={false}` for the first card under a heading that already has a line. */
 export const WithoutImage: Story = {
-  args: { imageWidth: 'zero', border: false },
+  args: { imageWidth: 'zero', hasBorder: false },
 };

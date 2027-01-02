@@ -30,9 +30,9 @@ type ClassNamesType = {
   th?: string;
 };
 
-type MarkdownSizeTypes = 'base' | 'base-responsive';
+type MarkdownSizeType = 'base' | 'base-responsive';
 
-const MarkdownContext = createContext<{ classNames?: ClassNamesType; size: MarkdownSizeTypes }>({
+const MarkdownContext = createContext<{ classNames?: ClassNamesType; size: MarkdownSizeType }>({
   size: 'base',
 });
 
@@ -41,7 +41,7 @@ const useSize = () => useContext(MarkdownContext).size;
 const useClass = (element: keyof ClassNamesType, className?: string) =>
   cn(className, useContext(MarkdownContext).classNames?.[element]);
 
-const defaultComponents: MarkdownComponents = {
+const DEFAULT_COMPONENTS: MarkdownComponents = {
   h1: ({ className, ...props }) => (
     <H1 {...props} marginBottom={useSize()} className={useClass('h1', className)} />
   ),
@@ -148,13 +148,13 @@ function MarkdownRenderer({
   /** The Markdown to show. */
   text: string;
   /** Text size and the space under it: `base` is the same on every screen, and `base-responsive` grows with the screen. */
-  size?: MarkdownSizeTypes;
+  size?: MarkdownSizeType;
 }) {
   return (
     <MarkdownContext.Provider value={{ classNames, size }}>
       <Markdown
         components={{
-          ...defaultComponents,
+          ...DEFAULT_COMPONENTS,
           ...components,
         }}
       >

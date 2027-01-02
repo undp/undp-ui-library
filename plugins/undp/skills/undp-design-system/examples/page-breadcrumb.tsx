@@ -11,13 +11,15 @@ import { Fragment } from 'react';
 
 const RouterBreadcrumbLink = createLink(BreadcrumbLink);
 
-interface PageBreadcrumbProps {
+export function PageBreadcrumb({
+  parents = [],
+  page,
+  variant = 'default',
+}: {
   parents?: { label: string; to: string }[];
   page: string;
   variant?: 'default' | 'reverse';
-}
-
-export function PageBreadcrumb({ parents = [], page, variant = 'default' }: PageBreadcrumbProps) {
+}) {
   return (
     <Breadcrumb variant={variant}>
       <BreadcrumbList>

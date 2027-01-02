@@ -130,12 +130,12 @@ export const SwitchView: Story = {
   },
 };
 
-/** Leave out the header if there is only one view. Use `enabled: false` if people always need the settings. */
+/** Leave out the header if there is only one view. Use `isEnabled: false` if people always need the settings. */
 export const FixedSidebar: Story = {
   render: (args) => (
     <VisualizationWidget {...args}>
       <VisualizationWidgetBody>
-        <VisualizationWidgetBodySidebar collapsible={{ enabled: false }}>
+        <VisualizationWidgetBodySidebar collapsible={{ isEnabled: false }}>
           {FILTERS}
         </VisualizationWidgetBodySidebar>
         <VisualizationWidgetBodyContent>{CHART}</VisualizationWidgetBodyContent>

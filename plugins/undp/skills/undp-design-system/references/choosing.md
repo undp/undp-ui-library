@@ -10,7 +10,8 @@ The name is also the import path, unless the table says something else. Read its
 | Large title at the top of a page | `PageHeader` | `Banner` |
 | Path to the page | `Breadcrumb` | |
 | One part of a page | `PageSection` | a `div` or `section` with padding |
-| A band with a title on the side and text | `Banner` | `PageHeader` |
+| A short text right after the `PageHeader`, or one message that must stand out | `Banner`, one on each page. Read its rules in `SKILL.md` first | `PageHeader` |
+| Any other coloured band between sections | `PageSection` with a dark `backgroundColor`, so that its text starts at the same left edge | `Banner` |
 | A box with a background, inside a section | `Container` | |
 | Columns | `Grid` | your own CSS grid |
 | Space between blocks | `Spacer` | empty elements, margins |
@@ -75,7 +76,7 @@ The name is also the import path, unless the table says something else. Read its
 | --- | --- |
 | Loading | `Spinner` or `Skeleton` |
 | Content that could not load | `ErrorState` |
-| A very heavy map or a long page full of charts, low on the page | `LazyMount`, only if the page loads significantly faster |
+| A very heavy map or a long page full of charts, low on the page | `LazyMount`. Read its rule in `SKILL.md` first |
 | Many results | `Pagination` |
 | Steps of a process | `Stepper` |
 | Text from a CMS or an AI in Markdown | `MarkdownRenderer` |

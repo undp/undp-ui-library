@@ -68,7 +68,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Use icons for actions that people know, and `inset` for the items without an icon. */
+/** Use icons for actions that people know, and `isInset` for the items without an icon. */
 export const WithIcons: Story = {
   render: (args) => (
     <DropdownMenu {...args}>
@@ -88,7 +88,7 @@ export const WithIcons: Story = {
           <Share2 />
           Share
         </DropdownMenuItem>
-        <DropdownMenuItem inset>Show older versions</DropdownMenuItem>
+        <DropdownMenuItem isInset>Show older versions</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className='text-error'>
           <Trash2 />

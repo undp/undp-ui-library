@@ -19,7 +19,7 @@ test('has a border unless border is false, and imageWidth sets the image width',
   expect(card.classList.contains('border-t-2')).toBe(true);
   expect(card.classList.contains('sm:[&_.card-img]:w-1/2')).toBe(true);
   rerender(
-    <PageWideCard border={false} imageWidth='xs'>
+    <PageWideCard hasBorder={false} imageWidth='xs'>
       Card
     </PageWideCard>,
   );
@@ -39,7 +39,7 @@ test('the image is decorative without alt, and has a name with it', () => {
   expect(screen.getByRole('img', { name: 'A school in Kenya' })).toBe(image);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['PageWideCard', PageWideCard, 'DIV'],
   ['PageWideCardContainer', PageWideCardContainer, 'DIV'],
   ['PageWideCardContent', PageWideCardContent, 'DIV'],
@@ -50,7 +50,7 @@ const parts: [string, ElementType, string][] = [
   ['PageWideCardDescription', PageWideCardDescription, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

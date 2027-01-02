@@ -75,14 +75,14 @@ export const Default: Story = {};
 /** Use `autoScroll` when new messages come in while people read. The list follows them, but not if people have scrolled up. */
 export const NewMessages: Story = {
   render: function Render(args) {
-    const [count, setCount] = useState(6);
+    const [noOfMessages, setNoOfMessages] = useState(6);
     return (
       <div className='flex flex-col items-start gap-4'>
         <MessageScrollerProvider autoScroll>
           <MessageScroller {...args} className='h-80 max-w-lg border border-stroke'>
             <MessageScrollerViewport aria-label='Conversation with new messages'>
               <MessageScrollerContent className='p-4'>
-                {list(MESSAGES.slice(0, count))}
+                {list(MESSAGES.slice(0, noOfMessages))}
               </MessageScrollerContent>
             </MessageScrollerViewport>
             <MessageScrollerButton />
@@ -90,8 +90,8 @@ export const NewMessages: Story = {
         </MessageScrollerProvider>
         <Button
           variant='outline'
-          disabled={count === MESSAGES.length}
-          onClick={() => setCount(count + 1)}
+          disabled={noOfMessages === MESSAGES.length}
+          onClick={() => setNoOfMessages(noOfMessages + 1)}
         >
           Add a message
         </Button>

@@ -21,7 +21,7 @@ import { Spinner } from '@undp/design-system-react/Spinner';
 import { H1, H2, P } from '@undp/design-system-react/Typography';
 import { PageBreadcrumb } from './page-breadcrumb';
 
-interface Country {
+interface CountryType {
   name: string;
   title: string;
   summary: string;
@@ -30,7 +30,7 @@ interface Country {
   reportUrl: string;
 }
 
-async function getCountry(countryId: string): Promise<Country> {
+async function getCountry(countryId: string): Promise<CountryType> {
   const response = await fetch(`/data/countries/${countryId}.json`);
   if (!response.ok) throw new Error('Could not load the country');
   return response.json();
@@ -62,7 +62,7 @@ export function CountryPage() {
 
   return (
     <>
-      <PageHeader backgroundColor='secondary' minHeight={false}>
+      <PageHeader backgroundColor='secondary' hasMinHeight={false}>
         <PageHeaderHead>
           <PageBreadcrumb
             variant='reverse'
@@ -81,7 +81,7 @@ export function CountryPage() {
         <Spacer size='2xl' />
         <Grid noOfCol={{ base: 1, md: 2, lg: 3 }}>
           {data.findings.map(({ title, text }) => (
-            <Card key={title} backgroundColor='surface' border={false} hoverColor={false}>
+            <Card key={title} backgroundColor='surface' hasBorder={false} hasHoverColor={false}>
               <CardHeader>
                 <CardTitle>
                   <h3>{title}</h3>

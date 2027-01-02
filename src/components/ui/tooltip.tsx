@@ -18,18 +18,18 @@ const Tooltip = TooltipPrimitive.Root;
 /** The element that shows the tooltip. It is a button without style: use `asChild` with a `Button` in it. */
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
-type TooltipContentProps = React.ComponentProps<typeof TooltipPrimitive.Content> & {
+type TooltipContentPropsType = React.ComponentProps<typeof TooltipPrimitive.Content> & {
   /**
    * Adds the tooltip at the end of the page. With `false`, it stays where you put it in the page.
    * @default true
    */
-  inPortal?: boolean;
+  isInPortal?: boolean;
 };
 /** The hint. Use `side` to change its place. */
 const TooltipContent = React.forwardRef<
   React.ComponentRef<typeof TooltipPrimitive.Content>,
-  TooltipContentProps
->(({ className, inPortal = true, sideOffset = 4, ...props }, ref) => {
+  TooltipContentPropsType
+>(({ className, isInPortal = true, sideOffset = 4, ...props }, ref) => {
   const content = (
     <TooltipPrimitive.Content
       {...props}
@@ -42,7 +42,7 @@ const TooltipContent = React.forwardRef<
     />
   );
 
-  return inPortal ? <TooltipPrimitive.Portal>{content}</TooltipPrimitive.Portal> : content;
+  return isInPortal ? <TooltipPrimitive.Portal>{content}</TooltipPrimitive.Portal> : content;
 });
 
 TooltipContent.displayName = 'TooltipContent';

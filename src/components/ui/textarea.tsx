@@ -3,7 +3,7 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const inputVariants = cva(
+const textareaVariants = cva(
   'flex w-full min-h-[60px] text-base bg-background text-content-primary p-2.5 text-base transition-colors file:border-0 file:bg-transparent file:font-medium file:text-content-primary focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
@@ -41,13 +41,13 @@ const inputVariants = cva(
  */
 const Textarea = React.forwardRef<
   HTMLTextAreaElement,
-  React.TextareaHTMLAttributes<HTMLTextAreaElement> & VariantProps<typeof inputVariants>
+  React.TextareaHTMLAttributes<HTMLTextAreaElement> & VariantProps<typeof textareaVariants>
 >(({ className, borderWeight, rounded, placeholder, ...props }, ref) => {
   return (
     <textarea
       {...props}
       placeholder={placeholder || 'Text here...'}
-      className={cn(inputVariants({ borderWeight, rounded }), className)}
+      className={cn(textareaVariants({ borderWeight, rounded }), className)}
       ref={ref}
     />
   );

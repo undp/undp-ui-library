@@ -41,7 +41,7 @@ export const MoreSections: Story = {
         <H2>Topics</H2>
         <Grid>
           {TOPICS.map(({ title, description }) => (
-            <Card key={title} hoverColor={false}>
+            <Card key={title} hasHoverColor={false}>
               <CardHeader>
                 <CardTitle>{title}</CardTitle>
                 <CardDescription>{description}</CardDescription>

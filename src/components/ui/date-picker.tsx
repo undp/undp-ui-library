@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
+type SingleCalendarPropsType = Omit<PropsSingle, 'mode' | 'selected' | 'onSelect'>;
 
 const datePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
@@ -72,7 +72,7 @@ export function DatePicker({
   rounded,
   placeholder = 'Pick a date',
   ...props
-}: SingleCalendarProps &
+}: SingleCalendarPropsType &
   VariantProps<typeof datePickerVariants> & {
     /** Use it in the `htmlFor` of a `Label`. */
     id?: string;
@@ -107,13 +107,13 @@ export function DatePicker({
     setPrevValue(value);
     setDate(value);
   }
-  const [open, setOpen] = React.useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
   const displayDate = value ?? date;
   const generatedId = React.useId();
   const triggerId = id ?? generatedId;
   const valueId = `${triggerId}-value`;
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger
         id={triggerId}
         aria-label={ariaLabel}
@@ -152,7 +152,7 @@ export function DatePicker({
           onSelect={(date) => {
             setDate(date);
             onValueChange?.(date);
-            setOpen(false);
+            setIsOpen(false);
           }}
         />
       </PopoverContent>

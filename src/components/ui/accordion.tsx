@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronDown } from 'lucide-react';
 import { Accordion as AccordionPrimitive } from 'radix-ui';
 import React from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const accordionVariants = cva('', {
@@ -116,7 +116,7 @@ const chevronVariants = cva('h-6 w-6 shrink-0 transition-transform duration-200'
       'sdg-16': 'text-sdg-16',
       'sdg-17': 'text-sdg-17',
     } satisfies Record<
-      ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+      ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
       string
     >,
   },
@@ -130,7 +130,7 @@ const AccordionContext = React.createContext<{
   color: VariantProps<typeof chevronVariants>['color'];
 } | null>(null);
 
-type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> &
+type AccordionPropsType = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root> &
   VariantProps<typeof accordionVariants> &
   VariantProps<typeof chevronVariants>;
 
@@ -143,7 +143,7 @@ type AccordionProps = React.ComponentPropsWithoutRef<typeof AccordionPrimitive.R
  */
 const Accordion = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Root>,
-  AccordionProps
+  AccordionPropsType
 >(({ variant, color, reverse, children, ...props }, ref) => {
   return (
     <AccordionContext.Provider value={{ variant, color, reverse }}>
@@ -175,7 +175,7 @@ AccordionItem.displayName = 'AccordionItem';
 /** The title that opens and closes the item. It is an `h3` heading with a button in it. */
 const AccordionTrigger = React.forwardRef<
   React.ComponentRef<typeof AccordionPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
+  Omit<React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>, 'asChild'>
 >(({ className, children, ...props }, ref) => {
   const context = React.useContext(AccordionContext);
   return (

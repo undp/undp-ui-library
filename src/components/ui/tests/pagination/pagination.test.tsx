@@ -75,14 +75,14 @@ test('the nav, previous and next can have another aria-label', () => {
   expect(screen.getByRole('button', { name: 'Page suivante' })).toBeTruthy();
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['PaginationUnit', PaginationUnit, 'NAV'],
   ['PaginationContent', PaginationContent, 'UL'],
   ['PaginationItem', PaginationItem, 'LI'],
   ['PaginationLink', PaginationLink, 'BUTTON'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

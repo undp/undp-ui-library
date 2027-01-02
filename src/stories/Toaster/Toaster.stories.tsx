@@ -103,21 +103,21 @@ export const Variants: Story = {
 /** Use a `ToastAction` to let people undo what they did, instead of asking them to confirm it first. */
 export const WithUndo: Story = {
   render: function Render() {
-    const [archived, setArchived] = useState(false);
+    const [isArchived, setIsArchived] = useState(false);
     return (
       <>
-        <P>Annual report: {archived ? 'archived' : 'active'}</P>
+        <P>Annual report: {isArchived ? 'archived' : 'active'}</P>
         <Button
           endIcon='none'
-          disabled={archived}
+          disabled={isArchived}
           onClick={() => {
-            setArchived(true);
+            setIsArchived(true);
             toast({
               title: 'Report archived',
               action: (
                 <ToastAction
                   altText='Open the archive to restore the report'
-                  onClick={() => setArchived(false)}
+                  onClick={() => setIsArchived(false)}
                 >
                   Undo
                 </ToastAction>

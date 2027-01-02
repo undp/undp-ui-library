@@ -5,34 +5,34 @@ import { useId } from 'react';
 import type { JSX } from 'react/jsx-runtime';
 import type {
   GroupBase,
-  MultiValue as MultiValueOption,
-  OnChangeValue,
+  MultiValue as MultiValueOptionType,
+  OnChangeValue as OnChangeValueType,
   OptionProps,
-  SingleValue as SingleValueOption,
+  SingleValue as SingleValueOptionType,
 } from 'react-select';
 import Select, { components, createFilter, type Props } from 'react-select';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Checkbox } from './checkbox';
 
 const MultiValue = (props: any) => {
   const { index, getValue, selectProps } = props;
-  const maxTagCount = selectProps.maxTagCount ?? Infinity;
+  const maxNoOfTags = selectProps.maxNoOfTags ?? Infinity;
   const selectedValues = getValue();
 
-  if (index < maxTagCount) {
+  if (index < maxNoOfTags) {
     return <components.MultiValue {...props} />;
   }
 
-  if (index === maxTagCount) {
-    const extraCount = selectedValues.length - maxTagCount;
-    return <div className='ml-1 text-sm'>+{extraCount}</div>;
+  if (index === maxNoOfTags) {
+    const noOfHiddenTags = selectedValues.length - maxNoOfTags;
+    return <div className='ml-1 text-sm'>+{noOfHiddenTags}</div>;
   }
 
   return null;
 };
 
-interface BaseOption {
+interface BaseOptionType {
   value: string | number;
   label: string | number;
 }
@@ -113,7 +113,7 @@ const iconVariants = cva('h-6 w-6', {
       'sdg-17': 'stroke-sdg-17',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'background'
       >,
       string
@@ -124,13 +124,13 @@ const iconVariants = cva('h-6 w-6', {
   },
 });
 
-interface SelectPropsDataType<
-  Option extends BaseOption = BaseOption,
+interface SelectPropsType<
+  Option extends BaseOptionType = BaseOptionType,
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 > extends Props<Option, IsMulti, Group> {
   /** With `isMulti`, cuts off long names of selected options in the field. */
-  truncateLabel?: boolean;
+  isLabelTruncated?: boolean;
   /**
    * Look of the border: `light` is thin and grey, `normal` is thick and dark.
    * @default normal
@@ -142,7 +142,7 @@ interface SelectPropsDataType<
    */
   size?: 'sm' | 'base';
   /** With `isMulti`, how many selected options the field shows before it says "+2". Without it, the field shows all of them. */
-  maxTagCount?: number;
+  maxNoOfTags?: number;
   /**
    * Colour of the arrow and the tick or checkbox of selected options.
    * @default primary
@@ -152,10 +152,10 @@ interface SelectPropsDataType<
   showCheck?: boolean;
 }
 
-interface CustomSelectProps {
+interface CustomSelectPropsType {
   color?: VariantProps<typeof iconVariants>['color'];
   showCheck?: boolean;
-  maxTagCount?: number;
+  maxNoOfTags?: number;
 }
 
 function DropdownIndicator(props: any) {
@@ -176,7 +176,7 @@ function SelectOption<Option, IsMulti extends boolean, Group extends GroupBase<O
   props: OptionProps<Option, IsMulti, Group>,
 ) {
   const { color, showCheck, isMulti } = props.selectProps as typeof props.selectProps &
-    CustomSelectProps;
+    CustomSelectPropsType;
   return (
     <components.Option {...props}>
       <div className='flex items-center justify-between gap-2'>
@@ -217,7 +217,7 @@ function MultiValueRemove(props: any) {
  * Put the options in `options`, or in groups of `{ label, options }`. `value`, `defaultValue` and `onChange` use the whole option, not only its `value`. That is why it has `onChange` and not `onValueChange`. Set `inputId` and use it in the `htmlFor` of a `Label`, or set an `aria-label`. It is built on react-select and takes all of its props. A part that you name in `classNames` loses the design system classes of that part.
  */
 function DropdownSelect<
-  Option extends BaseOption = BaseOption,
+  Option extends BaseOptionType = BaseOptionType,
   IsMulti extends boolean = false,
   Group extends GroupBase<Option> = GroupBase<Option>,
 >({
@@ -225,9 +225,9 @@ function DropdownSelect<
   classNames,
   borderWeight,
   size,
-  truncateLabel,
+  isLabelTruncated,
   placeholder,
-  maxTagCount,
+  maxNoOfTags,
   isDisabled,
   components,
   isSearchable,
@@ -237,11 +237,11 @@ function DropdownSelect<
   closeMenuOnSelect,
   instanceId,
   ...props
-}: SelectPropsDataType<Option, IsMulti, Group>): JSX.Element {
-  const customProps: CustomSelectProps = {
+}: SelectPropsType<Option, IsMulti, Group>): JSX.Element {
+  const customProps: CustomSelectPropsType = {
     color,
     showCheck,
-    maxTagCount,
+    maxNoOfTags,
   };
   const generatedId = useId();
   return (
@@ -270,7 +270,7 @@ function DropdownSelect<
         input: () => `text-base undp-select-input${isSearchable ? ' searchable-input' : ''}`,
         multiValue: () => 'bg-surface-xs rounded-sm border border-stroke text-base',
         multiValueLabel: () =>
-          `px-1.5! py-1! text-sm text-content-primary ${truncateLabel ? ' max-w-[72px] truncate' : ''}`,
+          `px-1.5! py-1! text-sm text-content-primary ${isLabelTruncated ? ' max-w-[72px] truncate' : ''}`,
         multiValueRemove: () => 'hover:bg-surface-hover',
         valueContainer: () => 'px-2 py-[2px]',
         option: (state) =>
@@ -296,5 +296,10 @@ function DropdownSelect<
   );
 }
 
-export type { BaseOption as OptionType, MultiValueOption, OnChangeValue, SingleValueOption };
+export type {
+  BaseOptionType as OptionType,
+  MultiValueOptionType,
+  OnChangeValueType,
+  SingleValueOptionType,
+};
 export { components, createFilter, DropdownSelect };

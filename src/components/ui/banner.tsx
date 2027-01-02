@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const bannerVariants = cva('', {
@@ -70,7 +70,7 @@ const bannerVariants = cva('', {
       | 'transparent'
       | 'background-soft'
       | 'foreground-soft'
-      | ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+      | ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
       string
     >,
     /**

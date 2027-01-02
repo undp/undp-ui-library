@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { FileUpload } from '../file-upload';
 
-const a = new File(['a'], 'a.txt');
-const b = new File(['b'], 'b.txt');
+const fileA = new File(['a'], 'a.txt');
+const fileB = new File(['b'], 'b.txt');
 
 // jsdom has no DataTransfer, and its input.files only accepts a real FileList.
 class DataTransferStub {
@@ -44,16 +44,16 @@ const removeFirst = () => fireEvent.click(screen.getAllByRole('button')[0]);
 
 test('the native input holds every listed file', () => {
   render(<FileUpload multiple>Upload</FileUpload>);
-  pick(a);
+  pick(fileA);
   expect(inputFiles()).toEqual(['a.txt']);
-  pick(b);
+  pick(fileB);
   expect(inputFiles()).toEqual(['a.txt', 'b.txt']);
 });
 
 test('a single upload replaces the file', () => {
   render(<FileUpload>Upload</FileUpload>);
-  pick(a);
-  pick(b);
+  pick(fileA);
+  pick(fileB);
   expect(inputFiles()).toEqual(['b.txt']);
 });
 
@@ -64,26 +64,26 @@ test('removing a file also removes it from the input, and it can be picked again
       Upload
     </FileUpload>,
   );
-  pick(a, b);
+  pick(fileA, fileB);
   removeFirst();
   expect(inputFiles()).toEqual(['b.txt']);
   removeFirst();
   expect(inputFiles()).toEqual([]);
 
-  pick(a);
+  pick(fileA);
   expect(inputFiles()).toEqual(['a.txt']);
-  expect(onValueChange).toHaveBeenLastCalledWith([a]);
+  expect(onValueChange).toHaveBeenLastCalledWith([fileA]);
 });
 
 test('defaultFiles are in the input from the start', () => {
-  render(<FileUpload defaultFiles={[a]}>Upload</FileUpload>);
+  render(<FileUpload defaultFiles={[fileA]}>Upload</FileUpload>);
   expect(inputFiles()).toEqual(['a.txt']);
 });
 
 test('the input is up to date when onValueChange runs', () => {
   const seen: string[][] = [];
   render(<FileUpload onValueChange={() => seen.push(inputFiles())}>Upload</FileUpload>);
-  pick(a);
+  pick(fileA);
   expect(seen).toEqual([['a.txt']]);
 });
 
@@ -97,7 +97,7 @@ test('controlled: the input follows value', () => {
     );
   }
   render(<Controlled />);
-  pick(a, b);
+  pick(fileA, fileB);
   expect(inputFiles()).toEqual(['a.txt', 'b.txt']);
   removeFirst();
   expect(inputFiles()).toEqual(['b.txt']);
@@ -106,7 +106,7 @@ test('controlled: the input follows value', () => {
 test('controlled: a file the parent rejects does not stay in the input', () => {
   const value: File[] = [];
   render(<FileUpload value={value}>Upload</FileUpload>);
-  pick(a);
+  pick(fileA);
   expect(inputFiles()).toEqual([]);
 });
 
@@ -114,18 +114,21 @@ test('still works where DataTransfer does not exist', () => {
   vi.stubGlobal('DataTransfer', undefined);
   const onValueChange = vi.fn();
   render(<FileUpload onValueChange={onValueChange}>Upload</FileUpload>);
-  pick(a);
-  expect(onValueChange).toHaveBeenCalledWith([a]);
+  pick(fileA);
+  expect(onValueChange).toHaveBeenCalledWith([fileA]);
   expect(screen.getByText('a.txt')).toBeTruthy();
 });
 
 test('each remove button names its file', () => {
-  const { rerender } = render(<FileUpload defaultFiles={[a, b]}>Upload</FileUpload>);
+  const { rerender } = render(<FileUpload defaultFiles={[fileA, fileB]}>Upload</FileUpload>);
   expect(screen.getByRole('button', { name: 'Remove a.txt' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Remove b.txt' })).toBeTruthy();
 
   rerender(
-    <FileUpload defaultFiles={[a, b]} removeButtonLabel={(fileName) => `Supprimer ${fileName}`}>
+    <FileUpload
+      defaultFiles={[fileA, fileB]}
+      removeButtonLabel={(fileName) => `Supprimer ${fileName}`}
+    >
       Upload
     </FileUpload>,
   );
@@ -165,7 +168,7 @@ test('clicking the area opens the picker once and does not move the focus', asyn
 
 test('files cannot be removed when it is disabled', () => {
   const onValueChange = vi.fn();
-  render(<FileUpload disabled defaultFiles={[a]} onValueChange={onValueChange} />);
+  render(<FileUpload disabled defaultFiles={[fileA]} onValueChange={onValueChange} />);
   removeFirst();
   expect(onValueChange).not.toHaveBeenCalled();
   expect(screen.getByText('a.txt')).toBeTruthy();

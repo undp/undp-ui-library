@@ -31,13 +31,13 @@ test('the value is a heading that gets className, ref and its colours', () => {
   expect(value.classList.contains('[--hover-color:var(--content-reverse)]')).toBe(true);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['StatCard', StatCard, 'DIV'],
   ['StatCardTitle', StatCardTitle, 'H4'],
   ['StatCardDescription', StatCardDescription, 'P'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>
@@ -59,4 +59,21 @@ test("hoverColor='none' turns off the hover effect of the card and the number", 
   );
   const elements = [screen.getByTestId('card'), screen.getByRole('heading', { name: '42' })];
   expect(elements.filter(({ className }) => className.includes('hover'))).toEqual([]);
+});
+
+test('asChild gives the look of the card to a link', () => {
+  render(
+    <StatCard asChild className='from-card'>
+      <a href='/countries' className='from-link'>
+        Countries
+      </a>
+    </StatCard>,
+  );
+  const link = screen.getByRole('link', { name: 'Countries' });
+  expect(link.getAttribute('href')).toBe('/countries');
+  expect(link.parentElement?.tagName).toBe('DIV');
+  expect(link.parentElement?.className).toBe('');
+  for (const name of ['from-card', 'from-link', 'group', 'hover:bg-card-hover-color']) {
+    expect(link.classList.contains(name)).toBe(true);
+  }
 });

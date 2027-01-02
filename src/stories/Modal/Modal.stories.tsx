@@ -47,7 +47,7 @@ export const Default: Story = {};
 export const Confirmation: Story = {
   render: function Render() {
     const [open, setOpen] = useState(false);
-    const close = () => setOpen(false);
+    const handleClose = () => setOpen(false);
     return (
       <>
         <Button variant='outline' color='error' onClick={() => setOpen(true)}>
@@ -55,16 +55,16 @@ export const Confirmation: Story = {
         </Button>
         <Modal
           open={open}
-          onClose={close}
+          onClose={handleClose}
           className='max-w-xl'
           title='Delete this project?'
           description="The project and its documents will be removed. You can't undo this."
           footer={
             <div className='flex flex-wrap gap-4'>
-              <Button color='error' endIcon='none' onClick={close}>
+              <Button color='error' endIcon='none' onClick={handleClose}>
                 Delete project
               </Button>
-              <Button variant='outline' onClick={close}>
+              <Button variant='outline' onClick={handleClose}>
                 Keep project
               </Button>
             </div>

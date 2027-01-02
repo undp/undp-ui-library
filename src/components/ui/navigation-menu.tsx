@@ -16,16 +16,16 @@ import { cn } from '@/lib/utils';
 function NavigationMenu({
   className,
   children,
-  viewport = true,
+  hasViewport = true,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
   /** With `true`, all the items open in one shared panel under the menu. With `false`, each item opens its own panel. */
-  viewport?: boolean;
+  hasViewport?: boolean;
 }) {
   return (
     <NavigationMenuPrimitive.Root
       data-slot='navigation-menu'
-      data-viewport={viewport}
+      data-viewport={hasViewport}
       className={cn(
         'group/navigation-menu relative flex max-w-max flex-1 items-center justify-center',
         className,
@@ -33,7 +33,7 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      {viewport && <NavigationMenuViewport />}
+      {hasViewport && <NavigationMenuViewport />}
     </NavigationMenuPrimitive.Root>
   );
 }
@@ -76,7 +76,7 @@ function NavigationMenuTrigger({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>) {
+}: Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>, 'asChild'>) {
   return (
     <NavigationMenuPrimitive.Trigger
       data-slot='navigation-menu-trigger'
@@ -127,7 +127,7 @@ function NavigationMenuViewport({
   );
 }
 
-/** One link. Add `active` for the page that is open. */
+/** One link. Add `active` for the page that is open. For a link of a router, use `asChild` with that link in it. */
 function NavigationMenuLink({
   className,
   ...props
@@ -144,7 +144,7 @@ function NavigationMenuLink({
   );
 }
 
-/** A small arrow from the panel to the open item. Put it in the `NavigationMenuList`, after the items. It needs `viewport={false}` on the `NavigationMenu`: the shared panel covers it. */
+/** A small arrow from the panel to the open item. Put it in the `NavigationMenuList`, after the items. It needs `hasViewport={false}` on the `NavigationMenu`: the shared panel covers it. */
 function NavigationMenuIndicator({
   className,
   ...props

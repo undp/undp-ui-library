@@ -19,7 +19,7 @@ beforeAll(() => {
   );
 });
 
-const sections = [{ section: 'One', items: [{ headerImage: 'a.png', content: 'First item' }] }];
+const SECTIONS = [{ section: 'One', items: [{ headerImage: 'a.png', content: 'First item' }] }];
 
 test('renders nothing when there are no items', () => {
   const { container, rerender } = render(<FeatureShowcaseCard sections={[]} />);
@@ -32,7 +32,7 @@ test('renders nothing when there are no items', () => {
 test('shows items that arrive later, and can become empty again', () => {
   const { container, rerender } = render(<FeatureShowcaseCard sections={[]} />);
 
-  rerender(<FeatureShowcaseCard sections={sections} />);
+  rerender(<FeatureShowcaseCard sections={SECTIONS} />);
   expect(screen.getByText('First item')).toBeTruthy();
 
   rerender(<FeatureShowcaseCard sections={[]} />);
@@ -40,23 +40,23 @@ test('shows items that arrive later, and can become empty again', () => {
 });
 
 test('the two arrows have different names', () => {
-  render(<FeatureShowcaseCard sections={sections} />);
+  render(<FeatureShowcaseCard sections={SECTIONS} />);
   expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Go to next page' })).toBeTruthy();
 });
 
 test('images are decorative unless they get an alt text', () => {
-  const { rerender } = render(<FeatureShowcaseCard sections={sections} />);
+  const { rerender } = render(<FeatureShowcaseCard sections={SECTIONS} />);
   expect(screen.queryByRole('img')).toBeNull();
   expect(screen.getByRole('presentation')).toBeTruthy();
 
-  const items = [{ ...sections[0].items[0], headerImageAlt: 'A school' }];
+  const items = [{ ...SECTIONS[0].items[0], headerImageAlt: 'A school' }];
   rerender(<FeatureShowcaseCard sections={[{ section: 'One', items }]} />);
   expect(screen.getByRole('img', { name: 'A school' })).toBeTruthy();
 });
 
 test('says which section is open', () => {
-  render(<FeatureShowcaseCard sections={[...sections, { ...sections[0], section: 'Two' }]} />);
+  render(<FeatureShowcaseCard sections={[...SECTIONS, { ...SECTIONS[0], section: 'Two' }]} />);
   expect(screen.getByRole('button', { name: 'One', pressed: true })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Two', pressed: false })).toBeTruthy();
 });

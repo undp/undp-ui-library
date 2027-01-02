@@ -17,7 +17,7 @@ const sidebarVariants = cva('w-full @2xl:w-1/2 @3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5'
   },
   defaultVariants: { variant: 'background' },
 });
-interface SidebarProps
+interface SidebarPropsType
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'>,
     VariantProps<typeof sidebarVariants> {
   /** The `value` of the active item at the start, if the menu can keep its own state. */
@@ -57,7 +57,7 @@ const SidebarContext = React.createContext<{
  *
  * Put a `SidebarItem` in it for each page, and set `classNames.active` to show which one is active. Its width follows the space around it: the full width where there is little space, and a fifth to a half of it where there is more.
  */
-const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
+const Sidebar = React.forwardRef<HTMLDivElement, SidebarPropsType>(
   (
     {
       className,

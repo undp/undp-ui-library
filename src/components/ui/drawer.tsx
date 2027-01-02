@@ -58,12 +58,12 @@ function DrawerOverlay({
 
 const subscribe = () => () => {};
 
-type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> & {
+type DrawerContentPropsType = React.ComponentProps<typeof DrawerPrimitive.Content> & {
   /**
    * Adds the drawer at the end of the page. With `false`, it stays where you put it in the page.
    * @default true
    */
-  inPortal?: boolean;
+  isInPortal?: boolean;
   /** Classes for the parts: `overlay` for the layer behind the drawer, and `closeButton` for the round button. */
   classNames?: {
     overlay?: string;
@@ -75,10 +75,10 @@ type DrawerContentProps = React.ComponentProps<typeof DrawerPrimitive.Content> &
 function DrawerContent({
   className,
   children,
-  inPortal = true,
+  isInPortal = true,
   classNames,
   ...props
-}: DrawerContentProps) {
+}: DrawerContentPropsType) {
   const isServer = useSyncExternalStore(
     subscribe,
     () => false,
@@ -128,32 +128,32 @@ function DrawerContent({
       </DrawerPrimitive.Content>
     </>
   );
-  if (inPortal || isServer) {
+  if (isInPortal || isServer) {
     return <DrawerPortal data-slot='drawer-portal'>{content}</DrawerPortal>;
   }
   return content;
 }
 
-const sidePadding = 'pr-3 pl-3 md:pr-(--drawer-pr,--spacing(11)) md:pl-11';
+const SIDE_PADDING = 'pr-3 pl-3 md:pr-(--drawer-pr,--spacing(11)) md:pl-11';
 
-type DrawerHeaderProps = React.ComponentProps<'div'> & {
+type DrawerHeaderPropsType = React.ComponentProps<'div'> & {
   /**
    * Starts the title further to the right than the `DrawerBody`. With `false`, they line up.
    * @default false
    */
-  indented?: boolean;
+  isIndented?: boolean;
 };
 
 /** Space at the top for the `DrawerTitle` and the `DrawerDescription`. */
-function DrawerHeader({ className, indented = false, ...props }: DrawerHeaderProps) {
+function DrawerHeader({ className, isIndented = false, ...props }: DrawerHeaderPropsType) {
   return (
     <div
       data-slot='drawer-header'
       className={cn(
         'pt-17.5 pb-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:pt-24 md:pb-6 md:text-left',
-        indented
+        isIndented
           ? 'pr-(--drawer-pr,--spacing(10.5)) pl-10.5 md:pr-(--drawer-pr,--spacing(35)) md:pl-35'
-          : sidePadding,
+          : SIDE_PADDING,
         className,
       )}
       {...props}
@@ -163,7 +163,7 @@ function DrawerHeader({ className, indented = false, ...props }: DrawerHeaderPro
 
 /** The main content of the drawer. On bigger screens, it has more space on the left than on the right. In a drawer from the top or the bottom, both sides are the same. */
 function DrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot='drawer-body' className={cn(sidePadding, className)} {...props} />;
+  return <div data-slot='drawer-body' className={cn(SIDE_PADDING, className)} {...props} />;
 }
 
 /** Content at the bottom, such as buttons. It stays on top of the body, so leave space under a long body. */

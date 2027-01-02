@@ -1,9 +1,9 @@
 import type { Checkbox as CheckboxPrimitive } from 'radix-ui';
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { Checkbox, type CheckboxVariantProps } from './checkbox';
+import { Checkbox, type CheckboxVariantPropsType } from './checkbox';
 
-interface CheckboxGroupProps
+interface CheckboxGroupPropsType
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onValueChange' | 'color'> {
   /** Values that are selected at the start, if the group can keep its own state. */
   defaultValue?: string[];
@@ -15,17 +15,17 @@ interface CheckboxGroupProps
    * Colour of the border and the tick of every checkbox.
    * @default primary
    */
-  color?: CheckboxVariantProps['color'];
+  color?: CheckboxVariantPropsType['color'];
   /**
    * How round the corners of the boxes are.
    * @default base
    */
-  rounded?: CheckboxVariantProps['rounded'];
+  rounded?: CheckboxVariantPropsType['rounded'];
   /**
    * Thickness of the border and the tick.
    * @default normal
    */
-  borderWeight?: CheckboxVariantProps['borderWeight'];
+  borderWeight?: CheckboxVariantPropsType['borderWeight'];
   /** Classes for the parts of every checkbox: `label` for the text, `checkbox` for the box and `icon` for the tick. `className` goes to the element around the checkboxes. */
   classNames?: {
     label?: string;
@@ -38,9 +38,9 @@ interface CheckboxGroupProps
 const CheckboxGroupContext = React.createContext<{
   selectedValues: string[];
   onValueChange: (value: string, checked: boolean) => void;
-  color?: CheckboxVariantProps['color'];
-  rounded?: CheckboxVariantProps['rounded'];
-  borderWeight?: CheckboxVariantProps['borderWeight'];
+  color?: CheckboxVariantPropsType['color'];
+  rounded?: CheckboxVariantPropsType['rounded'];
+  borderWeight?: CheckboxVariantPropsType['borderWeight'];
   classNames?: {
     label?: string;
     checkbox?: string;
@@ -62,7 +62,7 @@ const CheckboxGroupContext = React.createContext<{
  *
  * Put a `CheckboxGroupItem` in it for each option. Set an `aria-label` or `aria-labelledby`, so that screen readers say what the options are about. The options are in a row: add the class `flex-col` to put them below each other.
  */
-const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
+const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupPropsType>(
   (
     {
       className,
@@ -86,10 +86,10 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 
     // Handler for checkbox changes
     const handleValueChange = React.useCallback(
-      (itemValue: string, checked: boolean) => {
-        const newValue = checked
+      (itemValue: string, isChecked: boolean) => {
+        const newValue = isChecked
           ? [...selectedValues, itemValue]
-          : selectedValues.filter((v) => v !== itemValue);
+          : selectedValues.filter((selectedValue) => selectedValue !== itemValue);
 
         // Update internal state if uncontrolled
         if (value === undefined) {
@@ -132,7 +132,7 @@ const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(
 );
 CheckboxGroup.displayName = 'CheckboxGroup';
 
-interface CheckboxGroupItemProps
+interface CheckboxGroupItemPropsType
   extends Omit<
     React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
     'value' | 'checked' | 'defaultChecked'
@@ -152,7 +152,7 @@ interface CheckboxGroupItemProps
 /** One option in a `CheckboxGroup`. The group decides if it is selected and which colour and border it has. */
 const CheckboxGroupItem = React.forwardRef<
   React.ComponentRef<typeof CheckboxPrimitive.Root>,
-  CheckboxGroupItemProps
+  CheckboxGroupItemPropsType
 >(({ value, classNames, onCheckedChange, ...props }, ref) => {
   const {
     selectedValues,

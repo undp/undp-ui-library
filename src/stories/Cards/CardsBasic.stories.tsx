@@ -19,7 +19,8 @@ const meta: Meta<typeof Card> = {
   component: Card,
   subcomponents: { CardHeader, CardTag, CardImage, CardTitle, CardDescription, CardFooter },
   tags: ['autodocs'],
-  args: { hoverColor: false },
+  argTypes: { asChild: { control: false } },
+  args: { hasHoverColor: false },
   render: (args) => (
     <Card {...args}>
       <CardHeader>
@@ -48,7 +49,7 @@ export const Default: Story = {};
 /** Leave out `CardImage` for items that have no good image. The title then sits close to the tag. */
 export const WithoutImage: Story = {
   render: () => (
-    <Card hoverColor={false} size='base'>
+    <Card hasHoverColor={false} size='base'>
       <CardHeader>
         <CardTag>Job</CardTag>
         <CardTitle>Programme analyst, Nairobi</CardTitle>
@@ -86,7 +87,7 @@ export const InGrid: Story = {
   render: () => (
     <Grid>
       {STORIES.map(({ tag, title, description }) => (
-        <Card key={title} hoverColor={false}>
+        <Card key={title} hasHoverColor={false}>
           <CardHeader>
             <CardTag>{tag}</CardTag>
             <CardImage src={IMAGE} />
@@ -109,7 +110,7 @@ export const InGrid: Story = {
 /** Use `backgroundColor` to show what a card belongs to, such as one of the SDGs. The text gets a colour that goes with it. */
 export const BackgroundColor: Story = {
   render: () => (
-    <Card hoverColor={false} backgroundColor='sdg-16' size='base'>
+    <Card hasHoverColor={false} backgroundColor='sdg-16' size='base'>
       <CardHeader>
         <CardTag>SDG 16</CardTag>
         <CardTitle>Peace, justice and strong institutions</CardTitle>
@@ -126,11 +127,11 @@ export const BackgroundColor: Story = {
   ),
 };
 
-/** Keep `hoverColor` on when the whole card is one link, so that people see that they can click anywhere on it. */
+/** Use `asChild` with a link inside to make the whole card one link. Keep `hasHoverColor` on, so that people see that they can click anywhere on it. */
 export const WholeCardIsLink: Story = {
   render: () => (
-    <a href='https://www.undp.org/' className='block w-1/2'>
-      <Card>
+    <Card asChild size='base'>
+      <a href='https://www.undp.org/'>
         <CardHeader>
           <CardTag>Climate</CardTag>
           <CardImage src={IMAGE} />
@@ -139,7 +140,7 @@ export const WholeCardIsLink: Story = {
             How local governments and residents plan for hotter summers together.
           </CardDescription>
         </CardHeader>
-      </Card>
-    </a>
+      </a>
+    </Card>
   ),
 };

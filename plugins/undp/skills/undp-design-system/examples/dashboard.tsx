@@ -14,14 +14,14 @@ import { H1, P } from '@undp/design-system-react/Typography';
 import { useState } from 'react';
 import { PageBreadcrumb } from './page-breadcrumb';
 
-interface Row {
+interface RowType {
   country: string;
   area: 'Urban' | 'Rural';
   year: number;
   value: number;
 }
 
-async function getRows(): Promise<Row[]> {
+async function getRows(): Promise<RowType[]> {
   const response = await fetch('/data/energy.json');
   if (!response.ok) throw new Error('Could not load the data');
   return response.json();

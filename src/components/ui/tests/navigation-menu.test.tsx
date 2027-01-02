@@ -56,10 +56,10 @@ test.each([
   [undefined, true],
   [true, true],
   [false, false],
-])('with viewport={%s}, the content is in the shared viewport: %s', (viewport, shared) => {
-  render(<Example value='topics' viewport={viewport} />);
-  const inViewport = screen.getByRole('link').closest('[data-slot="navigation-menu-viewport"]');
-  expect(inViewport !== null).toBe(shared);
+])('with hasViewport={%s}, the content is in the shared viewport: %s', (hasViewport, isShared) => {
+  render(<Example value='topics' hasViewport={hasViewport} />);
+  const isInViewport = screen.getByRole('link').closest('[data-slot="navigation-menu-viewport"]');
+  expect(isInViewport !== null).toBe(isShared);
 });
 
 test('className goes to each part and other props to the nav', () => {
@@ -84,7 +84,7 @@ test('the indicator only shows when an item is open, and has a color', async () 
     },
   );
   const getMenu = (value: string) => (
-    <NavigationMenu value={value} viewport={false}>
+    <NavigationMenu value={value} hasViewport={false}>
       <NavigationMenuList>
         <NavigationMenuItem value='topics'>
           <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
@@ -102,4 +102,10 @@ test('the indicator only shows when an item is open, and has a color', async () 
   expect(mark?.classList.contains('bg-surface')).toBe(true);
   unmount();
   vi.unstubAllGlobals();
+});
+
+// Checked by tsc: an unused @ts-expect-error is a type error.
+test('NavigationMenuTrigger does not accept asChild, because it adds its own arrow', () => {
+  // @ts-expect-error asChild needs exactly one element inside
+  expect(<NavigationMenuTrigger asChild />).toBeTruthy();
 });

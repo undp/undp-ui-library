@@ -6,14 +6,14 @@ import { Modal } from '../modal';
 test.each([
   false,
   true,
-])('each way to close calls onClose once (inPortal: %s)', async (inPortal) => {
+])('each way to close calls onClose once (isInPortal: %s)', async (isInPortal) => {
   const onClose = vi.fn();
   render(
     <Modal
       open
       title='Title'
       classNames={{ overlay: 'my-overlay' }}
-      inPortal={inPortal}
+      isInPortal={isInPortal}
       onClose={onClose}
     >
       Content

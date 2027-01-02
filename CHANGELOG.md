@@ -1,5 +1,64 @@
 # Changelog
 
+## 4.0.1
+
+Some props and types have a new name again. Props that are true or false now start with `is`, `has` or `show`, and every type ends in `Type`. Each prop does the same as before.
+
+The old names no longer work, and TypeScript reports them. In a project without TypeScript, search for them yourself, because an old name has no effect there.
+
+Do you update from version 3? Follow [4.0.0](#400) too. Where both have a name for the same thing, use the one from 4.0.1.
+
+### Renamed props
+
+| Component | Before | Now |
+| --- | --- | --- |
+| ConfigProvider | `rtl` | `isRtl` |
+| Card, PageWideCard, AvatarFallback | `border` | `hasBorder` |
+| Card, CardImage, FeaturedCard, ResourceCardImage | `hoverColor` | `hasHoverColor` |
+| PageHeader | `minHeight` | `hasMinHeight` |
+| Modal, DrawerContent, DropdownMenuContent, TooltipContent, LanguageSwitcher | `inPortal` | `isInPortal` |
+| DrawerHeader | `indented` | `isIndented` |
+| DropdownMenuItem, DropdownMenuLabel, DropdownMenuSubTrigger | `inset` | `isInset` |
+| NavigationMenu | `viewport` | `hasViewport` |
+| DropdownSelect | `truncateLabel` | `isLabelTruncated` |
+| DropdownSelect | `maxTagCount` | `maxNoOfTags` |
+| Search | `searchOnlyOnClick` | `isSearchOnlyOnClick` |
+| Pagination | `total` | `noOfItems` |
+| VizCarousel | `slideNo` | `showSlideNo` |
+| VisualizationWidgetBodySidebar | `enabled` and `defaultCollapsed` in `collapsible` | `isEnabled` and `isDefaultCollapsed` |
+| SDGIcons | `background` | `hasBackground` |
+
+`hoverColor` keeps its name on StatCard, StatCardValue and the other components where it takes the name of a colour.
+
+### Renamed types
+
+| Before | Now |
+| --- | --- |
+| `ButtonProps` | `ButtonPropsType` |
+| `ButtonColor` | `ButtonColorType` |
+| `CheckboxVariantProps` | `CheckboxVariantPropsType` |
+| `MultiValueOption` | `MultiValueOptionType` |
+| `SingleValueOption` | `SingleValueOptionType` |
+| `OnChangeValue` | `OnChangeValueType` |
+| `ToastActionElement` | `ToastActionElementType` |
+| `ToastProps` | `ToastPropsType` |
+
+### Cards as links
+
+Card and StatCard have a new prop `asChild`. With a link inside, the whole card is that link. A link around the card still works. The documentation has a new page about `asChild`.
+
+```tsx
+<Card asChild>
+  <a href='/countries'>…</a>
+</Card>
+```
+
+`asChild` is no longer a prop of AccordionTrigger, NavigationMenuTrigger and DropdownMenuSubTrigger. It never worked there, because they add their own arrow.
+
+### Headings
+
+The number in StatCard, StatsPanel and Metric is now an `h3` and not an `h2`, so that the levels follow each other. It looks the same. If your own CSS or tests look for an `h2` there, change them.
+
 ## 4.0.0
 
 Many props have a new name in this version, so that the same thing has the same name in every component. TypeScript reports most of them. **It can't find the changes under [Check these yourself](#check-these-yourself).**

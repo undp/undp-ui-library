@@ -2,7 +2,7 @@ import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from './skeleton';
 
-type LazyMountProps = Omit<ComponentProps<'div'>, 'ref'> & {
+type LazyMountPropsType = Omit<ComponentProps<'div'>, 'ref'> & {
   /** What people see until the content loads. Give it the same height as the content, or the page jumps. */
   placeholder?: React.ReactNode;
   /** How far from the screen the content starts to load: a number of pixels, or a value such as `10%`. */
@@ -21,34 +21,34 @@ function LazyMount({
   offset = 300,
   className,
   ...props
-}: LazyMountProps) {
+}: LazyMountPropsType) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shouldMount, setShouldMount] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const rootMargin = typeof offset === 'number' ? `${offset}px` : offset;
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || shouldMount) return;
+    const element = ref.current;
+    if (!element || isMounted) return;
     if (!('IntersectionObserver' in window)) {
-      setShouldMount(true);
+      setIsMounted(true);
       return;
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setShouldMount(true);
+          setIsMounted(true);
           observer.disconnect();
         }
       },
       { rootMargin },
     );
-    observer.observe(el);
+    observer.observe(element);
     return () => observer.disconnect();
-  }, [shouldMount, rootMargin]);
+  }, [isMounted, rootMargin]);
 
   return (
     <div {...props} ref={ref} className={cn('h-full w-full', className)}>
-      {shouldMount ? children : placeholder}
+      {isMounted ? children : placeholder}
     </div>
   );
 }

@@ -18,3 +18,9 @@ test('AccordionContent applies className once, on the element that holds the chi
   expect(region.classList.contains('px-8')).toBe(true);
   expect(region.classList.contains('px-3.5')).toBe(false);
 });
+
+// Checked by tsc: an unused @ts-expect-error is a type error.
+test('AccordionTrigger does not accept asChild, because it adds its own arrow', () => {
+  // @ts-expect-error asChild needs exactly one element inside
+  expect(<AccordionTrigger asChild />).toBeTruthy();
+});

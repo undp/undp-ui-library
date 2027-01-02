@@ -50,7 +50,7 @@ function Modal(props: {
    * Adds the modal at the end of the page. With `false`, it stays where you put it in the page.
    * @default true
    */
-  inPortal?: boolean;
+  isInPortal?: boolean;
 }) {
   const {
     title,
@@ -62,17 +62,17 @@ function Modal(props: {
     className,
     classNames,
     showCloseButton = true,
-    inPortal = true,
+    isInPortal = true,
   } = props;
   return (
     <Dialog
       open={open}
-      onOpenChange={(state) => {
-        if (!state) onClose?.();
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose?.();
       }}
     >
       <DialogContent
-        inPortal={inPortal}
+        isInPortal={isInPortal}
         className={cn(
           'undp-scrollbar max-w-(--breakpoint-xl) p-16',
           'data-[state=closed]:animate-out data-[state=open]:animate-in',

@@ -24,23 +24,23 @@ function LanguageSwitcher(props: {
   /** The `id` of the chosen language. Use it with `onValueChange` if you keep the state yourself. */
   value?: string;
   /** Runs with the `id` of the language that people choose. */
-  onValueChange?: (_d: string) => void;
+  onValueChange?: (language: string) => void;
   /**
    * Adds the list at the end of the page. With `false`, it stays where you put it in the page.
    * @default true
    */
-  inPortal?: boolean;
+  isInPortal?: boolean;
 }) {
-  const { options, value, onValueChange, defaultValue, inPortal = true } = props;
+  const { options, value, onValueChange, defaultValue, isInPortal = true } = props;
   return (
     <LanguageSelect onValueChange={onValueChange} value={value} defaultValue={defaultValue}>
       <LanguageSelectTrigger aria-label='Switch language'>
         <LanguageSelectValue />
       </LanguageSelectTrigger>
-      <LanguageSelectContent inPortal={inPortal}>
-        {options.map((d) => (
-          <LanguageSelectItem key={d.id} value={d.id}>
-            {d.label}
+      <LanguageSelectContent isInPortal={isInPortal}>
+        {options.map((option) => (
+          <LanguageSelectItem key={option.id} value={option.id}>
+            {option.label}
           </LanguageSelectItem>
         ))}
       </LanguageSelectContent>

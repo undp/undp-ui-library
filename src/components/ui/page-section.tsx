@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { forwardRef, type HTMLAttributes } from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const pageSectionVariants = cva(
@@ -31,7 +31,7 @@ const pageSectionVariants = cva(
         | 'transparent'
         | 'background-soft'
         | 'foreground-soft'
-        | ColorName<'brand' | 'surface' | 'surfaceShades'>,
+        | ColorNameType<'brand' | 'surface' | 'surfaceShades'>,
         string
       >,
     },
@@ -40,7 +40,7 @@ const pageSectionVariants = cva(
     },
   },
 );
-interface PageSectionProps extends HTMLAttributes<HTMLDivElement> {
+interface PageSectionPropsType extends HTMLAttributes<HTMLDivElement> {
   /** Classes for the parts: `container` for the box around the content. */
   classNames?: {
     container?: string;
@@ -59,7 +59,7 @@ interface PageSectionProps extends HTMLAttributes<HTMLDivElement> {
  *
  * Use one for each part of the page. For a box in a part of the page, use `Container`.
  */
-export const PageSection = forwardRef<HTMLDivElement, PageSectionProps>(
+export const PageSection = forwardRef<HTMLDivElement, PageSectionPropsType>(
   ({ className, classNames, backgroundColor, containerProps, children, ...props }, ref) => (
     <div ref={ref} className={cn(pageSectionVariants({ backgroundColor }), className)} {...props}>
       <div

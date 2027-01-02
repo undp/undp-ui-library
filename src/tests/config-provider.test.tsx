@@ -1,12 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, expect, test } from 'vitest';
-import { ConfigProvider } from '../ConfigProvider';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
 } from '../components/ui/dropdown-menu';
 import { Tabs, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { ConfigProvider } from '../config-provider';
 
 const root = document.documentElement;
 const getVar = (name: string) => root.style.getPropertyValue(name);
@@ -61,26 +61,26 @@ test('sets --gray-650', () => {
 
 test('rtl sets dir on the root and restores the previous value', () => {
   root.dir = 'ltr';
-  const { rerender, unmount } = render(<ConfigProvider rtl>x</ConfigProvider>);
+  const { rerender, unmount } = render(<ConfigProvider isRtl>x</ConfigProvider>);
   expect(root.dir).toBe('rtl');
 
-  rerender(<ConfigProvider rtl={false}>x</ConfigProvider>);
+  rerender(<ConfigProvider isRtl={false}>x</ConfigProvider>);
   expect(root.dir).toBe('ltr');
 
-  rerender(<ConfigProvider rtl>x</ConfigProvider>);
+  rerender(<ConfigProvider isRtl>x</ConfigProvider>);
   expect(root.dir).toBe('rtl');
   unmount();
   expect(root.dir).toBe('ltr');
 });
 
 test('removes dir from the root when there was none before', () => {
-  const { rerender } = render(<ConfigProvider rtl>x</ConfigProvider>);
+  const { rerender } = render(<ConfigProvider isRtl>x</ConfigProvider>);
   expect(root.dir).toBe('rtl');
   rerender(<ConfigProvider>x</ConfigProvider>);
   expect(root.dir).toBe('');
 });
 
-test('leaves dir on the root alone when rtl is not passed', () => {
+test('leaves dir on the root alone when isRtl is not passed', () => {
   root.dir = 'rtl';
   const { unmount } = render(<ConfigProvider>x</ConfigProvider>);
   expect(root.dir).toBe('rtl');
@@ -90,7 +90,7 @@ test('leaves dir on the root alone when rtl is not passed', () => {
 
 test('rtl reaches Radix components, also in a portal', () => {
   render(
-    <ConfigProvider rtl>
+    <ConfigProvider isRtl>
       <Tabs>
         <TabsList>
           <TabsTrigger value='a'>A</TabsTrigger>

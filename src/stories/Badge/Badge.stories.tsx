@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@/index';
-import { colorGroups } from '@/lib/colors';
+import { COLOR_GROUPS } from '@/lib/colors';
 
-const COLORS = Object.values(colorGroups).flat();
+const COLORS = Object.values(COLOR_GROUPS).flat();
 
 const meta = {
   title: 'Components/Badge',

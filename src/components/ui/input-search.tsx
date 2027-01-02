@@ -1,7 +1,7 @@
 import { SearchIcon } from 'lucide-react';
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { Button, type ButtonColor } from './button';
+import { Button, type ButtonColorType } from './button';
 import { Input } from './input';
 
 /**
@@ -25,7 +25,7 @@ const Search = React.forwardRef<
       button?: string;
     };
     /** Background of the search button. Without it, the button is transparent. */
-    buttonColor?: ButtonColor;
+    buttonColor?: ButtonColorType;
     /**
      * How round the corners are. It doesn't change the button.
      * @default base
@@ -40,7 +40,7 @@ const Search = React.forwardRef<
      * `true` searches only when people press Enter or the button. Use it when each search has to load data. Otherwise `onSearch` runs each time the text changes.
      * @default false
      */
-    searchOnlyOnClick?: boolean;
+    isSearchOnlyOnClick?: boolean;
     /** Text or icon for the search button, instead of the magnifying glass. It also removes the magnifying glass in the empty field. */
     buttonChildren?: React.ReactNode;
     /**
@@ -48,8 +48,8 @@ const Search = React.forwardRef<
      * @default base
      */
     size?: 'sm' | 'base';
-    /** Runs with the text to search for. `searchOnlyOnClick` decides when. */
-    onSearch?: (d?: string) => void;
+    /** Runs with the text to search for. `isSearchOnlyOnClick` decides when. */
+    onSearch?: (query?: string) => void;
   }
 >(
   (
@@ -57,7 +57,7 @@ const Search = React.forwardRef<
       className,
       classNames,
       onSearch,
-      searchOnlyOnClick,
+      isSearchOnlyOnClick,
       buttonColor,
       buttonChildren,
       showSearchButton,
@@ -90,19 +90,19 @@ const Search = React.forwardRef<
             borderWeight={borderWeight}
             type='text'
             className={classNames?.input}
-            onChange={(d) => {
-              setTypedValue(d.target.value);
-              onChange?.(d);
-              if (!searchOnlyOnClick) {
-                onSearch?.(d.target.value);
+            onChange={(event) => {
+              setTypedValue(event.target.value);
+              onChange?.(event);
+              if (!isSearchOnlyOnClick) {
+                onSearch?.(event.target.value);
               }
             }}
             size={size}
             rounded={rounded}
             onKeyDown={(event) => {
               onKeyDown?.(event);
-              const buttonWillSearch = showSearchButton !== false && event.currentTarget.form;
-              if (event.key === 'Enter' && !buttonWillSearch) {
+              const isSearchByButton = showSearchButton !== false && event.currentTarget.form;
+              if (event.key === 'Enter' && !isSearchByButton) {
                 onSearch?.(query);
               }
             }}

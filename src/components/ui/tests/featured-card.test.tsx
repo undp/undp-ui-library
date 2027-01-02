@@ -43,14 +43,14 @@ test('bgImage shows an image behind the content and keeps style, className and r
   expect(card.getAttributeNames().sort()).toEqual(['class', 'style']);
 });
 
-test('hoverColor={false} removes the hover effect, with and without an image', () => {
+test('hasHoverColor={false} removes the hover effect, with and without an image', () => {
   const { rerender } = render(<FeaturedCard backgroundColor='sdg-1'>Card</FeaturedCard>);
   const card = () => screen.getByText('Card');
   expect(card().className).toContain('hover:');
   expect(card().classList.contains('group')).toBe(true);
 
   rerender(
-    <FeaturedCard backgroundColor='sdg-1' hoverColor={false}>
+    <FeaturedCard backgroundColor='sdg-1' hasHoverColor={false}>
       Card
     </FeaturedCard>,
   );
@@ -59,7 +59,7 @@ test('hoverColor={false} removes the hover effect, with and without an image', (
   expect(card().classList.contains('bg-sdg-1')).toBe(true);
 
   rerender(
-    <FeaturedCard bgImage='https://example.org/a.jpg' hoverColor={false}>
+    <FeaturedCard bgImage='https://example.org/a.jpg' hasHoverColor={false}>
       Card
     </FeaturedCard>,
   );
@@ -67,7 +67,7 @@ test('hoverColor={false} removes the hover effect, with and without an image', (
   expect(card().classList.contains('group')).toBe(false);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['FeaturedCard', FeaturedCard, 'DIV'],
   ['FeaturedCardFooter', FeaturedCardFooter, 'DIV'],
   ['FeaturedCardTag', FeaturedCardTag, 'DIV'],
@@ -75,7 +75,7 @@ const parts: [string, ElementType, string][] = [
   ['FeaturedCardDescription', FeaturedCardDescription, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

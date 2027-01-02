@@ -2,7 +2,7 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
-type ResponsiveValue = {
+type ResponsiveValueType = {
   base?: number;
   sm?: number;
   md?: number;
@@ -11,14 +11,14 @@ type ResponsiveValue = {
   '2xl'?: number;
 };
 
-interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
+interface GridPropsType extends React.HTMLAttributes<HTMLDivElement> {
   /** Number of columns, from 1 to 12. For a different number on each screen size, use an object such as `{ base: 1, md: 3 }`. */
-  noOfCol?: number | ResponsiveValue;
+  noOfCol?: number | ResponsiveValueType;
   /** Space between the items, as a CSS value. */
   gap?: string;
 }
 
-const gridColsMap: Record<number, string> = {
+const GRID_COLS: Record<number, string> = {
   1: 'grid-cols-1',
   2: 'grid-cols-2',
   3: 'grid-cols-3',
@@ -33,7 +33,7 @@ const gridColsMap: Record<number, string> = {
   12: 'grid-cols-12',
 };
 
-const gridColsSmMap: Record<number, string> = {
+const GRID_COLS_SM: Record<number, string> = {
   1: 'sm:grid-cols-1',
   2: 'sm:grid-cols-2',
   3: 'sm:grid-cols-3',
@@ -48,7 +48,7 @@ const gridColsSmMap: Record<number, string> = {
   12: 'sm:grid-cols-12',
 };
 
-const gridColsMdMap: Record<number, string> = {
+const GRID_COLS_MD: Record<number, string> = {
   1: 'md:grid-cols-1',
   2: 'md:grid-cols-2',
   3: 'md:grid-cols-3',
@@ -63,7 +63,7 @@ const gridColsMdMap: Record<number, string> = {
   12: 'md:grid-cols-12',
 };
 
-const gridColsLgMap: Record<number, string> = {
+const GRID_COLS_LG: Record<number, string> = {
   1: 'lg:grid-cols-1',
   2: 'lg:grid-cols-2',
   3: 'lg:grid-cols-3',
@@ -78,7 +78,7 @@ const gridColsLgMap: Record<number, string> = {
   12: 'lg:grid-cols-12',
 };
 
-const gridColsXlMap: Record<number, string> = {
+const GRID_COLS_XL: Record<number, string> = {
   1: 'xl:grid-cols-1',
   2: 'xl:grid-cols-2',
   3: 'xl:grid-cols-3',
@@ -93,7 +93,7 @@ const gridColsXlMap: Record<number, string> = {
   12: 'xl:grid-cols-12',
 };
 
-const gridCols2xlMap: Record<number, string> = {
+const GRID_COLS_2XL: Record<number, string> = {
   1: '2xl:grid-cols-1',
   2: '2xl:grid-cols-2',
   3: '2xl:grid-cols-3',
@@ -108,7 +108,7 @@ const gridCols2xlMap: Record<number, string> = {
   12: '2xl:grid-cols-12',
 };
 
-const colSpanMap: Record<number, string> = {
+const COL_SPAN: Record<number, string> = {
   1: 'col-span-1',
   2: 'col-span-2',
   3: 'col-span-3',
@@ -123,7 +123,7 @@ const colSpanMap: Record<number, string> = {
   12: 'col-span-12',
 };
 
-const colSpanSmMap: Record<number, string> = {
+const COL_SPAN_SM: Record<number, string> = {
   1: 'sm:col-span-1',
   2: 'sm:col-span-2',
   3: 'sm:col-span-3',
@@ -138,7 +138,7 @@ const colSpanSmMap: Record<number, string> = {
   12: 'sm:col-span-12',
 };
 
-const colSpanMdMap: Record<number, string> = {
+const COL_SPAN_MD: Record<number, string> = {
   1: 'md:col-span-1',
   2: 'md:col-span-2',
   3: 'md:col-span-3',
@@ -153,7 +153,7 @@ const colSpanMdMap: Record<number, string> = {
   12: 'md:col-span-12',
 };
 
-const colSpanLgMap: Record<number, string> = {
+const COL_SPAN_LG: Record<number, string> = {
   1: 'lg:col-span-1',
   2: 'lg:col-span-2',
   3: 'lg:col-span-3',
@@ -168,7 +168,7 @@ const colSpanLgMap: Record<number, string> = {
   12: 'lg:col-span-12',
 };
 
-const colSpanXlMap: Record<number, string> = {
+const COL_SPAN_XL: Record<number, string> = {
   1: 'xl:col-span-1',
   2: 'xl:col-span-2',
   3: 'xl:col-span-3',
@@ -183,7 +183,7 @@ const colSpanXlMap: Record<number, string> = {
   12: 'xl:col-span-12',
 };
 
-const colSpan2xlMap: Record<number, string> = {
+const COL_SPAN_2XL: Record<number, string> = {
   1: '2xl:col-span-1',
   2: '2xl:col-span-2',
   3: '2xl:col-span-3',
@@ -199,7 +199,7 @@ const colSpan2xlMap: Record<number, string> = {
 };
 
 const resolveResponsiveClasses = (
-  value: number | ResponsiveValue | undefined,
+  value: number | ResponsiveValueType | undefined,
   maps: {
     base: Record<number, string>;
     sm: Record<number, string>;
@@ -225,22 +225,22 @@ const resolveResponsiveClasses = (
   );
 };
 
-const gridColsMaps = {
-  base: gridColsMap,
-  sm: gridColsSmMap,
-  md: gridColsMdMap,
-  lg: gridColsLgMap,
-  xl: gridColsXlMap,
-  '2xl': gridCols2xlMap,
+const GRID_COLS_BY_BREAKPOINT = {
+  base: GRID_COLS,
+  sm: GRID_COLS_SM,
+  md: GRID_COLS_MD,
+  lg: GRID_COLS_LG,
+  xl: GRID_COLS_XL,
+  '2xl': GRID_COLS_2XL,
 };
 
-const colSpanMaps = {
-  base: colSpanMap,
-  sm: colSpanSmMap,
-  md: colSpanMdMap,
-  lg: colSpanLgMap,
-  xl: colSpanXlMap,
-  '2xl': colSpan2xlMap,
+const COL_SPAN_BY_BREAKPOINT = {
+  base: COL_SPAN,
+  sm: COL_SPAN_SM,
+  md: COL_SPAN_MD,
+  lg: COL_SPAN_LG,
+  xl: COL_SPAN_XL,
+  '2xl': COL_SPAN_2XL,
 };
 
 /**
@@ -250,13 +250,13 @@ const colSpanMaps = {
  *
  * Its children can be any element. Use a `GridItem` only for an item that takes more than one column.
  */
-const Grid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & GridProps>(
+const Grid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & GridPropsType>(
   ({ className, noOfCol = { base: 1, sm: 2, md: 3 }, gap = '16px', style, ...props }, ref) => {
     return (
       <div
         className={cn(
           'grid items-stretch',
-          resolveResponsiveClasses(noOfCol, gridColsMaps),
+          resolveResponsiveClasses(noOfCol, GRID_COLS_BY_BREAKPOINT),
           className,
         )}
         ref={ref}
@@ -268,7 +268,7 @@ const Grid = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
 );
 Grid.displayName = 'Grid';
 
-interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface GridItemPropsType extends React.HTMLAttributes<HTMLDivElement> {
   /** Number of columns that the item takes, from 1 to 12. For a different number on each screen size, use an object such as `{ base: 1, md: 2 }`. Don't use more than the `Grid` has. */
   noOfColSpan?:
     | number
@@ -284,12 +284,12 @@ interface GridItemProps extends React.HTMLAttributes<HTMLDivElement> {
 /** An item that can take more than one column. */
 const GridItem = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & GridItemProps
+  React.HTMLAttributes<HTMLDivElement> & GridItemPropsType
 >(({ noOfColSpan = { base: 1, sm: 1, md: 1 }, className, ...props }, ref) => {
   return (
     <div
       ref={ref}
-      className={cn(resolveResponsiveClasses(noOfColSpan, colSpanMaps), className)}
+      className={cn(resolveResponsiveClasses(noOfColSpan, COL_SPAN_BY_BREAKPOINT), className)}
       {...props}
     />
   );

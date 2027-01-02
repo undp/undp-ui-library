@@ -19,21 +19,25 @@ afterEach(() => {
 });
 
 describe('reducer', () => {
-  const a = { id: 'a', title: 'A', open: true };
-  const b = { id: 'b', title: 'B', open: true };
-  const state = { toasts: [a, b] };
+  const toastA = { id: 'a', title: 'A', open: true };
+  const toastB = { id: 'b', title: 'B', open: true };
+  const state = { toasts: [toastA, toastB] };
 
   test('adds a toast', () => {
-    expect(reducer({ toasts: [] }, { type: 'ADD_TOAST', toast: a })).toEqual({ toasts: [a] });
+    expect(reducer({ toasts: [] }, { type: 'ADD_TOAST', toast: toastA })).toEqual({
+      toasts: [toastA],
+    });
   });
 
   test('keeps only the newest toast', () => {
-    expect(reducer({ toasts: [a] }, { type: 'ADD_TOAST', toast: b })).toEqual({ toasts: [b] });
+    expect(reducer({ toasts: [toastA] }, { type: 'ADD_TOAST', toast: toastB })).toEqual({
+      toasts: [toastB],
+    });
   });
 
   test('updates only the toast with the same id', () => {
     expect(reducer(state, { type: 'UPDATE_TOAST', toast: { id: 'b', title: 'New' } })).toEqual({
-      toasts: [a, { ...b, title: 'New' }],
+      toasts: [toastA, { ...toastB, title: 'New' }],
     });
   });
 
@@ -46,7 +50,7 @@ describe('reducer', () => {
   });
 
   test.each([
-    ['one toast', 'b', [a]],
+    ['one toast', 'b', [toastA]],
     ['all toasts', undefined, []],
   ])('remove deletes %s', (_name, toastId, toasts) => {
     expect(reducer(state, { type: 'REMOVE_TOAST', toastId })).toEqual({ toasts });

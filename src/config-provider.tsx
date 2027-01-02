@@ -1,15 +1,15 @@
 import { Direction } from 'radix-ui';
 import { type ReactNode, useEffect } from 'react';
 
-type SemanticGroup = {
+type SemanticGroupType = {
   base?: string;
   hover?: string;
   light?: string;
 };
 
-type CustomColor = Record<string, string>;
+type CustomColorType = Record<string, string>;
 
-type SurfaceScale = {
+type SurfaceScaleType = {
   base?: string;
   hover?: string;
   hard?: string;
@@ -25,7 +25,7 @@ type SurfaceScale = {
   '4xl'?: string;
 };
 
-type StrokeScale = {
+type StrokeScaleType = {
   base?: string;
   hover?: string;
   '2xs'?: string;
@@ -39,7 +39,7 @@ type StrokeScale = {
   '4xl'?: string;
 };
 
-type ContentScale = {
+type ContentScaleType = {
   primary?: string;
   secondary?: string;
   tertiary?: string;
@@ -49,13 +49,13 @@ type ContentScale = {
   reverse?: string;
 };
 
-type HeadingSizeScale = {
+type HeadingSizeScaleType = {
   base?: string;
   sm?: string;
   xs?: string;
 };
 
-type BlueScale = {
+type BlueScaleType = {
   100?: string;
   200?: string;
   300?: string;
@@ -65,7 +65,7 @@ type BlueScale = {
   700?: string;
 };
 
-type GrayScale = {
+type GrayScaleType = {
   100?: string;
   200?: string;
   300?: string;
@@ -78,20 +78,20 @@ type GrayScale = {
   700?: string;
 };
 
-type AccentScale = {
+type AccentScaleType = {
   200?: string;
   400?: string;
   600?: string;
 };
 
-type FontSizeScale = {
-  h1?: HeadingSizeScale;
-  h2?: HeadingSizeScale;
-  h3?: HeadingSizeScale;
-  h4?: HeadingSizeScale;
-  h5?: HeadingSizeScale;
-  h6?: HeadingSizeScale;
-  p?: HeadingSizeScale;
+type FontSizeScaleType = {
+  h1?: HeadingSizeScaleType;
+  h2?: HeadingSizeScaleType;
+  h3?: HeadingSizeScaleType;
+  h4?: HeadingSizeScaleType;
+  h5?: HeadingSizeScaleType;
+  h6?: HeadingSizeScaleType;
+  p?: HeadingSizeScaleType;
   '2xl'?: string;
   xl?: string;
   lg?: string;
@@ -101,7 +101,7 @@ type FontSizeScale = {
   '2xs'?: string;
 };
 
-type LineHeightScale = {
+type LineHeightScaleType = {
   h1?: string;
   h2?: string;
   h3?: string;
@@ -117,7 +117,7 @@ type LineHeightScale = {
   xs?: string;
 };
 
-type RoundedScale = {
+type RoundedScaleType = {
   base?: string;
   sm?: string;
   md?: string;
@@ -126,18 +126,18 @@ type RoundedScale = {
   '2xl'?: string;
 };
 
-interface ConfigDataType {
-  blue?: BlueScale;
-  gray?: GrayScale;
-  red?: AccentScale;
-  orange?: AccentScale;
-  yellow?: AccentScale;
-  lime?: AccentScale;
-  green?: AccentScale;
-  teal?: AccentScale;
-  azure?: AccentScale;
-  violet?: AccentScale;
-  pink?: AccentScale;
+interface ConfigType {
+  blue?: BlueScaleType;
+  gray?: GrayScaleType;
+  red?: AccentScaleType;
+  orange?: AccentScaleType;
+  yellow?: AccentScaleType;
+  lime?: AccentScaleType;
+  green?: AccentScaleType;
+  teal?: AccentScaleType;
+  azure?: AccentScaleType;
+  violet?: AccentScaleType;
+  pink?: AccentScaleType;
 
   foreground?: string;
   foregroundSoft?: string;
@@ -157,18 +157,18 @@ interface ConfigDataType {
   categoricalAdult?: string;
   categoricalOlderAdult?: string;
 
-  error?: SemanticGroup;
-  warning?: SemanticGroup;
-  success?: SemanticGroup;
-  info?: SemanticGroup;
-  primary?: SemanticGroup;
-  secondary?: SemanticGroup;
-  tertiary?: SemanticGroup;
-  quaternary?: SemanticGroup;
+  error?: SemanticGroupType;
+  warning?: SemanticGroupType;
+  success?: SemanticGroupType;
+  info?: SemanticGroupType;
+  primary?: SemanticGroupType;
+  secondary?: SemanticGroupType;
+  tertiary?: SemanticGroupType;
+  quaternary?: SemanticGroupType;
 
-  content?: ContentScale;
-  surface?: SurfaceScale;
-  stroke?: StrokeScale;
+  content?: ContentScaleType;
+  surface?: SurfaceScaleType;
+  stroke?: StrokeScaleType;
 
   fonts?: {
     body?: string;
@@ -178,10 +178,10 @@ interface ConfigDataType {
     serif?: string;
   };
 
-  fontSize?: FontSizeScale;
-  lineHeight?: LineHeightScale;
+  fontSize?: FontSizeScaleType;
+  lineHeight?: LineHeightScaleType;
 
-  rounded?: RoundedScale;
+  rounded?: RoundedScaleType;
 
   disabledOpacityValue?: string;
 
@@ -193,27 +193,27 @@ interface ConfigDataType {
 
   lightenColorMixPercent?: string;
 
-  customColors?: CustomColor;
+  customColors?: CustomColorType;
 }
 
-interface ConfigProviderProps {
+interface ConfigProviderPropsType {
   children: ReactNode;
   /** Your own colours, fonts and sizes. See the page "Theme configuration". It changes the whole page, not only what is inside. */
-  config?: ConfigDataType;
+  config?: ConfigType;
   /** Turns the page around for a right-to-left language, such as Arabic. */
-  rtl?: boolean;
+  isRtl?: boolean;
 }
 
-type ThemeVariableTypes = Map<string, string>;
+type ThemeVariablesType = Map<string, string>;
 
-const setVar = (themeVariables: ThemeVariableTypes, name: string, value?: string) => {
+const setVar = (themeVariables: ThemeVariablesType, name: string, value?: string) => {
   if (value !== undefined) themeVariables.set(name, value);
 };
 
 const setSemanticGroup = (
-  themeVariables: ThemeVariableTypes,
+  themeVariables: ThemeVariablesType,
   name: string,
-  group?: SemanticGroup,
+  group?: SemanticGroupType,
 ) => {
   if (!group) return;
   setVar(themeVariables, `--${name}`, group.base);
@@ -221,7 +221,11 @@ const setSemanticGroup = (
   setVar(themeVariables, `--${name}-light`, group.light);
 };
 
-const setAccentGroup = (themeVariables: ThemeVariableTypes, name: string, group?: AccentScale) => {
+const setAccentGroup = (
+  themeVariables: ThemeVariablesType,
+  name: string,
+  group?: AccentScaleType,
+) => {
   if (!group) return;
   setVar(themeVariables, `--${name}-200`, group['200']);
   setVar(themeVariables, `--${name}-400`, group['400']);
@@ -229,10 +233,10 @@ const setAccentGroup = (themeVariables: ThemeVariableTypes, name: string, group?
 };
 
 /** Changes the look of all the components, or turns the page around for a right-to-left language. Put it once around your app. */
-export const ConfigProvider = ({ children, config, rtl }: ConfigProviderProps) => {
+export const ConfigProvider = ({ children, config, isRtl }: ConfigProviderPropsType) => {
   useEffect(() => {
     if (config) {
-      const themeVariables: ThemeVariableTypes = new Map();
+      const themeVariables: ThemeVariablesType = new Map();
 
       if (config.customColors) {
         Object.entries(config.customColors).forEach(([key, value]) => {
@@ -394,18 +398,18 @@ export const ConfigProvider = ({ children, config, rtl }: ConfigProviderProps) =
   }, [config]);
 
   useEffect(() => {
-    if (!rtl) return;
+    if (!isRtl) return;
     const root = document.documentElement;
     const previousDir = root.dir;
     root.dir = 'rtl';
     return () => {
       root.dir = previousDir;
     };
-  }, [rtl]);
+  }, [isRtl]);
 
   return (
-    <Direction.Provider dir={rtl ? 'rtl' : 'ltr'}>
-      <div dir={rtl ? 'rtl' : undefined}>{children}</div>
+    <Direction.Provider dir={isRtl ? 'rtl' : 'ltr'}>
+      <div dir={isRtl ? 'rtl' : undefined}>{children}</div>
     </Direction.Provider>
   );
 };

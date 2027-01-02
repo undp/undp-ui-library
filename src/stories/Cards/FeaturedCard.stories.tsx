@@ -18,7 +18,7 @@ const meta: Meta<typeof FeaturedCard> = {
     FeaturedCardFooter,
   },
   tags: ['autodocs'],
-  args: { size: 'base', hoverColor: false },
+  args: { size: 'base', hasHoverColor: false },
   render: (args) => (
     <FeaturedCard {...args}>
       <FeaturedCardTag>Report</FeaturedCardTag>
@@ -58,7 +58,7 @@ export const BackgroundColor: Story = {
   ),
 };
 
-/** Use `bgImage` when the whole card is a link. Keep `hoverColor` on, so that the image gets its colours when people hover over it. */
+/** Use `bgImage` when the whole card is a link. Keep `hasHoverColor` on, so that the image gets its colours when people hover over it. */
 export const ImageAsLink: Story = {
   render: () => (
     <a href='https://www.undp.org/' className='block w-1/2'>

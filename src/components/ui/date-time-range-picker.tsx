@@ -92,7 +92,7 @@ export function DateTimeRangePicker({
         ]}
         disabledHours={
           startDateValue && endDateValue && isSameDay(startDateValue, endDateValue)
-            ? Array.from({ length: 24 }, (_, i) => i).filter(
+            ? Array.from({ length: 24 }, (_, hour) => hour).filter(
                 (hour) => hour > endDateValue.getHours(),
               )
             : []
@@ -102,7 +102,7 @@ export function DateTimeRangePicker({
           endDateValue &&
           isSameDay(startDateValue, endDateValue) &&
           startDateValue.getHours() === endDateValue.getHours()
-            ? Array.from({ length: 60 }, (_, i) => i).filter(
+            ? Array.from({ length: 60 }, (_, minute) => minute).filter(
                 (minute) => minute > endDateValue.getMinutes(),
               )
             : []
@@ -134,7 +134,7 @@ export function DateTimeRangePicker({
         ]}
         disabledHours={
           startDateValue && endDateValue && isSameDay(startDateValue, endDateValue)
-            ? Array.from({ length: 24 }, (_, i) => i).filter(
+            ? Array.from({ length: 24 }, (_, hour) => hour).filter(
                 (hour) => hour < startDateValue.getHours(),
               )
             : []
@@ -144,7 +144,7 @@ export function DateTimeRangePicker({
           endDateValue &&
           isSameDay(startDateValue, endDateValue) &&
           startDateValue?.getHours() === endDateValue?.getHours()
-            ? Array.from({ length: 60 }, (_, i) => i).filter(
+            ? Array.from({ length: 60 }, (_, minute) => minute).filter(
                 (minute) => minute < startDateValue.getMinutes(),
               )
             : []

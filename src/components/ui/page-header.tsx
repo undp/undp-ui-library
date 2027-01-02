@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const pageHeaderVariants = cva('@container w-full', {
@@ -30,14 +30,14 @@ const pageHeaderVariants = cva('@container w-full', {
       | 'transparent'
       | 'background-soft'
       | 'foreground-soft'
-      | ColorName<'brand' | 'surface' | 'surfaceShades'>,
+      | ColorNameType<'brand' | 'surface' | 'surfaceShades'>,
       string
     >,
   },
   defaultVariants: { backgroundColor: 'transparent' },
 });
 
-const minHeightClasses =
+const MIN_HEIGHT_CLASSES =
   '[--page-header-min-height:auto] @2xl:[--page-header-min-height:--spacing(160.5)] @5xl:[--page-header-min-height:--spacing(186.5)] min-h-(--page-header-min-height)';
 
 /**
@@ -58,7 +58,7 @@ const PageHeader = React.forwardRef<
      */
     backgroundColor?: VariantProps<typeof pageHeaderVariants>['backgroundColor'];
     /** Makes the header tall on large screens, also with little text. Use `false` for a header that is as high as its content. */
-    minHeight?: boolean;
+    hasMinHeight?: boolean;
     /** What is behind the text: `dark` gives light text, and `light` gives dark text. */
     contentMode?: 'light' | 'dark';
     /**
@@ -74,7 +74,7 @@ const PageHeader = React.forwardRef<
       style,
       backgroundImage,
       variant,
-      minHeight = true,
+      hasMinHeight = true,
       contentMode = 'dark',
       backgroundColor,
       children,
@@ -90,7 +90,7 @@ const PageHeader = React.forwardRef<
             className={cn(
               'relative isolate flex w-full @2xl:flex-row flex-col @2xl:items-stretch',
               contentMode === 'dark' ? 'text-content-reverse' : 'text-content-primary',
-              minHeight && minHeightClasses,
+              hasMinHeight && MIN_HEIGHT_CLASSES,
               className,
             )}
             style={style}
@@ -121,7 +121,7 @@ const PageHeader = React.forwardRef<
           ref={ref}
           className={cn(
             `flex w-full flex-col gap-4 bg-center bg-cover py-20 @2xl:pl-[8.3333%] pl-4 @2xl:rtl:pr-[8.3333%] rtl:pr-4 @2xl:rtl:pl-0 rtl:pl-0`,
-            minHeight && minHeightClasses,
+            hasMinHeight && MIN_HEIGHT_CLASSES,
             contentMode === 'dark' ? 'text-content-reverse' : 'text-content-primary',
             className,
           )}

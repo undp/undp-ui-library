@@ -6,7 +6,7 @@ import { Checkbox } from '../checkbox';
 import { FileUpload } from '../file-upload';
 import { RadioGroup, RadioGroupItem } from '../radio-group';
 
-const cases: [string, (id?: string) => ReactElement][] = [
+const CASES: [string, (id?: string) => ReactElement][] = [
   ['Checkbox', (id) => <Checkbox id={id} label='Field' />],
   [
     'RadioGroupItem',
@@ -19,7 +19,7 @@ const cases: [string, (id?: string) => ReactElement][] = [
   ['FileUpload', (id) => <FileUpload id={id}>Field</FileUpload>],
 ];
 
-test.each(cases)('%s: keeps its generated id between renders', (_name, element) => {
+test.each(CASES)('%s: keeps its generated id between renders', (_name, element) => {
   const { rerender } = render(element());
   const { id } = screen.getByLabelText('Field');
   expect(id).not.toBe('');
@@ -27,12 +27,12 @@ test.each(cases)('%s: keeps its generated id between renders', (_name, element) 
   expect(screen.getByLabelText('Field').id).toBe(id);
 });
 
-test.each(cases)('%s: a passed id wins', (_name, element) => {
+test.each(CASES)('%s: a passed id wins', (_name, element) => {
   render(element('my-id'));
   expect(screen.getByLabelText('Field').id).toBe('my-id');
 });
 
-test.each(cases)('%s: the server and the browser use the same id', (_name, element) => {
+test.each(CASES)('%s: the server and the browser use the same id', (_name, element) => {
   const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
   const onRecoverableError = vi.fn();
   const container = document.body.appendChild(document.createElement('div'));

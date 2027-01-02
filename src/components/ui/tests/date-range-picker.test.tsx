@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { DateRangePicker } from '../date-range-picker';
 
-type Range = { from: Date | undefined; to: Date | undefined };
+type RangeType = { from: Date | undefined; to: Date | undefined };
 
 const MAX_RENDERS = 30;
 const march = (day: number) => new Date(2026, 2, day);
@@ -15,14 +15,14 @@ const clickDay = async (date: Date) => {
   await userEvent.click(day);
 };
 
-function setup(defaultValue?: Range) {
+function setup(defaultValue?: RangeType) {
   const onChange = vi.fn();
-  let renders = 0;
+  let noOfRenders = 0;
   function Parent() {
-    const [, setRange] = useState<Range>();
-    renders += 1;
+    const [, setRange] = useState<RangeType>();
+    noOfRenders += 1;
     // Turns an endless render loop into a failure instead of a hanging test.
-    if (renders > MAX_RENDERS) throw new Error('Render loop');
+    if (noOfRenders > MAX_RENDERS) throw new Error('Render loop');
     return (
       <DateRangePicker
         defaultValue={defaultValue}
@@ -34,7 +34,7 @@ function setup(defaultValue?: Range) {
     );
   }
   render(<Parent />);
-  return { onChange, getRenders: () => renders };
+  return { onChange, getRenders: () => noOfRenders };
 }
 
 beforeEach(() => {
@@ -109,7 +109,7 @@ test('a controlled value that the parent does not update stays on screen', async
 test('a parent that updates value gets one call per click', async () => {
   const onChange = vi.fn();
   function Parent() {
-    const [range, setRange] = useState<Range>({ from: march(3), to: march(5) });
+    const [range, setRange] = useState<RangeType>({ from: march(3), to: march(5) });
     return (
       <DateRangePicker
         value={range}
@@ -135,7 +135,7 @@ test('a parent that updates value gets one call per click', async () => {
 test('a parent that only stores complete ranges still gets the right start date', async () => {
   const onChange = vi.fn();
   function Parent() {
-    const [range, setRange] = useState<Range>({ from: march(3), to: march(5) });
+    const [range, setRange] = useState<RangeType>({ from: march(3), to: march(5) });
     return (
       <DateRangePicker
         value={range}

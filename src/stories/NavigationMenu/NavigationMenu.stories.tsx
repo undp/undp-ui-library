@@ -65,14 +65,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Use `viewport={false}` to open each panel under its own item, such as for short lists. */
+/** Use `hasViewport={false}` to open each panel under its own item, such as for short lists. */
 export const SeparatePanels: Story = {
-  args: { viewport: false },
+  args: { hasViewport: false },
 };
 
-/** Add a `NavigationMenuIndicator` after the items to show which item is open. It needs `viewport={false}`: the shared panel covers it. */
+/** Add a `NavigationMenuIndicator` after the items to show which item is open. It needs `hasViewport={false}`: the shared panel covers it. */
 export const WithIndicator: Story = {
-  args: { viewport: false },
+  args: { hasViewport: false },
   render: (args) => (
     <div className='pb-48'>
       <NavigationMenu {...args}>

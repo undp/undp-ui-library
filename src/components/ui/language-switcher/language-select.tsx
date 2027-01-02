@@ -35,9 +35,9 @@ LanguageSelectTrigger.displayName = 'LanguageSelectTrigger';
 const LanguageSelectContent = React.forwardRef<
   React.ComponentRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> & {
-    inPortal?: boolean;
+    isInPortal?: boolean;
   }
->(({ className, children, position = 'popper', inPortal = true, ...props }, ref) => {
+>(({ className, children, position = 'popper', isInPortal = true, ...props }, ref) => {
   const content = (
     <SelectPrimitive.Content
       ref={ref}
@@ -61,7 +61,7 @@ const LanguageSelectContent = React.forwardRef<
     </SelectPrimitive.Content>
   );
 
-  if (inPortal) {
+  if (isInPortal) {
     return <SelectPrimitive.Portal>{content}</SelectPrimitive.Portal>;
   }
   return content;

@@ -9,13 +9,13 @@ beforeAll(() => {
   Element.prototype.scrollIntoView = () => {};
 });
 
-const options = [
+const OPTIONS = [
   { id: 'en', label: 'English' },
   { id: 'fr', label: 'Français' },
 ];
 
 const Example = (props: Partial<ComponentProps<typeof LanguageSwitcher>>) => (
-  <LanguageSwitcher options={options} defaultValue='en' {...props} />
+  <LanguageSwitcher options={OPTIONS} defaultValue='en' {...props} />
 );
 
 test.each([
@@ -53,8 +53,8 @@ test.each([
   [undefined, false],
   [true, false],
   [false, true],
-])('with inPortal={%s}, the list is inside the container: %s', async (inPortal, inside) => {
-  const { container } = render(<Example inPortal={inPortal} />);
+])('with isInPortal={%s}, the list is inside the container: %s', async (isInPortal, inside) => {
+  const { container } = render(<Example isInPortal={isInPortal} />);
   await userEvent.click(screen.getByRole('combobox'));
   expect(container.contains(screen.getByRole('listbox'))).toBe(inside);
 });

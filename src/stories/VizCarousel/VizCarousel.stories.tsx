@@ -60,5 +60,5 @@ export const WideChart: Story = {
 
 /** Use `autoScroll` only for slides that people read fast, such as on a screen at an event. */
 export const AutoScroll: Story = {
-  args: { autoScroll: 8000, slideNo: false },
+  args: { autoScroll: 8000, showSlideNo: false },
 };

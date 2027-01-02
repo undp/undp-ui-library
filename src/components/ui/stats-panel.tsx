@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { H4, Metric, P } from '@/components/ui/typography';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 /**
@@ -25,7 +25,7 @@ const StatsPanel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 );
 StatsPanel.displayName = 'StatsPanel';
 
-const hoverBGVariant = cva(
+const hoverBGVariants = cva(
   'w-full h-full absolute inset-0 top-0 left-0 transition-all opacity-0 duration-400 ease-[cubic-bezier(0.64,0.05,0.35,1.05)] group-hover:opacity-100',
   {
     variants: {
@@ -126,7 +126,7 @@ const hoverBGVariant = cva(
       } satisfies Record<
         | 'default'
         | Exclude<
-            ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+            ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
             'surface'
           >,
         string
@@ -138,7 +138,7 @@ const hoverBGVariant = cva(
   },
 );
 
-interface StatsPanelCardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface StatsPanelCardPropsType extends React.HTMLAttributes<HTMLDivElement> {
   /** Address of an image that shows behind the text on hover, under the `hoverColor`. */
   hoverImage?: string;
 }
@@ -146,7 +146,7 @@ interface StatsPanelCardProps extends React.HTMLAttributes<HTMLDivElement> {
 /** One number with its text. It takes a quarter of a wide panel. */
 const StatsPanelCard = React.forwardRef<
   HTMLDivElement,
-  VariantProps<typeof hoverBGVariant> & StatsPanelCardProps
+  VariantProps<typeof hoverBGVariants> & StatsPanelCardPropsType
 >(({ className, hoverColor = 'default', hoverImage, children, ...props }, ref) => (
   <div
     ref={ref}
@@ -163,14 +163,14 @@ const StatsPanelCard = React.forwardRef<
         className='absolute top-0 left-0 h-full w-full object-cover opacity-0 transition-all duration-300 group-hover:opacity-100'
       />
     )}
-    <div className={hoverBGVariant({ hoverColor })} />
+    <div className={hoverBGVariants({ hoverColor })} />
     <div className='relative z-5 flex flex-col'>{children}</div>
   </div>
 ));
 
 StatsPanelCard.displayName = 'StatsPanelCard';
 
-/** The number, as an outline that gets a colour on hover. It is an `h2` heading. */
+/** The number, as an outline that gets a colour on hover. It is an `h3` heading. */
 const StatsPanelCardValue = React.forwardRef<
   HTMLHeadingElement,
   React.ComponentPropsWithoutRef<typeof Metric>

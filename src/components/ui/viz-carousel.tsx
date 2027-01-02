@@ -49,7 +49,9 @@ const vizContainerVariants = cva('flex box-border grow shrink-0', {
   defaultVariants: { vizWidth: 'base' },
 });
 
-interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+interface VizCarouselPropsType
+  extends HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof cardVariants> {
   /** The slides, in order. */
   slides: {
     /** The text, such as a title and a short explanation. */
@@ -58,10 +60,10 @@ interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof 
     viz: ReactNode;
   }[];
   /** Shows which slide people are at, such as 1 / 3. */
-  slideNo?: boolean;
+  showSlideNo?: boolean;
   /** Goes to the next slide on its own every 4 seconds, or after the number of milliseconds you give. It stops while the mouse is on it, and people also get a pause button. */
   autoScroll?: boolean | number;
-  /** Use `rtl` on a page in a right-to-left language. You don't need it inside a `ConfigProvider` with `rtl`. */
+  /** Use `rtl` on a page in a right-to-left language. You don't need it inside a `ConfigProvider` with `isRtl`. */
   direction?: 'ltr' | 'rtl';
   /** Classes for the parts: `content` for the text side, `viz` for the chart side, `arrowButton` for the two buttons and `arrows` for their icons, `playPauseButton` for the pause button and `playPauseIcon` for its icon. */
   classNames?: {
@@ -92,7 +94,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof 
  *
  * Give it a `slides` array. Each slide has its own text and chart, and the buttons are under the text. Only the slide that people see can be reached with the keyboard or a screen reader.
  */
-const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
+const VizCarousel = forwardRef<HTMLDivElement, VizCarouselPropsType>(
   (
     {
       className,
@@ -101,7 +103,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
       styles,
       showScroll = true,
       classNames,
-      slideNo = true,
+      showSlideNo = true,
       autoScroll = false,
       direction: directionProp,
       ...props
@@ -133,26 +135,26 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
       {
         align: 'start',
         direction,
-        watchDrag: (_api, evt) => !(evt.target as Element | null)?.closest('button'),
+        watchDrag: (_api, event) => !(event.target as Element | null)?.closest('button'),
       },
       plugins,
     );
     const [selected, setSelected] = useState(0);
-    const [canPrev, setCanPrev] = useState(false);
-    const [canNext, setCanNext] = useState(false);
+    const [hasPrev, setHasPrev] = useState(false);
+    const [hasNext, setHasNext] = useState(false);
     const focusedButton = useRef<string>(undefined);
 
-    const onSelect = useCallback(() => {
+    const handleSelect = useCallback(() => {
       if (!emblaApi) return;
       const focused = document.activeElement;
       focusedButton.current = emblaApi.containerNode().contains(focused)
         ? (focused?.getAttribute('data-button') ?? 'next')
         : undefined;
       setSelected(emblaApi.selectedScrollSnap());
-      setCanPrev(emblaApi.canScrollPrev());
-      setCanNext(emblaApi.canScrollNext());
+      setHasPrev(emblaApi.canScrollPrev());
+      setHasNext(emblaApi.canScrollNext());
     }, [emblaApi]);
-    const onScroll = useCallback(() => {
+    const handleScroll = useCallback(() => {
       if (!emblaApi) return;
 
       setScrollProgress(emblaApi.scrollProgress());
@@ -160,12 +162,15 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
 
     useEffect(() => {
       if (!emblaApi) return;
-      onSelect();
-      emblaApi.on('select', onSelect).on('reInit', onSelect).on('scroll', onScroll);
+      handleSelect();
+      emblaApi.on('select', handleSelect).on('reInit', handleSelect).on('scroll', handleScroll);
       return () => {
-        emblaApi.off('select', onSelect).off('reInit', onSelect).off('scroll', onScroll);
+        emblaApi
+          .off('select', handleSelect)
+          .off('reInit', handleSelect)
+          .off('scroll', handleScroll);
       };
-    }, [emblaApi, onSelect, onScroll]);
+    }, [emblaApi, handleSelect, handleScroll]);
 
     useEffect(() => {
       const slide = emblaApi?.slideNodes()[selected];
@@ -179,7 +184,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
 
     const autoPlay = () => emblaApi?.plugins().autoplay;
 
-    const togglePlay = () => {
+    const handleTogglePlay = () => {
       const autoPlayTemp = autoPlay();
       if (!autoPlayTemp) return;
       if (isPaused) {
@@ -190,7 +195,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
         setIsPaused(true);
       }
     };
-    const count = emblaApi?.scrollSnapList().length ?? slides.length;
+    const noOfSlides = emblaApi?.scrollSnapList().length ?? slides.length;
     return (
       <div ref={ref} className='@container w-full'>
         {/** biome-ignore lint/a11y/noStaticElementInteractions: This is just to pause the scrolling on hover of the whole carousel*/}
@@ -198,38 +203,38 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
           ref={emblaRef}
           className={cn('mr-auto mb-0 ml-auto w-full overflow-hidden', className)}
           {...props}
-          onMouseEnter={(e) => {
-            props.onMouseEnter?.(e);
+          onMouseEnter={(event) => {
+            props.onMouseEnter?.(event);
             if (autoScroll) autoPlay()?.stop();
           }}
-          onMouseLeave={(e) => {
-            props.onMouseLeave?.(e);
+          onMouseLeave={(event) => {
+            props.onMouseLeave?.(event);
             if (autoScroll && !isPaused) autoPlay()?.play();
           }}
         >
           <div className='flex gap-6'>
-            {slides.map((d, i) => (
+            {slides.map((slide, slideIndex) => (
               <div
                 // biome-ignore lint/suspicious/noArrayIndexKey: order doesn't matter here
-                key={`slide_no_${i}`}
-                inert={i !== selected}
+                key={`slide_no_${slideIndex}`}
+                inert={slideIndex !== selected}
                 className={`box-border flex min-w-0 shrink-0 grow-0 basis-full flex-wrap ${vizWidth === 'full' ? 'flex-col items-start' : 'flex-row items-stretch'}`}
               >
                 <div
                   style={styles?.content}
                   className={cn(cardVariants({ vizWidth }), classNames?.content)}
                 >
-                  <div className='min-w-60 grow sm:grow-0'>{d.content}</div>
-                  <div className={`flex ${slideNo ? 'gap-2' : 'gap-3'} shrink-0 items-center`}>
+                  <div className='min-w-60 grow sm:grow-0'>{slide.content}</div>
+                  <div className={`flex ${showSlideNo ? 'gap-2' : 'gap-3'} shrink-0 items-center`}>
                     <button
                       style={styles?.arrowButton}
                       type='button'
                       data-button='prev'
-                      disabled={!canPrev}
+                      disabled={!hasPrev}
                       aria-label='Previous slide'
                       className={cn(
                         'flex @3xl:h-12 h-9 @3xl:w-12 w-9 items-center justify-center rounded-full border-0 bg-foreground pr-1 rtl:rotate-180',
-                        canPrev
+                        hasPrev
                           ? 'cursor-pointer hover:bg-foreground-soft'
                           : 'cursor-not-allowed bg-gray-400',
                         classNames?.arrowButton,
@@ -241,7 +246,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                         className={cn('h-6 w-6 text-content-reverse', classNames?.arrows)}
                       />
                     </button>
-                    {slideNo ? (
+                    {showSlideNo ? (
                       <P marginBottom='none' className='shrink-0 px-2!'>
                         {selected + 1} / {slides.length}
                       </P>
@@ -250,11 +255,11 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                       style={styles?.arrowButton}
                       type='button'
                       data-button='next'
-                      disabled={!canNext}
+                      disabled={!hasNext}
                       aria-label='Next slide'
                       className={cn(
                         'flex @3xl:h-12 h-9 @3xl:w-12 w-9 items-center justify-center rounded-full border-0 bg-foreground pl-1 rtl:rotate-180',
-                        canNext
+                        hasNext
                           ? 'cursor-pointer hover:bg-foreground-soft'
                           : 'cursor-not-allowed bg-gray-400',
                         classNames?.arrowButton,
@@ -276,7 +281,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                           'flex @3xl:h-12 h-9 @3xl:w-12 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-stroke-2xl bg-transparent hover:bg-surface-hover',
                           classNames?.playPauseButton,
                         )}
-                        onClick={togglePlay}
+                        onClick={handleTogglePlay}
                       >
                         {isPaused ? (
                           <PlayIcon
@@ -305,7 +310,7 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
                   style={styles?.viz}
                   className={cn(vizContainerVariants({ vizWidth }), classNames?.viz)}
                 >
-                  {d.viz}
+                  {slide.viz}
                 </div>
               </div>
             ))}
@@ -317,8 +322,8 @@ const VizCarousel = forwardRef<HTMLDivElement, CardProps>(
             <div
               className='absolute top-0 h-full bg-foreground'
               style={{
-                width: `${100 / count}%`,
-                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / count)}%`,
+                width: `${100 / noOfSlides}%`,
+                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / noOfSlides)}%`,
               }}
             />
           </div>

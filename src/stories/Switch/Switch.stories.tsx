@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { fn } from 'storybook/test';
 import { Label, P, Switch } from '@/index';
-import { colorGroups } from '@/lib/colors';
+import { COLOR_GROUPS } from '@/lib/colors';
 
-const { brand, status, accent, sdg, categorical } = colorGroups;
+const { brand, status, accent, sdg, categorical } = COLOR_GROUPS;
 const COLORS = ['foreground', ...brand, ...status, ...accent, ...sdg, ...categorical];
 
 const meta = {

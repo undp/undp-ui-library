@@ -113,14 +113,14 @@ test('social media links go to UNDP unless there is a link, and open safely', ()
   expect(icon.getAttribute('src')?.endsWith('/linkedin.svg')).toBe(true);
 });
 
-const parts: [string, ElementType][] = [
+const PARTS: [string, ElementType][] = [
   ['FooterContent', FooterContent],
   ['FooterLogoUnit', FooterLogoUnit],
   ['FooterMainNavUnit', FooterMainNavUnit],
   ['FooterCopyrightUnit', FooterCopyrightUnit],
 ];
 
-test.each(parts)('%s: className and other props go to its wrapper', (_name, Part) => {
+test.each(PARTS)('%s: className and other props go to its wrapper', (_name, Part) => {
   const { container } = render(
     <Part className='my-part' data-test='yes'>
       Text

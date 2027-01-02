@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 import { Calendar } from './calendar-card';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
-type SingleCalendarProps = Omit<PropsSingle, 'mode' | 'onSelect'>;
+type SingleCalendarPropsType = Omit<PropsSingle, 'mode' | 'onSelect'>;
 
-const datePickerVariants = cva(
+const dateRangePickerVariants = cva(
   'w-full flex items-center gap-2 h-auto bg-background rounded-base text-content-primary text-base transition-colors focus-visible:outline-hidden focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-disabled placeholder:text-content-placeholder',
   {
     variants: {
@@ -72,8 +72,8 @@ export function DateRangePicker({
   numberOfMonths = 2,
   disabledDates,
   ...props
-}: SingleCalendarProps &
-  VariantProps<typeof datePickerVariants> & {
+}: SingleCalendarPropsType &
+  VariantProps<typeof dateRangePickerVariants> & {
     /** How many months the calendar shows next to each other. Use 1 where there is little space. */
     numberOfMonths?: number;
     /** Use it in the `htmlFor` of a `Label`. */
@@ -115,27 +115,27 @@ export function DateRangePicker({
   });
   const range = value ?? internalRange;
 
-  const [selectingStart, setSelectingStart] = useState(true);
-  const [open, setOpen] = useState(false);
-  const handleOpenChange = (nextOpen: boolean) => {
-    setOpen(nextOpen);
-    if (nextOpen) {
+  const [isSelectingStart, setIsSelectingStart] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const handleOpenChange = (isNextOpen: boolean) => {
+    setIsOpen(isNextOpen);
+    if (isNextOpen) {
       setInternalRange(range);
-      setSelectingStart(!range.from || Boolean(range.to));
+      setIsSelectingStart(!range.from || Boolean(range.to));
     }
   };
   const handleSelect = (date: Date | undefined) => {
     if (!date) return;
 
     let nextRange: typeof range;
-    if (selectingStart) {
+    if (isSelectingStart) {
       nextRange = { from: date, to: undefined };
-      setSelectingStart(false);
+      setIsSelectingStart(false);
     } else {
       const start = internalRange.from;
       nextRange = start && date < start ? { from: date, to: start } : { from: start, to: date };
-      setSelectingStart(true);
-      setOpen(false);
+      setIsSelectingStart(true);
+      setIsOpen(false);
     }
     setInternalRange(nextRange);
     onValueChange?.(nextRange);
@@ -144,7 +144,7 @@ export function DateRangePicker({
   const triggerId = id ?? generatedId;
   const valueId = `${triggerId}-value`;
   return (
-    <Popover open={open} onOpenChange={handleOpenChange}>
+    <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger
         id={triggerId}
         aria-label={ariaLabel}
@@ -152,7 +152,7 @@ export function DateRangePicker({
         aria-describedby={id && !ariaLabel ? valueId : undefined}
         disabled={disabled}
         className={cn(
-          datePickerVariants({ size, borderWeight, rounded }),
+          dateRangePickerVariants({ size, borderWeight, rounded }),
           classNames?.popoverTrigger,
         )}
       >
@@ -171,7 +171,7 @@ export function DateRangePicker({
               </p>
             ) : (
               <div className='grow text-left text-content-placeholder'>
-                {selectingStart ? 'Start date' : 'End date'}
+                {isSelectingStart ? 'Start date' : 'End date'}
               </div>
             )}
           </div>
@@ -192,7 +192,7 @@ export function DateRangePicker({
           defaultMonth={range.from}
           mode='single'
           numberOfMonths={numberOfMonths}
-          selected={selectingStart ? range.from : range.to}
+          selected={isSelectingStart ? range.from : range.to}
           modifiers={{
             range_start: range.from ? [range.from] : [],
             range_middle:

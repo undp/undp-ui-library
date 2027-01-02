@@ -7,7 +7,7 @@ import { Textarea } from '../textarea';
 test('typing calls onChange with the text, unless it is disabled', async () => {
   const onChange = vi.fn();
   const { rerender } = render(
-    <Textarea aria-label='Notes' onChange={(e) => onChange(e.target.value)} />,
+    <Textarea aria-label='Notes' onChange={(event) => onChange(event.target.value)} />,
   );
   await userEvent.type(screen.getByRole('textbox', { name: 'Notes' }), 'Hi');
   expect(onChange.mock.calls).toEqual([['H'], ['Hi']]);

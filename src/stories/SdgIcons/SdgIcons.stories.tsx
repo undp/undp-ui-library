@@ -11,7 +11,7 @@ const meta: Meta<typeof SDGIcons> = {
   title: 'Icons/SDGs',
   component: SDGIcons,
   tags: ['autodocs'],
-  args: { sdg: 1, size: 100, background: true },
+  args: { sdg: 1, size: 100, hasBackground: true },
 };
 
 export default meta;
@@ -20,9 +20,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** Use `background={false}` for a small or quiet icon, such as one next to a text. */
+/** Use `hasBackground={false}` for a small or quiet icon, such as one next to a text. */
 export const WithoutBackground: Story = {
-  args: { sdg: 13, background: false },
+  args: { sdg: 13, hasBackground: false },
 };
 
 /** Write the name of each goal under its icon, because the icon only gives screen readers the number. */

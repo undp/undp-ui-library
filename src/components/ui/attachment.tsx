@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
-import { Button, type ButtonProps } from '@/components/ui/button';
+import { Button, type ButtonPropsType } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const attachmentVariants = cva(
@@ -158,8 +158,8 @@ function AttachmentActions({ className, ...props }: React.ComponentProps<'div'>)
 }
 
 /** A small button with an icon, such as remove. It takes the props of `Button`, and needs an `aria-label`. */
-function AttachmentAction({ variant, size = 'xs', ...props }: ButtonProps) {
-  const buttonProps = { ...props, variant: variant ?? 'icon' } as ButtonProps;
+function AttachmentAction({ variant, size = 'xs', ...props }: ButtonPropsType) {
+  const buttonProps = { ...props, variant: variant ?? 'icon' } as ButtonPropsType;
   return <Button data-slot='attachment-action' size={size} padding='none' {...buttonProps} />;
 }
 
@@ -171,7 +171,7 @@ function AttachmentTrigger({
   ...props
 }: React.ComponentProps<'button'> & {
   /**
-   * Uses the element inside it instead of a button, such as a link to the file.
+   * Uses the one element inside it instead of a button. Use it with a link that opens or downloads the file. The link has no text, so it needs an `aria-label`.
    * @default false
    */
   asChild?: boolean;

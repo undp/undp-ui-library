@@ -8,6 +8,7 @@ const meta = {
   title: 'Components/Button',
   component: Button,
   tags: ['autodocs'],
+  argTypes: { asChild: { control: false } },
   args: { children: 'Read the report', onClick: fn() },
 } satisfies Meta<typeof Button>;
 

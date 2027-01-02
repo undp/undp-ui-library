@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/index';
-import { colorGroups } from '@/lib/colors';
+import { COLOR_GROUPS } from '@/lib/colors';
 
-const COLORS = Object.values(colorGroups)
+const COLORS = Object.values(COLOR_GROUPS)
   .flat()
   .filter((color) => color !== 'background');
 

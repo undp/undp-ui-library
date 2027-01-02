@@ -32,12 +32,12 @@ test('does not call onValueChange on mount', () => {
 
 test('calls onValueChange once per date, hour and minute click, without looping', async () => {
   const onChange = vi.fn();
-  let renders = 0;
+  let noOfRenders = 0;
   function Parent() {
     const [, setValue] = useState<{ date?: Date }>();
-    renders += 1;
+    noOfRenders += 1;
     // Turns an endless render loop into a failure instead of a hanging test.
-    if (renders > MAX_RENDERS) throw new Error('Render loop');
+    if (noOfRenders > MAX_RENDERS) throw new Error('Render loop');
     return (
       <DateTimePicker
         onValueChange={(date) => {
@@ -48,7 +48,7 @@ test('calls onValueChange once per date, hour and minute click, without looping'
     );
   }
   render(<Parent />);
-  expect(renders).toBe(1);
+  expect(noOfRenders).toBe(1);
 
   await userEvent.click(screen.getByRole('button'));
   await clickDay(new Date(2026, 2, 10));
@@ -57,7 +57,7 @@ test('calls onValueChange once per date, hour and minute click, without looping'
   expect(onChange.mock.calls.slice(1)).toEqual([[new Date(2026, 2, 10, 14, 0)]]);
   await clickTime('MM', '35');
   expect(onChange.mock.calls.slice(2)).toEqual([[new Date(2026, 2, 10, 14, 35)]]);
-  expect(renders).toBe(4);
+  expect(noOfRenders).toBe(4);
   expect(screen.getByText('Mar 10, 2026 14:35')).toBeTruthy();
 });
 

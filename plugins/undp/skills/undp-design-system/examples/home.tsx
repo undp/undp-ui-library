@@ -1,4 +1,10 @@
 import { Link } from '@tanstack/react-router';
+import {
+  Banner,
+  BannerBody,
+  BannerBodyContent,
+  BannerBodySidebar,
+} from '@undp/design-system-react/Banner';
 import { Button } from '@undp/design-system-react/Button';
 import {
   Card,
@@ -51,7 +57,7 @@ const PAGES = [
 export function Home() {
   return (
     <>
-      <PageHeader backgroundColor='secondary'>
+      <PageHeader backgroundImage='/images/home.jpg' className='bg-surface-2xl bg-blend-multiply'>
         <PageHeaderContent>
           <H1 size='sm'>Access to energy</H1>
           <P size='xl'>Data and stories about energy in homes, schools and clinics.</P>
@@ -63,21 +69,27 @@ export function Home() {
         </PageHeaderContent>
       </PageHeader>
 
-      <PageSection backgroundColor='surface'>
-        <H2>Why energy matters</H2>
-        <P marginBottom='none' className='max-w-3xl'>
-          Clinics need electricity to keep vaccines cold, and pupils need light to study in the
-          evening. This site brings the data together for people who plan and pay for energy.
-        </P>
-      </PageSection>
+      <Banner backgroundColor='secondary' className='sm:px-8 lg:px-12 xl:px-24 2xl:px-32'>
+        <BannerBody className='mx-auto max-w-[1920px]'>
+          <BannerBodySidebar>
+            <H2>Why energy matters</H2>
+          </BannerBodySidebar>
+          <BannerBodyContent>
+            <P marginBottom='none' className='max-w-3xl'>
+              Clinics need electricity to keep vaccines cold, and pupils need light to study in the
+              evening. This site brings the data together for people who plan and pay for energy.
+            </P>
+          </BannerBodyContent>
+        </BannerBody>
+      </Banner>
 
       <PageSection>
         <H2>Key numbers</H2>
         <Spacer size='2xl' />
         <Grid noOfCol={{ base: 1, sm: 2, '2xl': 4 }}>
           {KEY_NUMBERS.map(({ value, title, description }) => (
-            <StatCard key={title} hoverColor='none'>
-              <StatCardValue hoverColor='none'>{value}</StatCardValue>
+            <StatCard key={title}>
+              <StatCardValue>{value}</StatCardValue>
               <StatCardTitle>{title}</StatCardTitle>
               <StatCardDescription>{description}</StatCardDescription>
             </StatCard>
@@ -90,8 +102,8 @@ export function Home() {
         <Spacer size='2xl' />
         <Grid noOfCol={{ base: 1, md: 2, lg: 3 }}>
           {PAGES.map(({ to, tag, title, description }) => (
-            <Link key={to} to={to} className='block'>
-              <Card className='h-full'>
+            <Card key={to} asChild>
+              <Link to={to}>
                 <CardHeader>
                   <CardTag>{tag}</CardTag>
                   <CardTitle>
@@ -104,8 +116,8 @@ export function Home() {
                     <span>Read more</span>
                   </Button>
                 </CardFooter>
-              </Card>
-            </Link>
+              </Link>
+            </Card>
           ))}
         </Grid>
       </PageSection>

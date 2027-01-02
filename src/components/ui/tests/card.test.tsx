@@ -41,7 +41,7 @@ test('CardImage puts className on the wrapper and everything else on the img', a
 });
 
 // Checked by tsc: an unused @ts-expect-error is a type error.
-test('parts that do not use border, size or imageWidth do not accept them', () => {
+test('parts that do not use hasBorder, size or imageWidth do not accept them', () => {
   const elements = [
     // @ts-expect-error size is not used by CardHeader
     <CardHeader key='header' size='sm' />,
@@ -50,7 +50,7 @@ test('parts that do not use border, size or imageWidth do not accept them', () =
     // @ts-expect-error imageWidth is not used by PageWideCardHeader
     <PageWideCardHeader key='wide-header' imageWidth='sm' />,
     // @ts-expect-error border is not used by PageWideCardContainer
-    <PageWideCardContainer key='container' border />,
+    <PageWideCardContainer key='container' hasBorder />,
   ];
   expect(elements).toHaveLength(4);
 });
@@ -67,13 +67,13 @@ test.each([
   expect(screen.getByRole('img', { name: 'A cat' })).toBeTruthy();
 });
 
-test('hoverColor={false} removes every hover class, and keeps the colours', () => {
+test('hasHoverColor={false} removes every hover class, and keeps the colours', () => {
   const { rerender } = render(<Card backgroundColor='sdg-1'>Card</Card>);
   const { classList } = screen.getByText('Card');
   expect(classList.contains('hover:bg-sdg-1-hover')).toBe(true);
   expect(classList.contains('group')).toBe(true);
   rerender(
-    <Card backgroundColor='sdg-1' hoverColor={false}>
+    <Card backgroundColor='sdg-1' hasHoverColor={false}>
       Card
     </Card>,
   );
@@ -109,4 +109,21 @@ test('CardTag only loses the space under it if the title comes right after it', 
 test('Card has no variant', () => {
   // @ts-expect-error variant was removed in version 4
   expect(<Card variant='with-image' />).toBeTruthy();
+});
+
+test('asChild gives the look of the card to a link', () => {
+  render(
+    <Card asChild className='from-card'>
+      <a href='/countries' className='from-link'>
+        Countries
+      </a>
+    </Card>,
+  );
+  const link = screen.getByRole('link', { name: 'Countries' });
+  expect(link.getAttribute('href')).toBe('/countries');
+  expect(link.parentElement?.tagName).toBe('DIV');
+  expect(link.parentElement?.className).toBe('');
+  for (const name of ['from-card', 'from-link', 'group', 'hover:bg-surface']) {
+    expect(link.classList.contains(name)).toBe(true);
+  }
 });

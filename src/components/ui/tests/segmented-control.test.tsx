@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 import { SegmentedControl } from '../segmented-control';
 
-const options = [
+const OPTIONS = [
   { label: 'A', value: 'a' },
   { label: 'B', value: 'b' },
 ];
-const classNames = { active: 'is-active' };
+const CLASS_NAMES = { active: 'is-active' };
 const isActive = (name: string) =>
   screen.getByRole('button', { name }).classList.contains('is-active');
 
@@ -18,14 +18,14 @@ test('does not crash without options, also when the value is cleared', () => {
 });
 
 test('selects the first option when the options arrive later', () => {
-  const { rerender } = render(<SegmentedControl options={[]} classNames={classNames} />);
-  rerender(<SegmentedControl options={options} classNames={classNames} />);
+  const { rerender } = render(<SegmentedControl options={[]} classNames={CLASS_NAMES} />);
+  rerender(<SegmentedControl options={OPTIONS} classNames={CLASS_NAMES} />);
   expect(isActive('A')).toBe(true);
   expect(isActive('B')).toBe(false);
 });
 
 test('says which option is selected', async () => {
-  render(<SegmentedControl options={options} />);
+  render(<SegmentedControl options={OPTIONS} />);
   expect(screen.getByRole('button', { name: 'A', pressed: true })).toBeTruthy();
   await userEvent.click(screen.getByRole('button', { name: 'B', pressed: false }));
   expect(screen.getByRole('button', { name: 'A', pressed: false })).toBeTruthy();
@@ -33,13 +33,13 @@ test('says which option is selected', async () => {
 });
 
 test('aria-label names the group', () => {
-  render(<SegmentedControl aria-label='View' options={options} />);
+  render(<SegmentedControl aria-label='View' options={OPTIONS} />);
   expect(screen.getByRole('group', { name: 'View' })).toBeTruthy();
 });
 
 test('a controlled value only changes with the prop', async () => {
   const onValueChange = vi.fn();
-  const props = { options, classNames, onValueChange };
+  const props = { options: OPTIONS, classNames: CLASS_NAMES, onValueChange };
   const { rerender } = render(<SegmentedControl {...props} value='a' />);
   await userEvent.click(screen.getByRole('button', { name: 'B' }));
   expect(onValueChange.mock.calls).toEqual([['b']]);

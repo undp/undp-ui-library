@@ -22,11 +22,13 @@ export const WithText: Story = {
 /** Use `show` to hide the spinner when the loading is done. */
 export const ShowAndHide: Story = {
   render: function Render(args) {
-    const [loading, setLoading] = useState(true);
+    const [isLoading, setIsLoading] = useState(true);
     return (
       <div className='flex flex-col items-center gap-4'>
-        <Button onClick={() => setLoading(!loading)}>{loading ? 'Stop' : 'Load again'}</Button>
-        <Spinner {...args} show={loading}>
+        <Button onClick={() => setIsLoading(!isLoading)}>
+          {isLoading ? 'Stop' : 'Load again'}
+        </Button>
+        <Spinner {...args} show={isLoading}>
           <span className='mt-3'>Loading projects</span>
         </Spinner>
       </div>

@@ -14,7 +14,7 @@ const ARROW_LEFT =
 
 const INTERACTIVE = 'a, button, input, select, textarea, label, [role="button"]';
 
-interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CarouselPropsType extends React.HTMLAttributes<HTMLDivElement> {
   /** The line under the slides that shows how far people are. */
   showScroll?: boolean;
 }
@@ -23,9 +23,9 @@ interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * If people need to see all the cards, use a `Grid`. For slides with a chart, use `VizCarousel`.
  *
- * Put `CarouselItem` parts in it. Give it an `aria-label` that says what is in it. For right-to-left, it needs a `ConfigProvider` with `rtl` around it.
+ * Put `CarouselItem` parts in it. Give it an `aria-label` that says what is in it. For right-to-left, it needs a `ConfigProvider` with `isRtl` around it.
  */
-const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
+const Carousel = React.forwardRef<HTMLDivElement, CarouselPropsType>(
   ({ className, showScroll = true, children, ...props }, ref) => {
     const [scrollProgress, setScrollProgress] = useState(0);
     const direction = Direction.useDirection();
@@ -33,7 +33,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     const [cursor, setCursor] = React.useState(
       'url(https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/arrow-right.svg)',
     );
-    const onScroll = useCallback(() => {
+    const handleScroll = useCallback(() => {
       if (!emblaApi) return;
 
       setScrollProgress(emblaApi.scrollProgress());
@@ -41,18 +41,18 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
 
     useEffect(() => {
       if (!emblaApi) return;
-      onScroll();
-      emblaApi.on('reInit', onScroll).on('scroll', onScroll);
+      handleScroll();
+      emblaApi.on('reInit', handleScroll).on('scroll', handleScroll);
       return () => {
-        emblaApi.off('reInit', onScroll).off('scroll', onScroll);
+        emblaApi.off('reInit', handleScroll).off('scroll', handleScroll);
       };
-    }, [emblaApi, onScroll]);
+    }, [emblaApi, handleScroll]);
 
-    const isRightHalf = (e: React.MouseEvent<HTMLDivElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      return e.clientX > rect.left + rect.width / 2;
+    const isRightHalf = (event: React.MouseEvent<HTMLDivElement>) => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      return event.clientX > rect.left + rect.width / 2;
     };
-    const count = emblaApi?.scrollSnapList().length ?? 1;
+    const noOfSlides = emblaApi?.scrollSnapList().length ?? 1;
     return (
       <>
         <div
@@ -66,24 +66,24 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
             className,
           )}
           {...props}
-          onKeyDown={(e) => {
-            props.onKeyDown?.(e);
-            if (e.target !== e.currentTarget) return;
-            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-            e.preventDefault();
-            if ((e.key === 'ArrowRight') === (direction === 'ltr')) emblaApi?.scrollNext();
+          onKeyDown={(event) => {
+            props.onKeyDown?.(event);
+            if (event.target !== event.currentTarget) return;
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            if ((event.key === 'ArrowRight') === (direction === 'ltr')) emblaApi?.scrollNext();
             else emblaApi?.scrollPrev();
           }}
-          onClick={(e) => {
-            props.onClick?.(e);
+          onClick={(event) => {
+            props.onClick?.(event);
             if (!emblaApi) return;
-            if ((e.target as HTMLElement).closest(INTERACTIVE)) return;
-            if (isRightHalf(e) === (direction === 'ltr')) emblaApi.scrollNext();
+            if ((event.target as HTMLElement).closest(INTERACTIVE)) return;
+            if (isRightHalf(event) === (direction === 'ltr')) emblaApi.scrollNext();
             else emblaApi.scrollPrev();
           }}
-          onMouseMove={(e) => {
-            props.onMouseMove?.(e);
-            setCursor(isRightHalf(e) ? ARROW_RIGHT : ARROW_LEFT);
+          onMouseMove={(event) => {
+            props.onMouseMove?.(event);
+            setCursor(isRightHalf(event) ? ARROW_RIGHT : ARROW_LEFT);
           }}
         >
           <div
@@ -100,8 +100,8 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
             <div
               className='absolute top-0 h-full bg-foreground'
               style={{
-                width: `${100 / count}%`,
-                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / count)}%`,
+                width: `${100 / noOfSlides}%`,
+                insetInlineStart: `${Math.max(0, Math.min(1, scrollProgress)) * (100 - 100 / noOfSlides)}%`,
               }}
             />
           </div>

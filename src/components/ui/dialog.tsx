@@ -29,12 +29,12 @@ DialogOverlay.displayName = 'DialogOverlay';
 const DialogContent = React.forwardRef<
   React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
-    inPortal?: boolean;
+    isInPortal?: boolean;
     classNames?: {
       overlay?: string;
     };
   }
->(({ className, children, inPortal = false, classNames, ...props }, ref) => {
+>(({ className, children, isInPortal = false, classNames, ...props }, ref) => {
   const content = (
     <>
       <DialogOverlay className={classNames?.overlay} />
@@ -50,7 +50,7 @@ const DialogContent = React.forwardRef<
       </DialogPrimitive.Content>
     </>
   );
-  if (inPortal) {
+  if (isInPortal) {
     return <DialogPortal data-slot='drawer-portal'>{content}</DialogPortal>;
   }
   return content;

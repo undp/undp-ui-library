@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { expect, test } from 'vitest';
 import { SDGIcons } from '../sdg-icons';
 
-type Sdg = ComponentProps<typeof SDGIcons>['sdg'];
+type SDGType = ComponentProps<typeof SDGIcons>['sdg'];
 
 const COLORS = [
   '#E5243B',
@@ -28,7 +28,7 @@ const COLORS = [
 test.each(
   COLORS.map((color, index) => [index + 1, color] as const),
 )('goal %s has its own name and official colour, with and without a background', (goal, color) => {
-  const { container, rerender } = render(<SDGIcons sdg={goal as Sdg} background />);
+  const { container, rerender } = render(<SDGIcons sdg={goal as SDGType} hasBackground />);
   const getFills = () =>
     new Set(
       [...container.querySelectorAll('[fill]:not(svg)')].map((element) =>
@@ -37,16 +37,16 @@ test.each(
     );
   expect(screen.getByTitle(`SDG ${goal} icon`)).toBeTruthy();
   expect(getFills()).toEqual(new Set([color, 'WHITE']));
-  rerender(<SDGIcons sdg={`${goal}` as Sdg} background={false} />);
+  rerender(<SDGIcons sdg={`${goal}` as SDGType} hasBackground={false} />);
   expect(screen.getByTitle(`SDG ${goal} icon`)).toBeTruthy();
   expect(getFills()).toEqual(new Set([color]));
 });
 
 test('size sets the width and height', () => {
-  const { container, rerender } = render(<SDGIcons sdg={1} background />);
+  const { container, rerender } = render(<SDGIcons sdg={1} hasBackground />);
   const getSize = () =>
     ['width', 'height'].map((name) => container.querySelector('svg')?.getAttribute(name));
   expect(getSize()).toEqual(['161', '161']);
-  rerender(<SDGIcons sdg={1} background size={40} />);
+  rerender(<SDGIcons sdg={1} hasBackground size={40} />);
   expect(getSize()).toEqual(['40', '40']);
 });

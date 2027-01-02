@@ -37,7 +37,7 @@ function Marker({
 }: React.ComponentProps<'div'> &
   VariantProps<typeof markerVariants> & {
     /**
-     * Uses the element inside it instead of a `div`, such as a link.
+     * Uses the one element inside it instead of a `div`. Use it with a link or a button when the whole note opens something. Don't use it for a note that only gives information.
      * @default false
      */
     asChild?: boolean;

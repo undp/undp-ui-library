@@ -77,11 +77,11 @@ test.each([
   [undefined, false],
   [true, false],
   [false, true],
-])('with inPortal={%s}, it is inside the container: %s', (inPortal, inside) => {
+])('with isInPortal={%s}, it is inside the container: %s', (isInPortal, inside) => {
   const { container } = render(
     <DropdownMenu open>
       <DropdownMenuTrigger>Actions</DropdownMenuTrigger>
-      <DropdownMenuContent inPortal={inPortal} />
+      <DropdownMenuContent isInPortal={isInPortal} />
     </DropdownMenu>,
   );
   expect(container.contains(screen.getByRole('menu'))).toBe(inside);
@@ -91,10 +91,10 @@ test('inset indents items and labels and stays out of the DOM', () => {
   render(
     <DropdownMenu open>
       <DropdownMenuContent>
-        <DropdownMenuLabel inset>Label</DropdownMenuLabel>
-        <DropdownMenuItem inset>Item</DropdownMenuItem>
+        <DropdownMenuLabel isInset>Label</DropdownMenuLabel>
+        <DropdownMenuItem isInset>Item</DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger inset>Submenu</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger isInset>Submenu</DropdownMenuSubTrigger>
         </DropdownMenuSub>
         <DropdownMenuItem>Normal</DropdownMenuItem>
       </DropdownMenuContent>
@@ -102,7 +102,7 @@ test('inset indents items and labels and stays out of the DOM', () => {
   );
   const parts = ['Label', 'Item', 'Submenu', 'Normal'].map((text) => screen.getByText(text));
   expect(parts.map((part) => part.classList.contains('pl-8'))).toEqual([true, true, true, false]);
-  expect(parts.some((part) => part.hasAttribute('inset'))).toBe(false);
+  expect(parts.some((part) => part.hasAttribute('isInset'))).toBe(false);
 });
 
 test('className and ref go to each part', () => {
@@ -123,4 +123,10 @@ test('className and ref go to each part', () => {
   expect(parts).not.toContain(null);
   expect(refs.map((ref) => ref.current)).toEqual(parts);
   expect(screen.getByRole('separator')).toBe(parts[4]);
+});
+
+// Checked by tsc: an unused @ts-expect-error is a type error.
+test('DropdownMenuSubTrigger does not accept asChild, because it adds its own arrow', () => {
+  // @ts-expect-error asChild needs exactly one element inside
+  expect(<DropdownMenuSubTrigger asChild />).toBeTruthy();
 });

@@ -1,6 +1,6 @@
 import type React from 'react';
 
-interface UNDPLogoProps extends Omit<React.ComponentProps<'img'>, 'src' | 'width'> {
+interface UNDPLogoPropsType extends Omit<React.ComponentProps<'img'>, 'src' | 'width'> {
   /** Colour of the logo. Use `white` on a dark background. */
   variant?: 'blue' | 'white';
   /** Width in pixels. The height follows. */
@@ -16,7 +16,7 @@ interface UNDPLogoProps extends Omit<React.ComponentProps<'img'>, 'src' | 'width
  *
  * Its name for screen readers is "UNDP Logo". Use `alt` to change it, for example to say where a link around it goes. The image comes from the internet (jsDelivr).
  */
-const UNDPLogo = ({ variant = 'blue', width = 60, locale = 'en', ...props }: UNDPLogoProps) => {
+const UNDPLogo = ({ variant = 'blue', width = 60, locale = 'en', ...props }: UNDPLogoPropsType) => {
   return (
     <img
       alt='UNDP Logo'

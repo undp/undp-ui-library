@@ -40,17 +40,17 @@ const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 /** The item that opens a menu inside the menu. It has an arrow at the end. */
 const DropdownMenuSubTrigger = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.SubTrigger>,
-  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger> & {
+  Omit<React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubTrigger>, 'asChild'> & {
     /** Adds space before the text, so that it lines up with the items that have an icon. */
-    inset?: boolean;
+    isInset?: boolean;
   }
->(({ className, inset, children, ...props }, ref) => (
+>(({ className, isInset, children, ...props }, ref) => (
   <DropdownMenuPrimitive.SubTrigger
     {...props}
     ref={ref}
     className={cn(
       'flex cursor-default select-none items-center gap-2 rounded-base px-2 py-1.5 text-base outline-hidden backdrop-blur-frosted focus:bg-surface-hover data-[state=open]:bg-surface/90 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
-      inset && 'pl-8',
+      isInset && 'pl-8',
       className,
     )}
   >
@@ -84,9 +84,9 @@ const DropdownMenuContent = React.forwardRef<
      * Adds the menu at the end of the page. With `false`, it stays where you put it in the page.
      * @default true
      */
-    inPortal?: boolean;
+    isInPortal?: boolean;
   }
->(({ className, sideOffset = 4, inPortal = true, ...props }, ref) => {
+>(({ className, sideOffset = 4, isInPortal = true, ...props }, ref) => {
   const content = (
     <>
       <DropdownMenuPrimitive.Content
@@ -101,7 +101,7 @@ const DropdownMenuContent = React.forwardRef<
       />
     </>
   );
-  return inPortal ? (
+  return isInPortal ? (
     <DropdownMenuPrimitive.Portal>{content}</DropdownMenuPrimitive.Portal>
   ) : (
     content
@@ -110,20 +110,20 @@ const DropdownMenuContent = React.forwardRef<
 
 DropdownMenuContent.displayName = 'DropdownMenuContent';
 
-/** One action. Use `onSelect` to run it, and `disabled` when it is not possible now. */
+/** One action. Use `onSelect` to run it, and `disabled` when it is not possible now. If it goes to another page, use `asChild` with a link in it. */
 const DropdownMenuItem = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
     /** Adds space before the text, so that it lines up with the items that have an icon. */
-    inset?: boolean;
+    isInset?: boolean;
   }
->(({ className, inset, ...props }, ref) => (
+>(({ className, isInset, ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     {...props}
     ref={ref}
     className={cn(
       'relative flex cursor-default select-none items-center gap-2 rounded-base px-2 py-1.5 text-base outline-hidden transition-colors focus:bg-surface-hover data-disabled:pointer-events-none data-disabled:opacity-25 [&>svg]:size-4 [&>svg]:shrink-0',
-      inset && 'pl-8',
+      isInset && 'pl-8',
       className,
     )}
   />
@@ -135,13 +135,13 @@ const DropdownMenuLabel = React.forwardRef<
   React.ComponentRef<typeof DropdownMenuPrimitive.Label>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label> & {
     /** Adds space before the text, so that it lines up with the items that have an icon. */
-    inset?: boolean;
+    isInset?: boolean;
   }
->(({ className, inset, ...props }, ref) => (
+>(({ className, isInset, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     {...props}
     ref={ref}
-    className={cn('px-2 py-1.5 font-semibold text-base uppercase', inset && 'pl-8', className)}
+    className={cn('px-2 py-1.5 font-semibold text-base uppercase', isInset && 'pl-8', className)}
   />
 ));
 DropdownMenuLabel.displayName = 'DropdownMenuLabel';

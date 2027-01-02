@@ -21,14 +21,14 @@ const cardVariants = cva('flex flex-col items-stretch w-full', {
   defaultVariants: { imageWidth: 'base' },
 });
 
-interface CardProps
+interface PageWideCardPropsType
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof cardVariants> {
   /**
    * The line at the top of the card.
    * @default true
    */
-  border?: boolean;
+  hasBorder?: boolean;
 }
 
 /**
@@ -38,13 +38,13 @@ interface CardProps
  *
  * Put a `PageWideCardTag` and a `PageWideCardContainer` in it. The `PageWideCardContainer` holds a `PageWideCardContent` and a `PageWideCardImage`, in the order you want to see them. On phones, the image is always above the text.
  */
-const PageWideCard = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ className, border, imageWidth, ...props }, ref) => (
+const PageWideCard = React.forwardRef<HTMLDivElement, PageWideCardPropsType>(
+  ({ className, hasBorder, imageWidth, ...props }, ref) => (
     <div
       ref={ref}
       className={cn(
         cardVariants({ imageWidth }),
-        border === false ? '' : 'border-foreground border-t-2',
+        hasBorder === false ? '' : 'border-foreground border-t-2',
         className,
       )}
       {...props}

@@ -77,11 +77,17 @@ test('className, ref and variants go to the group and the addon', () => {
   const addon = screen.getByRole('group', { name: 'Currency' });
   expect(ref.current).toBe(group);
   expect(
-    ['my-group', 'rounded-lg', 'border-stroke'].every((n) => group.classList.contains(n)),
+    ['my-group', 'rounded-lg', 'border-stroke'].every((className) =>
+      group.classList.contains(className),
+    ),
   ).toBe(true);
-  expect(['my-addon', 'bg-error', 'order-last'].every((n) => addon.classList.contains(n))).toBe(
-    true,
+  expect(
+    ['my-addon', 'bg-error', 'order-last'].every((className) =>
+      addon.classList.contains(className),
+    ),
+  ).toBe(true);
+  expect(['rounded', 'borderweight'].some((attribute) => group.hasAttribute(attribute))).toBe(
+    false,
   );
-  expect(['rounded', 'borderweight'].some((n) => group.hasAttribute(n))).toBe(false);
-  expect(['align', 'variant'].some((n) => addon.hasAttribute(n))).toBe(false);
+  expect(['align', 'variant'].some((attribute) => addon.hasAttribute(attribute))).toBe(false);
 });

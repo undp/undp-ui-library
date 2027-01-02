@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const featuredCardVariants = cva('items-stretch flex flex-col justify-between items-stretch', {
@@ -75,7 +75,7 @@ const featuredCardVariants = cva('items-stretch flex flex-col justify-between it
       | 'background-soft'
       | 'foreground-soft'
       | Exclude<
-          ColorName<
+          ColorNameType<
             'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface' | 'surfaceShades'
           >,
           'surface-2xs' | 'surface-xs' | 'surface-sm' | 'surface-md' | 'surface-lg' | 'surface-4xl'
@@ -119,7 +119,7 @@ const featuredCardImageVariants = cva(
   },
 );
 
-interface FeaturedCardProps
+interface FeaturedCardPropsType
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof featuredCardVariants> {
   /** Address of an image for the background. It is grey under a light layer until people hover over the card. */
@@ -127,7 +127,7 @@ interface FeaturedCardProps
   /**
    * Changes the background when people hover over the card, except with `transparent`. With `bgImage`, the image gets its colours and the text turns light. `false` turns this off. Only use it when the whole card is a link, is inside a button, or reacts to the mouse in another way.
    */
-  hoverColor?: boolean;
+  hasHoverColor?: boolean;
 }
 
 /**
@@ -137,16 +137,16 @@ interface FeaturedCardProps
  *
  * Put a `FeaturedCardTag`, a `FeaturedCardTitle`, a `FeaturedCardDescription` and a `FeaturedCardFooter` in it. All of them are optional.
  */
-const FeaturedCard = React.forwardRef<HTMLDivElement, FeaturedCardProps>(
+const FeaturedCard = React.forwardRef<HTMLDivElement, FeaturedCardPropsType>(
   (
-    { className, bgImage, hoverColor = true, size, backgroundColor, children, style, ...props },
+    { className, bgImage, hasHoverColor = true, size, backgroundColor, children, style, ...props },
     ref,
   ) => {
     const variants = bgImage
       ? featuredCardImageVariants({ size })
       : featuredCardVariants({ size, backgroundColor });
     const classes = cn(
-      hoverColor ? ['group', variants] : variants.replace(/hover:\S+/g, ''),
+      hasHoverColor ? ['group', variants] : variants.replace(/hover:\S+/g, ''),
       className,
     );
     return bgImage ? (

@@ -30,13 +30,13 @@ test('its icon is hidden from screen readers', () => {
   expect(screen.getByText('Icon').getAttribute('aria-hidden')).toBe('true');
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Marker', Marker, 'DIV'],
   ['MarkerIcon', MarkerIcon, 'SPAN'],
   ['MarkerContent', MarkerContent, 'SPAN'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>

@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { useEffect, useEffectEvent, useState } from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const segmentedButtonVariants = cva('inline-flex rounded-base bg-surface', {
@@ -102,7 +102,7 @@ const buttonSelectedVariants = cva('disabled:opacity-disabled disabled:cursor-no
       'older-adult': '',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'surface' | 'background'
       >,
       string
@@ -315,7 +315,7 @@ const buttonUnselectedVariants = cva(
         'older-adult': '',
       } satisfies Record<
         Exclude<
-          ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+          ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
           'surface' | 'background'
         >,
         string
@@ -573,7 +573,7 @@ function SegmentedControl(
     /** Value of the option that is selected now. Use it with `onValueChange` if you keep the state yourself. */
     value?: string;
     /** Runs with the value of the option that people click. */
-    onValueChange?: (d: string) => void;
+    onValueChange?: (value: string) => void;
     /** Classes for the element around the options. */
     className?: string;
     /** Name of the control for screen readers, such as "View". */

@@ -1,21 +1,21 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
-type ContainerSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | 'full';
+type ContainerSizeType = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | 'full';
 
-type ResponsiveValue = {
-  base?: ContainerSize;
-  sm?: ContainerSize;
-  md?: ContainerSize;
-  lg?: ContainerSize;
-  xl?: ContainerSize;
-  '2xl'?: ContainerSize;
+type ResponsiveValueType = {
+  base?: ContainerSizeType;
+  sm?: ContainerSizeType;
+  md?: ContainerSizeType;
+  lg?: ContainerSizeType;
+  xl?: ContainerSizeType;
+  '2xl'?: ContainerSizeType;
 };
 
-const containerWidthMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH: Record<ContainerSizeType, string> = {
   xs: 'w-1/4',
   sm: 'w-1/3',
   base: 'w-1/2',
@@ -24,7 +24,7 @@ const containerWidthMap: Record<ContainerSize, string> = {
   full: 'w-full',
 };
 
-const containerWidthSmMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH_SM: Record<ContainerSizeType, string> = {
   xs: 'sm:w-1/4',
   sm: 'sm:w-1/3',
   base: 'sm:w-1/2',
@@ -33,7 +33,7 @@ const containerWidthSmMap: Record<ContainerSize, string> = {
   full: 'sm:w-full',
 };
 
-const containerWidthMdMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH_MD: Record<ContainerSizeType, string> = {
   xs: 'md:w-1/4',
   sm: 'md:w-1/3',
   base: 'md:w-1/2',
@@ -42,7 +42,7 @@ const containerWidthMdMap: Record<ContainerSize, string> = {
   full: 'md:w-full',
 };
 
-const containerWidthLgMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH_LG: Record<ContainerSizeType, string> = {
   xs: 'lg:w-1/4',
   sm: 'lg:w-1/3',
   base: 'lg:w-1/2',
@@ -51,7 +51,7 @@ const containerWidthLgMap: Record<ContainerSize, string> = {
   full: 'lg:w-full',
 };
 
-const containerWidthXlMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH_XL: Record<ContainerSizeType, string> = {
   xs: 'xl:w-1/4',
   sm: 'xl:w-1/3',
   base: 'xl:w-1/2',
@@ -60,7 +60,7 @@ const containerWidthXlMap: Record<ContainerSize, string> = {
   full: 'xl:w-full',
 };
 
-const containerWidth2xlMap: Record<ContainerSize, string> = {
+const CONTAINER_WIDTH_2XL: Record<ContainerSizeType, string> = {
   xs: '2xl:w-1/4',
   sm: '2xl:w-1/3',
   base: '2xl:w-1/2',
@@ -141,7 +141,10 @@ const containerVariants = cva('box-border', {
       blue: 'bg-accent-blue text-content-reverse',
       violet: 'bg-accent-violet text-content-reverse',
       pink: 'bg-accent-pink text-content-reverse',
-    } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
+    } satisfies Record<
+      'transparent' | 'background-soft' | 'foreground-soft' | ColorNameType,
+      string
+    >,
     /**
      * `flex` puts the content next to each other, and on a new line if there is no space. With `default`, it is under each other.
      * @default default
@@ -190,14 +193,14 @@ const containerVariants = cva('box-border', {
 });
 
 const resolveResponsiveClasses = (
-  value: ContainerSize | ResponsiveValue | undefined,
+  value: ContainerSizeType | ResponsiveValueType | undefined,
   maps: {
-    base: Record<ContainerSize, string>;
-    sm: Record<ContainerSize, string>;
-    md: Record<ContainerSize, string>;
-    lg: Record<ContainerSize, string>;
-    xl: Record<ContainerSize, string>;
-    '2xl': Record<ContainerSize, string>;
+    base: Record<ContainerSizeType, string>;
+    sm: Record<ContainerSizeType, string>;
+    md: Record<ContainerSizeType, string>;
+    lg: Record<ContainerSizeType, string>;
+    xl: Record<ContainerSizeType, string>;
+    '2xl': Record<ContainerSizeType, string>;
   },
 ) => {
   if (value === undefined) return undefined;
@@ -216,13 +219,13 @@ const resolveResponsiveClasses = (
   );
 };
 
-const gridColsMaps = {
-  base: containerWidthMap,
-  sm: containerWidthSmMap,
-  md: containerWidthMdMap,
-  lg: containerWidthLgMap,
-  xl: containerWidthXlMap,
-  '2xl': containerWidth2xlMap,
+const CONTAINER_WIDTHS = {
+  base: CONTAINER_WIDTH,
+  sm: CONTAINER_WIDTH_SM,
+  md: CONTAINER_WIDTH_MD,
+  lg: CONTAINER_WIDTH_LG,
+  xl: CONTAINER_WIDTH_XL,
+  '2xl': CONTAINER_WIDTH_2XL,
 };
 
 /**
@@ -235,7 +238,7 @@ const Container = React.forwardRef<
   React.HTMLAttributes<HTMLDivElement> &
     VariantProps<typeof containerVariants> & {
       /** Width as a part of the space around it. For a different width on each screen size, use an object such as `{ base: 'full', md: 'base' }`. */
-      width?: ContainerSize | ResponsiveValue;
+      width?: ContainerSizeType | ResponsiveValueType;
     }
 >(({ className, backgroundColor, layout, width = 'full', padding, gap, ...props }, ref) => {
   return (
@@ -248,7 +251,7 @@ const Container = React.forwardRef<
           padding,
           gap,
         }),
-        resolveResponsiveClasses(width, gridColsMaps),
+        resolveResponsiveClasses(width, CONTAINER_WIDTHS),
         className,
       )}
       ref={ref}

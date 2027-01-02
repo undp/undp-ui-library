@@ -10,31 +10,25 @@ import {
   PaginationUnit,
 } from './pagination';
 
-const getPageNumbers = (currentPageNo: number, totalPages: number) => {
+const getPageNumbers = (currentPage: number, noOfPages: number) => {
   const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [];
 
-  if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
+  if (noOfPages <= 7) {
+    return Array.from({ length: noOfPages }, (_, index) => index + 1);
   }
 
   pages.push(1);
 
-  if (currentPageNo <= 3) {
+  if (currentPage <= 3) {
     pages.push(2, 3, 4, 'ellipsis-end');
-  } else if (currentPageNo >= totalPages - 2) {
-    pages.push('ellipsis-start', totalPages - 3, totalPages - 2, totalPages - 1);
+  } else if (currentPage >= noOfPages - 2) {
+    pages.push('ellipsis-start', noOfPages - 3, noOfPages - 2, noOfPages - 1);
   } else {
-    pages.push(
-      'ellipsis-start',
-      currentPageNo - 1,
-      currentPageNo,
-      currentPageNo + 1,
-      'ellipsis-end',
-    );
+    pages.push('ellipsis-start', currentPage - 1, currentPage, currentPage + 1, 'ellipsis-end');
   }
 
   // Always show last page
-  pages.push(totalPages);
+  pages.push(noOfPages);
 
   return pages;
 };
@@ -53,7 +47,7 @@ function Pagination(props: {
   /** Current page, if you keep it yourself. Update it in `onValueChange`. */
   page?: number;
   /** Number of items in the whole list, not the number of pages. */
-  total: number;
+  noOfItems: number;
   /** Number of items on one page. */
   pageSize: number;
   /** Called with the new page number, starting at 1. */
@@ -72,17 +66,17 @@ function Pagination(props: {
   const {
     defaultPage = 1,
     page: controlledPage,
-    total,
+    noOfItems,
     pageSize,
     onValueChange,
     className,
     classNames,
   } = props;
-  const totalPages = Math.ceil(total / pageSize);
+  const noOfPages = Math.ceil(noOfItems / pageSize);
   const [internalPage, setInternalPage] = useState(defaultPage);
-  const currentPage = Math.max(1, Math.min(controlledPage ?? internalPage, totalPages));
-  const pageNumbers = getPageNumbers(currentPage, totalPages);
-  const goToPage = (nextPage: number) => {
+  const currentPage = Math.max(1, Math.min(controlledPage ?? internalPage, noOfPages));
+  const pageNumbers = getPageNumbers(currentPage, noOfPages);
+  const handlePageChange = (nextPage: number) => {
     setInternalPage(nextPage);
     onValueChange(nextPage);
   };
@@ -94,7 +88,7 @@ function Pagination(props: {
           <PaginationPrevious
             onClick={() => {
               if (currentPage > 1) {
-                goToPage(currentPage - 1);
+                handlePageChange(currentPage - 1);
               }
             }}
             className={cn(
@@ -113,7 +107,7 @@ function Pagination(props: {
             ) : (
               <PaginationLink
                 aria-current={page === currentPage ? 'page' : undefined}
-                onClick={() => goToPage(page)}
+                onClick={() => handlePageChange(page)}
                 className={cn(
                   'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:bg-surface-hover',
                   classNames?.list,
@@ -132,16 +126,16 @@ function Pagination(props: {
         <PaginationItem>
           <PaginationNext
             onClick={() => {
-              if (currentPage < totalPages) {
-                goToPage(currentPage + 1);
+              if (currentPage < noOfPages) {
+                handlePageChange(currentPage + 1);
               }
             }}
             className={cn(
               'cursor-pointer',
               classNames?.navigation,
-              currentPage >= totalPages && 'pointer-events-none cursor-not-allowed opacity-35',
+              currentPage >= noOfPages && 'pointer-events-none cursor-not-allowed opacity-35',
             )}
-            aria-disabled={currentPage >= totalPages}
+            aria-disabled={currentPage >= noOfPages}
           />
         </PaginationItem>
       </PaginationContent>

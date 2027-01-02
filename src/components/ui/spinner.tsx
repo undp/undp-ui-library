@@ -1,10 +1,10 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import type React from 'react';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
-const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block box-border', {
+const spinnerVariants = cva('animate-spin border-[5px] rounded-full inline-block box-border', {
   variants: {
     /**
      * Colour of the circle.
@@ -61,7 +61,7 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
       'older-adult': 'border-categorical-older-adult !border-b-stroke',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'surface' | 'background'
       >,
       string
@@ -82,9 +82,9 @@ const loaderVariants = cva('animate-spin border-[5px] rounded-full inline-block 
   },
 });
 
-interface SpinnerProps
+interface SpinnerPropsType
   extends Omit<React.ComponentProps<'span'>, 'color'>,
-    VariantProps<typeof loaderVariants> {
+    VariantProps<typeof spinnerVariants> {
   /** Hides the spinner if it is `false`. */
   show?: boolean;
 }
@@ -96,14 +96,21 @@ interface SpinnerProps
  *
  * Put a text in it, such as "Loading projects". Without it, screen readers have nothing to say. `className` goes to the circle.
  */
-export function Spinner({ size, color, show = true, children, className, ...props }: SpinnerProps) {
+export function Spinner({
+  size,
+  color,
+  show = true,
+  children,
+  className,
+  ...props
+}: SpinnerPropsType) {
   return (
     <span
       role='status'
       {...props}
       className={cn('flex-col items-center justify-center', show ? 'flex' : 'hidden')}
     >
-      <span className={cn(loaderVariants({ color, size }), className)} />
+      <span className={cn(spinnerVariants({ color, size }), className)} />
       {children}
     </span>
   );

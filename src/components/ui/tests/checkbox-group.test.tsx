@@ -30,10 +30,10 @@ test('an item adds its classNames to the ones from the group', () => {
       <CheckboxGroupItem value='b' label='B' />
     </CheckboxGroup>,
   );
-  const [a, b] = screen.getAllByRole('checkbox');
-  expect(a.classList.contains('p-2')).toBe(true);
-  expect(a.classList.contains('p-1')).toBe(false);
-  expect(b.classList.contains('p-1')).toBe(true);
+  const [checkboxA, checkboxB] = screen.getAllByRole('checkbox');
+  expect(checkboxA.classList.contains('p-2')).toBe(true);
+  expect(checkboxA.classList.contains('p-1')).toBe(false);
+  expect(checkboxB.classList.contains('p-1')).toBe(true);
   expect(screen.getByText('A').classList.contains('text-sm')).toBe(true);
   expect(screen.getByText('A').classList.contains('italic')).toBe(true);
   expect(container.querySelector('svg')?.classList.contains('opacity-50')).toBe(true);

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { DateTimeRangePicker } from '../date-time-range-picker';
 
-type Dates = { startDate?: Date; endDate?: Date };
+type DatesType = { startDate?: Date; endDate?: Date };
 
 const MAX_RENDERS = 30;
 const march = (day: number, hour = 0, minute = 0) => new Date(2026, 2, day, hour, minute);
@@ -20,14 +20,14 @@ const clickHour = async (value: string) => {
   await userEvent.click(within(list).getByText(value));
 };
 
-function setup(defaultValue?: Dates) {
+function setup(defaultValue?: DatesType) {
   const onChange = vi.fn();
-  let renders = 0;
+  let noOfRenders = 0;
   function Parent() {
-    const [, setDates] = useState<Dates>();
-    renders += 1;
+    const [, setDates] = useState<DatesType>();
+    noOfRenders += 1;
     // Turns an endless render loop into a failure instead of a hanging test.
-    if (renders > MAX_RENDERS) throw new Error('Render loop');
+    if (noOfRenders > MAX_RENDERS) throw new Error('Render loop');
     return (
       <DateTimeRangePicker
         defaultValue={defaultValue}
@@ -39,7 +39,7 @@ function setup(defaultValue?: Dates) {
     );
   }
   render(<Parent />);
-  return { onChange, getRenders: () => renders };
+  return { onChange, getRenders: () => noOfRenders };
 }
 
 beforeEach(() => {

@@ -33,7 +33,7 @@ const meta: Meta<typeof Carousel> = {
     <Carousel {...args}>
       {STORIES.map(({ tag, title }) => (
         <CarouselItem key={title}>
-          <Card hoverColor={false} className='h-full'>
+          <Card hasHoverColor={false} className='h-full'>
             <CardHeader>
               <CardTag>{tag}</CardTag>
               <CardImage src={IMAGE} />
@@ -65,7 +65,7 @@ export const LargeItems: Story = {
   render: (args) => (
     <Carousel {...args}>
       <CarouselItem size='xl'>
-        <Card hoverColor={false} backgroundColor='surface'>
+        <Card hasHoverColor={false} backgroundColor='surface'>
           <CardHeader>
             <CardTitle>"The trees protect our homes."</CardTitle>
             <CardDescription>A farmer on the coast</CardDescription>
@@ -73,7 +73,7 @@ export const LargeItems: Story = {
         </Card>
       </CarouselItem>
       <CarouselItem size='xl'>
-        <Card hoverColor={false} backgroundColor='surface'>
+        <Card hasHoverColor={false} backgroundColor='surface'>
           <CardHeader>
             <CardTitle>"Now we can work after dark."</CardTitle>
             <CardDescription>A nurse in a rural clinic</CardDescription>

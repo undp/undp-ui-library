@@ -68,7 +68,7 @@ const FeatureShowcaseIntroBody = React.forwardRef<
 
 FeatureShowcaseIntroBody.displayName = 'FeatureShowcaseIntroBody';
 
-/** The slides, with arrows and a tab for each section. It shows nothing without items. For right-to-left, it needs a `ConfigProvider` with `rtl` around it. */
+/** The slides, with arrows and a tab for each section. It shows nothing without items. For right-to-left, it needs a `ConfigProvider` with `isRtl` around it. */
 function FeatureShowcaseCard(props: {
   /**
    * The names of the sections above the text. Use `false` if there is only one section.
@@ -100,8 +100,8 @@ function FeatureShowcaseCard(props: {
   const { showTabs = true, sections, className } = props;
   const direction = Direction.useDirection();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: false, direction });
-  const goToPrev = () => emblaApi?.scrollPrev();
-  const goToNext = () => emblaApi?.scrollNext();
+  const handlePrev = () => emblaApi?.scrollPrev();
+  const handleNext = () => emblaApi?.scrollNext();
   const items = sections.flatMap((group) =>
     group.items.map((item, index) => ({
       ...item,
@@ -110,27 +110,27 @@ function FeatureShowcaseCard(props: {
       total: group.items.length,
     })),
   );
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
+  const [hasPrev, setHasPrev] = useState(false);
+  const [hasNext, setHasNext] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   useEffect(() => {
     if (!emblaApi) return;
 
-    const update = () => {
-      setCanPrev(emblaApi.canScrollPrev());
-      setCanNext(emblaApi.canScrollNext());
+    const handleSelect = () => {
+      setHasPrev(emblaApi.canScrollPrev());
+      setHasNext(emblaApi.canScrollNext());
       setSelectedIndex(emblaApi.selectedScrollSnap());
     };
 
-    update();
+    handleSelect();
 
-    emblaApi.on('select', update);
-    emblaApi.on('reInit', update);
+    emblaApi.on('select', handleSelect);
+    emblaApi.on('reInit', handleSelect);
 
     return () => {
-      emblaApi.off('select', update);
-      emblaApi.off('reInit', update);
+      emblaApi.off('select', handleSelect);
+      emblaApi.off('reInit', handleSelect);
     };
   }, [emblaApi]);
 
@@ -141,18 +141,18 @@ function FeatureShowcaseCard(props: {
       <div className='mx-auto w-full'>
         <div className='relative overflow-hidden' ref={emblaRef}>
           <div className='flex'>
-            {items.map((d, i) => (
+            {items.map((item, itemIndex) => (
               <div
                 className='min-w-0 flex-[0_0_100%] border-b-16'
-                key={`${d.section}_${d.index}`}
-                inert={i !== selectedIndex}
-                style={{ borderColor: d.stripColor || 'var(--blue-600)' }}
+                key={`${item.section}_${item.index}`}
+                inert={itemIndex !== selectedIndex}
+                style={{ borderColor: item.stripColor || 'var(--blue-600)' }}
               >
                 <div className='flex h-full flex-col'>
                   <div className='h-[40vh] w-full overflow-hidden'>
                     <img
-                      alt={d.headerImageAlt ?? ''}
-                      src={d.headerImage}
+                      alt={item.headerImageAlt ?? ''}
+                      src={item.headerImage}
                       className='h-full w-full object-cover object-center'
                     />
                   </div>
@@ -160,7 +160,7 @@ function FeatureShowcaseCard(props: {
                   <div
                     className={`box-border w-full grow bg-white @5xl:px-10 px-4 pb-24 ${showTabs ? 'pt-24' : 'pt-10'}`}
                   >
-                    <div className='@5xl:w-3/4 w-full'>{d.content}</div>
+                    <div className='@5xl:w-3/4 w-full'>{item.content}</div>
                   </div>
                 </div>
               </div>
@@ -169,17 +169,19 @@ function FeatureShowcaseCard(props: {
           {showTabs && (
             <div className='absolute top-[40vh] box-border flex w-full justify-between gap-2 @5xl:px-10 px-4 pt-10'>
               <div className='mb-2 flex items-center gap-4 border-stroke border-b-2'>
-                {sections.map((d) => (
+                {sections.map((section) => (
                   <button
                     type='button'
-                    key={d.section}
-                    aria-pressed={items[selectedIndex].section === d.section}
-                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === d.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-bold text-base`}
+                    key={section.section}
+                    aria-pressed={items[selectedIndex].section === section.section}
+                    className={`shrink-0 border-b-2 bg-transparent font-body uppercase ${items[selectedIndex].section === section.section ? 'border-primary' : 'border-stroke'} -mb-0.5 font-bold text-base`}
                     onClick={() =>
-                      emblaApi?.scrollTo(items.findIndex((el) => el.section === d.section))
+                      emblaApi?.scrollTo(
+                        items.findIndex((item) => item.section === section.section),
+                      )
                     }
                   >
-                    {d.section}
+                    {section.section}
                   </button>
                 ))}
               </div>
@@ -199,17 +201,17 @@ function FeatureShowcaseCard(props: {
               <button
                 type='button'
                 aria-label='Go to previous page'
-                onClick={goToPrev}
-                disabled={!canPrev}
+                onClick={handlePrev}
+                disabled={!hasPrev}
                 className='rounded-full bg-foreground-soft p-2 text-content-reverse disabled:bg-gray-400 rtl:scale-x-[-1]'
               >
                 <ChevronLeft className='h-6 w-6' />
               </button>
               <button
                 type='button'
-                onClick={goToNext}
+                onClick={handleNext}
                 aria-label='Go to next page'
-                disabled={!canNext}
+                disabled={!hasNext}
                 className='rounded-full bg-foreground-soft p-2 text-content-reverse disabled:bg-gray-400 rtl:scale-x-[-1]'
               >
                 <ChevronRight className='h-6 w-6' />

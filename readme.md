@@ -127,10 +127,10 @@ import { ConfigProvider } from '@undp/design-system-react';
 
 To change the theme while the app is running, pass a new object. Changing the existing one has no effect.
 
-For languages such as Arabic, add `rtl`. It changes the direction of the whole page, including open menus:
+For languages such as Arabic, add `isRtl`. It changes the direction of the whole page, including open menus:
 
 ```tsx
-<ConfigProvider rtl>
+<ConfigProvider isRtl>
   <App />
 </ConfigProvider>
 ```

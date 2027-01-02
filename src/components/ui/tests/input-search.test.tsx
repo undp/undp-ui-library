@@ -42,7 +42,7 @@ test('ref points to the input', () => {
 
 test('defaultValue hides the overlay and is searched with Enter and the button', async () => {
   const onSearch = vi.fn();
-  render(<Search defaultValue='water' onSearch={onSearch} searchOnlyOnClick />);
+  render(<Search defaultValue='water' onSearch={onSearch} isSearchOnlyOnClick />);
   expect(screen.queryByText('Search...')).toBeNull();
   await userEvent.type(screen.getByRole('textbox'), '{Enter}');
   await userEvent.click(screen.getByRole('button'));
@@ -59,7 +59,7 @@ test('a controlled value drives the overlay and the searched text', async () => 
           value={value}
           onChange={(event) => setValue(event.target.value.toUpperCase())}
           onSearch={onSearch}
-          searchOnlyOnClick
+          isSearchOnlyOnClick
         />
         <button type='button' onClick={() => setValue('')}>
           Clear
@@ -90,7 +90,7 @@ test('Enter in a form calls onSearch once', async () => {
   const onSearch = vi.fn();
   render(
     <form onSubmit={(event) => event.preventDefault()}>
-      <Search searchOnlyOnClick defaultValue='abc' onSearch={onSearch} />
+      <Search isSearchOnlyOnClick defaultValue='abc' onSearch={onSearch} />
     </form>,
   );
   await userEvent.type(screen.getByRole('textbox'), '{Enter}');

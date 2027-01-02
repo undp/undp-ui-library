@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import React from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Button } from './button';
 
@@ -76,7 +76,7 @@ const buttonSelectedVariants = cva('bg-background', {
       'older-adult': 'text-categorical-older-adult',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'surface' | 'background'
       >,
       string
@@ -100,7 +100,7 @@ const VisualizationWidgetHeaderContext = React.createContext<
   onValueChange: () => {},
 });
 
-interface VisualizationWidgetHeaderProps
+interface VisualizationWidgetHeaderPropsType
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'color'> {
   /** The `value` of the item that is chosen at the start. */
   defaultValue?: string;
@@ -119,41 +119,42 @@ interface VisualizationWidgetHeaderProps
 }
 
 /** The bar at the top with the views to choose from. Put a `VisualizationWidgetHeaderItem` in it for each view. */
-const VisualizationWidgetHeader = React.forwardRef<HTMLDivElement, VisualizationWidgetHeaderProps>(
-  ({ className, children, defaultValue, classNames, onValueChange, color, ...props }, ref) => {
-    const [selectedValue, setSelectedValue] = React.useState<string>(defaultValue || '');
-    const activeClassName = classNames?.active;
-    const hoverClassName = classNames?.hover;
+const VisualizationWidgetHeader = React.forwardRef<
+  HTMLDivElement,
+  VisualizationWidgetHeaderPropsType
+>(({ className, children, defaultValue, classNames, onValueChange, color, ...props }, ref) => {
+  const [selectedValue, setSelectedValue] = React.useState<string>(defaultValue || '');
+  const activeClassName = classNames?.active;
+  const hoverClassName = classNames?.hover;
 
-    // Handler for checkbox changes
-    const handleValueChange = React.useCallback(
-      (itemValue: string) => {
-        setSelectedValue(itemValue);
+  // Handler for checkbox changes
+  const handleValueChange = React.useCallback(
+    (itemValue: string) => {
+      setSelectedValue(itemValue);
 
-        // Call onValueChange handler if provided
-        onValueChange?.(itemValue);
-      },
-      [onValueChange],
-    );
-    const contextValue = React.useMemo(
-      () => ({
-        activeClassName,
-        selectedValue,
-        hoverClassName,
-        onValueChange: handleValueChange,
-        color,
-      }),
-      [selectedValue, activeClassName, hoverClassName, handleValueChange, color],
-    );
-    return (
-      <VisualizationWidgetHeaderContext.Provider value={contextValue}>
-        <div className={cn('flex w-full gap-0 bg-surface-sm', className)} ref={ref} {...props}>
-          {children}
-        </div>
-      </VisualizationWidgetHeaderContext.Provider>
-    );
-  },
-);
+      // Call onValueChange handler if provided
+      onValueChange?.(itemValue);
+    },
+    [onValueChange],
+  );
+  const contextValue = React.useMemo(
+    () => ({
+      activeClassName,
+      selectedValue,
+      hoverClassName,
+      onValueChange: handleValueChange,
+      color,
+    }),
+    [selectedValue, activeClassName, hoverClassName, handleValueChange, color],
+  );
+  return (
+    <VisualizationWidgetHeaderContext.Provider value={contextValue}>
+      <div className={cn('flex w-full gap-0 bg-surface-sm', className)} ref={ref} {...props}>
+        {children}
+      </div>
+    </VisualizationWidgetHeaderContext.Provider>
+  );
+});
 VisualizationWidgetHeader.displayName = 'VisualizationWidgetHeader';
 
 const getHoverClass = (hoverClassName?: string) => {
@@ -220,11 +221,11 @@ VisualizationWidgetBody.displayName = 'VisualizationWidgetBody';
 const VisualizationWidgetBodySidebar = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & {
-    /** The button that closes the sidebar. It is on by default: use `enabled: false` to remove it. `triggerButtonChildren` replaces the arrows, and `defaultCollapsed` closes the sidebar at the start in a wide space. */
+    /** The button that closes the sidebar. It is on by default: use `isEnabled: false` to remove it. `triggerButtonChildren` replaces the arrows, and `isDefaultCollapsed` closes the sidebar at the start in a wide space. */
     collapsible?: {
-      enabled: boolean;
+      isEnabled: boolean;
       triggerButtonChildren?: React.ReactNode;
-      defaultCollapsed?: boolean;
+      isDefaultCollapsed?: boolean;
     };
     /** Classes for the parts: `triggerButton` for the button that closes the sidebar. */
     classNames?: {
@@ -236,13 +237,13 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
     };
   }
 >(({ className, children, collapsible, classNames, styles, ...props }, ref) => {
-  const [isCollapsed, setIsCollapsed] = React.useState(collapsible?.defaultCollapsed || false);
-  const collapsed = collapsible?.enabled !== false && isCollapsed;
+  const [isCollapsed, setIsCollapsed] = React.useState(collapsible?.isDefaultCollapsed || false);
+  const isSidebarCollapsed = collapsible?.isEnabled !== false && isCollapsed;
   return (
     <div
       className={cn(
         'undp-scrollbar @3xl:max-h-[80vh] max-h-none w-full @3xl:border-r @3xl:border-r-stroke border-r-0 bg-surface p-4',
-        collapsed
+        isSidebarCollapsed
           ? '@3xl:w-10 @3xl:px-2 @3xl:[&>*:not(:first-child)]:hidden'
           : '@3xl:w-1/3 @7xl:w-1/4 @8xl:w-1/5',
         className,
@@ -251,21 +252,21 @@ const VisualizationWidgetBodySidebar = React.forwardRef<
       {...props}
     >
       <div className='relative @3xl:block hidden w-full'>
-        {collapsible?.enabled !== false ? (
+        {collapsible?.isEnabled !== false ? (
           <Button
             type='button'
             variant='icon'
             size='sm'
             padding='none'
             aria-label={collapsible?.triggerButtonChildren ? undefined : 'Sidebar'}
-            aria-expanded={!collapsed}
-            onClick={() => setIsCollapsed(!collapsed)}
+            aria-expanded={!isSidebarCollapsed}
+            onClick={() => setIsCollapsed(!isSidebarCollapsed)}
             className={cn('absolute top-0 right-0 flex normal-case', classNames?.triggerButton)}
             rounded='full'
             style={styles?.triggerButton}
           >
             {collapsible?.triggerButtonChildren ||
-              (collapsed ? <ChevronsRight /> : <ChevronsLeft />)}
+              (isSidebarCollapsed ? <ChevronsRight /> : <ChevronsLeft />)}
           </Button>
         ) : null}
       </div>

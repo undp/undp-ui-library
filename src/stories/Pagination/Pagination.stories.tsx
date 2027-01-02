@@ -16,7 +16,7 @@ const meta = {
   title: 'Components/Pagination',
   component: Pagination,
   tags: ['autodocs'],
-  args: { total: 100, pageSize: 10, onValueChange: fn() },
+  args: { noOfItems: 100, pageSize: 10, onValueChange: fn() },
 } satisfies Meta<typeof Pagination>;
 
 export default meta;
@@ -27,7 +27,7 @@ export const Default: Story = {};
 
 /** Use `defaultPage` to open a long list on another page, for example from a page number in the URL. */
 export const StartOnAnotherPage: Story = {
-  args: { total: 480, defaultPage: 12 },
+  args: { noOfItems: 480, defaultPage: 12 },
 };
 
 const PROJECTS = [
@@ -45,16 +45,16 @@ const PROJECTS = [
 export const TableWithFilter: Story = {
   render: function Render() {
     const [page, setPage] = useState(1);
-    const [onlyActive, setOnlyActive] = useState(false);
+    const [showOnlyActive, setShowOnlyActive] = useState(false);
     const pageSize = 3;
-    const projects = PROJECTS.filter(({ status }) => !onlyActive || status === 'Active');
+    const projects = PROJECTS.filter(({ status }) => !showOnlyActive || status === 'Active');
     return (
       <div className='flex flex-col gap-4'>
         <Checkbox
           label='Show only active projects'
-          checked={onlyActive}
+          checked={showOnlyActive}
           onCheckedChange={(checked) => {
-            setOnlyActive(checked === true);
+            setShowOnlyActive(checked === true);
             setPage(1);
           }}
         />
@@ -78,7 +78,7 @@ export const TableWithFilter: Story = {
         </Table>
         <Pagination
           page={page}
-          total={projects.length}
+          noOfItems={projects.length}
           pageSize={pageSize}
           onValueChange={setPage}
         />

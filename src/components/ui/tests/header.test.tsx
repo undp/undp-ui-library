@@ -176,14 +176,14 @@ test('align puts the menu in the center or at the end', () => {
   expect(menu.hasAttribute('align')).toBe(false);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Header', Header, 'HEADER'],
   ['HeaderMainNavUnit', HeaderMainNavUnit, 'DIV'],
   ['HeaderMenuUnit', HeaderMenuUnit, 'DIV'],
   ['HeaderActions', HeaderActions, 'DIV'],
 ];
 
-test.each(parts)('%s: className and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className and other props go to its element', (_name, Part, tag) => {
   render(
     <Part className='my-part' data-test='yes'>
       Text

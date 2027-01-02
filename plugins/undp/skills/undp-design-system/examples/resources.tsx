@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '@undp/design-system-react/Button';
 import { DropdownSelect } from '@undp/design-system-react/DropdownSelect';
 import { ErrorState } from '@undp/design-system-react/ErrorState';
 import { Grid } from '@undp/design-system-react/Grid';
@@ -18,7 +19,7 @@ import { H1, P } from '@undp/design-system-react/Typography';
 import { useState } from 'react';
 import { PageBreadcrumb } from './page-breadcrumb';
 
-interface Resource {
+interface ResourceType {
   title: string;
   description: string;
   country: string;
@@ -26,7 +27,7 @@ interface Resource {
   url: string;
 }
 
-async function getResources(): Promise<Resource[]> {
+async function getResources(): Promise<ResourceType[]> {
   const response = await fetch('/data/resources.json');
   if (!response.ok) throw new Error('Could not load the resources');
   return response.json();
@@ -87,6 +88,20 @@ function ResourceList() {
       </Grid>
       <Spacer size='xl' />
       <P role='status'>{results.length === 1 ? '1 resource' : `${results.length} resources`}</P>
+      {results.length === 0 && (
+        <>
+          <P>Nothing matches your search. Try another word or country.</P>
+          <Button
+            variant='outline'
+            onClick={() => {
+              setText('');
+              setCountry(null);
+            }}
+          >
+            Show all resources
+          </Button>
+        </>
+      )}
       <Grid noOfCol={{ base: 1, sm: 2, lg: 3, xl: 4 }}>
         {results.map(({ title, description, cover, url }) => (
           <ResourceCard key={url} href={url}>

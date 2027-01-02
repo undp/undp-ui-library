@@ -1,6 +1,6 @@
 # Start a new project
 
-Default: Vite, React, TypeScript, TanStack Router, TanStack Query and Tailwind. Use something else only if the user asks.
+Default: Vite, React, TypeScript, TanStack Router, TanStack Query and Tailwind. Use something else only if the user asks. An app that other websites show in their page, or a site with only one page, has no router: also read [embedded.md](embedded.md).
 
 ## Create it
 
@@ -12,10 +12,11 @@ It asks questions in the terminal, and has no options to answer them in the comm
 
 | Question | Answer |
 | --- | --- |
-| Starter | Vite · Router |
+| Starter | Vite · Router. Without a router: Vite · Basic |
 | TanStack Query | Yes |
 | Multi language support | No, unless the site needs more languages |
 | Libraries | All three: `@undp/data-viz`, `lucide-react` and the peer dependencies |
+| PostCSS script for `.undp-container` (only Vite · Basic) | Yes if another website will show the app, and No for a site with only one page |
 | Azure Static Web App config | Yes if the site will run on Azure Static Web Apps. If you don't know, choose No and list it as a choice |
 
 If it asks for the version of a package or anything else, use the default.
@@ -49,6 +50,18 @@ If it asks for the version of a package or anything else, use the default.
     </FooterContent>
   </Footer>
   ```
+
+## Title of each page, and addresses that don't exist
+
+Every route has its own `head`. Without a `title`, all pages have the same name in the browser tab and for screen readers:
+
+```tsx
+head: () => metaDataDefinition({ title: 'Countries | Access to energy', path: '/countries' }),
+```
+
+If the title comes from data, such as the name of a country, load that data in the `loader` of the route and read it in `head: ({ loaderData }) => …`.
+
+In `main.tsx`, the root route gets a `notFoundComponent`: a `PageSection` with the `H1` "Page not found", one sentence, and a `<Button asChild>` with a link to the home page.
 
 ## Links
 

@@ -3,7 +3,7 @@ import React from 'react';
 
 import { cn } from '@/lib/utils';
 
-const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
+const paragraphVariants = cva('mt-0 ml-0 mr-0 font-body', {
   variants: {
     /**
      * Text size. Only `base-responsive` changes with the screen: it gets smaller on smaller screens.
@@ -93,7 +93,7 @@ const paragraphVariant = cva('mt-0 ml-0 mr-0 font-body', {
  */
 const P = React.forwardRef<
   HTMLParagraphElement,
-  React.HTMLAttributes<HTMLParagraphElement> & VariantProps<typeof paragraphVariant>
+  React.HTMLAttributes<HTMLParagraphElement> & VariantProps<typeof paragraphVariants>
 >(
   (
     { children, className, size, leading, marginBottom, weight, decoration, alignment, ...props },
@@ -104,7 +104,7 @@ const P = React.forwardRef<
         ref={ref}
         {...props}
         className={cn(
-          paragraphVariant({ size, leading, marginBottom, weight, decoration, alignment }),
+          paragraphVariants({ size, leading, marginBottom, weight, decoration, alignment }),
           className,
         )}
       >
@@ -115,7 +115,7 @@ const P = React.forwardRef<
 );
 P.displayName = 'P';
 
-const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-[0.06rem]', {
+const heading1Variants = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-[0.06rem]', {
   variants: {
     /**
      * Space under the heading. `base-responsive` gets smaller on smaller screens.
@@ -176,22 +176,22 @@ const heading1Variant = cva('mt-0 ml-0 mr-0 p-0 font-heading uppercase tracking-
  */
 const H1 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading1Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading1Variants>
 >(({ children, className, weight, marginBottom, size, alignment, ...props }, ref) => (
   <h1
     ref={ref}
     {...props}
-    className={cn(heading1Variant({ weight, marginBottom, size, alignment }), className)}
+    className={cn(heading1Variants({ weight, marginBottom, size, alignment }), className)}
   >
     {children}
   </h1>
 ));
 H1.displayName = 'H1';
 
-const metricHover =
+const METRIC_HOVER =
   'hover:text-(--hover-color) group-hover:text-(--hover-color) group-hover:[-webkit-text-stroke:0px] hover:[-webkit-text-stroke:0px]';
 
-const metricVariant = cva(
+const metricVariants = cva(
   'mt-0 mr-0 ml-0 p-0 text-start tracking-[0.05rem] font-bold font-heading text-shadow-none text-transparent [-webkit-text-stroke:2px_var(--outline-color)] transition-all duration-100',
   {
     variants: {
@@ -208,8 +208,8 @@ const metricVariant = cva(
        * @default default
        */
       hoverColor: {
-        default: `[--hover-color:var(--content-primary)] ${metricHover}`,
-        reverse: `[--hover-color:var(--content-reverse)] ${metricHover}`,
+        default: `[--hover-color:var(--content-primary)] ${METRIC_HOVER}`,
+        reverse: `[--hover-color:var(--content-reverse)] ${METRIC_HOVER}`,
         none: '',
       },
       /**
@@ -249,27 +249,27 @@ const metricVariant = cva(
  *
  * For a number with a title and a text, use `StatCard`, or `StatsPanel` for some numbers in a row.
  *
- * It is an `h2` heading, so screen readers list it with the titles of the page.
+ * It is an `h3` heading, so screen readers list it with the titles of the page. Put an `H2` above it.
  */
 const Metric = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof metricVariant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof metricVariants>
 >(({ children, className, color, hoverColor, size, marginBottom, ...props }, ref) => (
-  <h2
+  <h3
     ref={ref}
     {...props}
     className={cn(
-      metricVariant({ color, hoverColor, size, marginBottom }),
+      metricVariants({ color, hoverColor, size, marginBottom }),
       'leading-xs',
       className,
     )}
   >
     {children}
-  </h2>
+  </h3>
 ));
 Metric.displayName = 'Metric';
 
-const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
+const heading2Variants = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
   variants: {
     /**
      * Space under the heading. `base-responsive` gets smaller on smaller screens.
@@ -321,19 +321,19 @@ const heading2Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h2-responsive', {
  */
 const H2 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading2Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading2Variants>
 >(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h2
     ref={ref}
     {...props}
-    className={cn(heading2Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading2Variants({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h2>
 ));
 H2.displayName = 'H2';
 
-const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
+const heading3Variants = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
   variants: {
     /**
      * Space under the heading. `base-responsive` gets smaller on smaller screens.
@@ -385,19 +385,19 @@ const heading3Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h3-responsive', {
  */
 const H3 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading3Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading3Variants>
 >(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h3
     ref={ref}
     {...props}
-    className={cn(heading3Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading3Variants({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h3>
 ));
 H3.displayName = 'H3';
 
-const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
+const heading4Variants = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
   variants: {
     /**
      * Space under the heading. `base-responsive` gets smaller on smaller screens.
@@ -448,19 +448,19 @@ const heading4Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h4-responsive', {
  */
 const H4 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading4Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading4Variants>
 >(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h4
     ref={ref}
     {...props}
-    className={cn(heading4Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading4Variants({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h4>
 ));
 H4.displayName = 'H4';
 
-const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
+const heading5Variants = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
   variants: {
     /**
      * Space under the heading. `base-responsive` gets smaller on smaller screens.
@@ -512,19 +512,19 @@ const heading5Variant = cva('mt-0 ml-0 mr-0 p-0 font-body text-h5-responsive', {
  */
 const H5 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading5Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading5Variants>
 >(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h5
     ref={ref}
     {...props}
-    className={cn(heading5Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading5Variants({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h5>
 ));
 H5.displayName = 'H5';
 
-const heading6Variant = cva(
+const heading6Variants = cva(
   'mt-0 ml-0 mr-0 p-0 font-body text-h6-responsive uppercase tracking-[0.48px]',
   {
     variants: {
@@ -579,19 +579,19 @@ const heading6Variant = cva(
  */
 const H6 = React.forwardRef<
   HTMLHeadingElement,
-  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading6Variant>
+  React.HTMLAttributes<HTMLHeadingElement> & VariantProps<typeof heading6Variants>
 >(({ children, className, marginBottom, weight, alignment, ...props }, ref) => (
   <h6
     ref={ref}
     {...props}
-    className={cn(heading6Variant({ marginBottom, weight, alignment }), className)}
+    className={cn(heading6Variants({ marginBottom, weight, alignment }), className)}
   >
     {children}
   </h6>
 ));
 H6.displayName = 'H6';
 
-const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive', {
+const citeVariants = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive', {
   variants: {
     /**
      * Space under the text. `base-responsive` gets smaller on smaller screens.
@@ -629,15 +629,15 @@ const citeVariant = cva('mt-0 ml-0 mr-0 block p-0 font-body text-h5-responsive',
  */
 const Cite = React.forwardRef<
   HTMLElement,
-  React.HTMLAttributes<HTMLElement> & VariantProps<typeof citeVariant>
+  React.HTMLAttributes<HTMLElement> & VariantProps<typeof citeVariants>
 >(({ children, className, marginBottom, weight, ...props }, ref) => (
-  <cite ref={ref} {...props} className={cn(citeVariant({ marginBottom, weight }), className)}>
+  <cite ref={ref} {...props} className={cn(citeVariants({ marginBottom, weight }), className)}>
     {children}
   </cite>
 ));
 Cite.displayName = 'Cite';
 
-const codeVariant = cva(
+const codeVariants = cva(
   'm-0 bg-surface px-1 pb-1 font-mono text-content-primary text-p-responsive',
   {
     variants: {
@@ -663,15 +663,15 @@ const codeVariant = cva(
 /** Code, a file name or a value that people type, on a grey background. You can use it in a sentence. */
 const Code = React.forwardRef<
   HTMLElement,
-  React.HTMLAttributes<HTMLElement> & VariantProps<typeof codeVariant>
+  React.HTMLAttributes<HTMLElement> & VariantProps<typeof codeVariants>
 >(({ children, className, weight, ...props }, ref) => (
-  <code ref={ref} {...props} className={cn(codeVariant({ weight }), className)}>
+  <code ref={ref} {...props} className={cn(codeVariants({ weight }), className)}>
     {children}
   </code>
 ));
 Code.displayName = 'Code';
 
-const blockquoteVariant = cva('m-0 font-body text-h4-responsive', {
+const blockquoteVariants = cva('m-0 font-body text-h4-responsive', {
   variants: {
     /**
      * How bold the text is.
@@ -698,15 +698,15 @@ const blockquoteVariant = cva('m-0 font-body text-h4-responsive', {
  */
 const Blockquote = React.forwardRef<
   HTMLQuoteElement,
-  React.QuoteHTMLAttributes<HTMLQuoteElement> & VariantProps<typeof blockquoteVariant>
+  React.QuoteHTMLAttributes<HTMLQuoteElement> & VariantProps<typeof blockquoteVariants>
 >(({ children, className, weight, ...props }, ref) => (
-  <blockquote ref={ref} {...props} className={cn(blockquoteVariant({ weight }), className)}>
+  <blockquote ref={ref} {...props} className={cn(blockquoteVariants({ weight }), className)}>
     {children}
   </blockquote>
 ));
 Blockquote.displayName = 'Blockquote';
 
-const linkVariant = cva(
+const linkVariants = cva(
   'undp-link text-inherit cursor-pointer no-underline focus-visible:shadow-[0_0_0_var(--ring)] focus-visible:outline-hidden',
   {
     variants: {
@@ -752,9 +752,9 @@ const linkVariant = cva(
  */
 const A = React.forwardRef<
   HTMLAnchorElement,
-  React.AnchorHTMLAttributes<HTMLAnchorElement> & VariantProps<typeof linkVariant>
+  React.AnchorHTMLAttributes<HTMLAnchorElement> & VariantProps<typeof linkVariants>
 >(({ children, className, weight, variant, ...props }, ref) => (
-  <a ref={ref} {...props} className={cn(linkVariant({ variant, weight }), className)}>
+  <a ref={ref} {...props} className={cn(linkVariants({ variant, weight }), className)}>
     {children}
   </a>
 ));

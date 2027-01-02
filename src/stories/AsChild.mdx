@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting started/Use asChild' />
+
+# Use asChild
+
+Some components add their own element to the page. A `Button`, for example, adds a `<button>`. With `asChild`, it adds nothing, and gives its look and behaviour to the element that you put inside it.
+
+```tsx
+<Button asChild>
+  <a href='/countries'>See all countries</a>
+</Button>
+```
+
+The page now only has the `<a>`, and it looks like a button. It is still a real link, so people can open it in a new tab, and screen readers call it a link.
+
+## Where to use it
+
+**With a link**, when a click goes to a page or a file:
+
+- **`Button`:** it goes to a page or a file.
+- **`Card` and `StatCard`:** the whole card is one link.
+- **`DropdownMenuItem`:** the item goes to a page.
+- **`NavigationMenuLink` and `HoverCardTrigger`:** you use the link of a router. They are already an `<a>`, so for a normal link you can set `href`.
+- **`Marker`:** the whole note opens something.
+- **`AttachmentTrigger`:** it opens or downloads the file. Give the link an `aria-label`.
+
+**With a `Button`**, when a click opens or closes something. These parts are buttons without style:
+
+- `DropdownMenuTrigger`
+- `PopoverTrigger`
+- `TooltipTrigger`
+- `DrawerTrigger` and `DrawerClose`
+
+```tsx
+<PopoverTrigger asChild>
+  <Button variant='outline'>Filters</Button>
+</PopoverTrigger>
+```
+
+**With a `<button>`:** use it on `BubbleContent` for an answer that people can choose in a chat.
+
+## A card that is one link
+
+Put all parts of the card in the link. "Read more" is a `<Button asChild>` with a `<span>`: it looks like a button, but the card is the link.
+
+```tsx
+<Card asChild>
+  <a href='/countries'>
+    <CardHeader>
+      <CardTitle>
+        <h3>Countries</h3>
+      </CardTitle>
+    </CardHeader>
+    <CardFooter>
+      <Button asChild variant='link' padding='none'>
+        <span>Read more</span>
+      </Button>
+    </CardFooter>
+  </a>
+</Card>
+```
+
+## Rules
+
+- **Put exactly one element directly inside.** With two, React gives an error.
+- **Don't put a link or a button in another link or button.** It is not valid HTML, and it confuses screen readers.
+- **Your own component needs to pass on its props and its `ref`** to the element that it adds. Otherwise, the look or the click gets lost.
+
+## When not to use it
+
+- **For an action**, such as saving a form or opening a `Modal`. Use `<Button onClick={…}>`.
+- **For a card with more than one link.** Put the links in the `CardFooter`.
+- **For a card without a link.** Also set `hasHoverColor={false}` on a `Card`, so that it doesn't look like people can click it.

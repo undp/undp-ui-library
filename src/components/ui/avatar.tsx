@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Avatar as AvatarPrimitive } from 'radix-ui';
 import type * as React from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 /**
@@ -115,19 +115,22 @@ const avatarColorVariants = cva(
         'young-adult': 'bg-categorical-young-adult text-content-reverse',
         adult: 'bg-categorical-adult text-content-reverse',
         'older-adult': 'bg-categorical-older-adult text-content-reverse',
-      } satisfies Record<'transparent' | 'background-soft' | 'foreground-soft' | ColorName, string>,
+      } satisfies Record<
+        'transparent' | 'background-soft' | 'foreground-soft' | ColorNameType,
+        string
+      >,
       /**
        * The thin line around the initials.
        * @default true
        */
-      border: {
+      hasBorder: {
         true: 'border border-stroke',
         false: '',
       },
     },
     defaultVariants: {
       color: 'surface',
-      border: true,
+      hasBorder: true,
     },
   },
 );
@@ -136,14 +139,14 @@ const avatarColorVariants = cva(
 function AvatarFallback({
   className,
   color,
-  border,
+  hasBorder,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback> &
   VariantProps<typeof avatarColorVariants>) {
   return (
     <AvatarPrimitive.Fallback
       data-slot='avatar-fallback'
-      className={cn(avatarColorVariants({ color, border }), className)}
+      className={cn(avatarColorVariants({ color, hasBorder }), className)}
       {...props}
     />
   );

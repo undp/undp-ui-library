@@ -7,12 +7,12 @@ import { Badge } from './badge';
 import { Label } from './label';
 import { P } from './typography';
 
-type FileUploadProps = Omit<
+type FileUploadPropsType = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   'value' | 'defaultValue'
 > & {
   /** Runs with all chosen files, each time people add or remove one. */
-  onValueChange?: (_d: File[]) => void;
+  onValueChange?: (files: File[]) => void;
   /** Files that are in the list at the start, if the component can keep its own state. */
   defaultFiles?: File[];
   /** Files that are in the list now. Use it with `onValueChange` if you keep the state yourself, for example to refuse files that are too large. */
@@ -46,7 +46,7 @@ function FileUpload({
   value,
   removeButtonLabel = (fileName) => `Remove ${fileName}`,
   ...props
-}: FileUploadProps) {
+}: FileUploadPropsType) {
   const generatedId = useId();
   const idForHtml = props.id || generatedId;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -57,10 +57,10 @@ function FileUpload({
 
   useEffect(() => syncInputFiles(inputRef.current, files), [files]);
 
-  const updateFiles = (next: File[]) => {
-    if (!isControlled) setInternalFiles(next);
-    syncInputFiles(inputRef.current, isControlled ? files : next);
-    onValueChange?.(next);
+  const updateFiles = (nextFiles: File[]) => {
+    if (!isControlled) setInternalFiles(nextFiles);
+    syncInputFiles(inputRef.current, isControlled ? files : nextFiles);
+    onValueChange?.(nextFiles);
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -77,7 +77,8 @@ function FileUpload({
     inputRef.current?.click();
   };
 
-  const handleRemoveFile = (file: File) => updateFiles(files.filter((f) => f !== file));
+  const handleRemoveFile = (file: File) =>
+    updateFiles(files.filter((attachedFile) => attachedFile !== file));
 
   return (
     <>

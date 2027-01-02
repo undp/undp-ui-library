@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 import { Arrow1, Arrow2, Download, ExternalLink } from '../icons/animated-icons';
 
@@ -131,7 +131,7 @@ const buttonVariants = cva(
           '[--btn:var(--color-categorical-adult)] [--btn-hover:var(--color-categorical-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
         'older-adult':
           '[--btn:var(--color-categorical-older-adult)] [--btn-hover:var(--color-categorical-older-adult-hover)] [--btn-ink:var(--color-content-reverse)]',
-      } satisfies Record<ColorName, string>,
+      } satisfies Record<ColorNameType, string>,
       /**
        * Text size. The space around the text is set by `padding`.
        * @default base
@@ -175,11 +175,11 @@ const buttonVariants = cva(
   },
 );
 
-type ButtonVariants = VariantProps<typeof buttonVariants>;
+type ButtonVariantsType = VariantProps<typeof buttonVariants>;
 
-type EndIcon = 'arrow' | 'arrow-2' | 'download' | 'external-link' | 'none';
+type EndIconType = 'arrow' | 'arrow-2' | 'download' | 'external-link' | 'none';
 
-type ButtonIconProps =
+type ButtonIconPropsType =
   | {
       /**
        * How much the button stands out. Use `primary` for the main action, `outline` for a less important one and `text` for the least important one. `link` and `link-reverse` are for links, on a light and on a dark background. `icon` is for a button with only an icon.
@@ -198,17 +198,17 @@ type ButtonIconProps =
        */
       endIcon?: 'none';
     }
-  | { variant: 'link' | 'link-reverse'; endIcon?: EndIcon }
-  | { variant?: 'primary' | 'outline' | 'text' | null; endIcon?: Exclude<EndIcon, 'arrow-2'> };
+  | { variant: 'link' | 'link-reverse'; endIcon?: EndIconType }
+  | { variant?: 'primary' | 'outline' | 'text' | null; endIcon?: Exclude<EndIconType, 'arrow-2'> };
 
-export type ButtonProps = React.ComponentProps<'button'> &
-  Omit<ButtonVariants, 'variant'> &
-  ButtonIconProps & {
-    /** Gives the look of the button to the element inside it, such as a link, instead of adding a `<button>`. */
+export type ButtonPropsType = React.ComponentProps<'button'> &
+  Omit<ButtonVariantsType, 'variant'> &
+  ButtonIconPropsType & {
+    /** Gives the look of the button to the one element inside it, instead of adding a `<button>`. Use it with a link that goes to a page or a file. In a card that is already a link, use it with a `span`. Don't use it for an action, such as saving or opening a modal. */
     asChild?: boolean;
   };
 
-const hasDefaultArrow = (variant: ButtonVariants['variant']) =>
+const hasDefaultArrow = (variant: ButtonVariantsType['variant']) =>
   variant === 'primary' || variant === 'link' || variant === 'link-reverse';
 
 /**
@@ -230,7 +230,7 @@ function Button({
   type,
   children,
   ...props
-}: ButtonProps) {
+}: ButtonPropsType) {
   const Comp = asChild ? Slot.Root : 'button';
   const icon =
     variant === 'icon' ? 'none' : (endIcon ?? (hasDefaultArrow(variant) ? 'arrow' : 'none'));
@@ -286,6 +286,6 @@ function Button({
   );
 }
 
-export type ButtonColor = NonNullable<VariantProps<typeof buttonVariants>['color']>;
+export type ButtonColorType = NonNullable<VariantProps<typeof buttonVariants>['color']>;
 
 export { Button, buttonVariants };

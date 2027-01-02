@@ -35,8 +35,8 @@ test.each([
   [undefined, false],
   [true, false],
   [false, true],
-])('with inPortal={%s}, it is inside the container: %s', (inPortal, inside) => {
-  const { container } = render(<Example root={{ open: true }} inPortal={inPortal} />);
+])('with isInPortal={%s}, it is inside the container: %s', (isInPortal, inside) => {
+  const { container } = render(<Example root={{ open: true }} isInPortal={isInPortal} />);
   expect(container.contains(screen.getByRole('tooltip'))).toBe(inside);
 });
 

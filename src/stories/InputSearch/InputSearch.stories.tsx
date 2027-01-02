@@ -45,10 +45,10 @@ export const FilterList: Story = {
   },
 };
 
-/** Use `searchOnlyOnClick` when each search loads data. A button with a colour and text shows that people have to press it. */
+/** Use `isSearchOnlyOnClick` when each search loads data. A button with a colour and text shows that people have to press it. */
 export const SearchOnClick: Story = {
   args: {
-    searchOnlyOnClick: true,
+    isSearchOnlyOnClick: true,
     buttonColor: 'primary',
     buttonChildren: 'Search',
     defaultValue: 'climate finance',

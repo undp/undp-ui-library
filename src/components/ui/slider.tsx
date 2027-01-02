@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import Slider, { type SliderProps as RcSliderProps } from 'rc-slider';
 
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 const trackVariants = cva('h-1', {
@@ -57,7 +57,7 @@ const trackVariants = cva('h-1', {
       'older-adult': 'bg-categorical-older-adult!',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'surface' | 'background'
       >,
       string
@@ -119,7 +119,7 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
       'older-adult': 'border-categorical-older-adult! bg-categorical-older-adult!',
     } satisfies Record<
       Exclude<
-        ColorName<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
+        ColorNameType<'brand' | 'status' | 'accent' | 'sdg' | 'categorical' | 'surface'>,
         'surface' | 'background'
       >,
       string
@@ -128,7 +128,7 @@ const handleVariants = cva('rounded-full border-2 opacity-100!', {
   defaultVariants: { color: 'primary' },
 });
 
-interface SliderProps extends Omit<RcSliderProps, 'classNames'> {
+interface SliderPropsType extends Omit<RcSliderProps, 'classNames'> {
   /** Classes for the element around the slider. */
   className?: string;
   /** Classes for the parts: `slider` for the slider itself, `rail` for the whole line, `track` for the selected part of the line and `handle` for the round handle. */
@@ -150,7 +150,7 @@ interface SliderProps extends Omit<RcSliderProps, 'classNames'> {
   color?: VariantProps<typeof trackVariants>['color'];
 }
 
-const mainColors = [
+const MAIN_COLORS = [
   'primary',
   'secondary',
   'tertiary',
@@ -160,7 +160,7 @@ const mainColors = [
   'info',
   'success',
 ];
-const categoricalColors = [
+const CATEGORICAL_COLORS = [
   'male',
   'female',
   'urban',
@@ -172,12 +172,12 @@ const categoricalColors = [
   'older-adult',
 ];
 
-const getActiveDotColor = (color: SliderProps['color']) => {
+const getActiveDotColor = (color: SliderPropsType['color']) => {
   if (!color) return 'var(--primary-hover)';
   if (color === 'foreground') return 'var(--foreground-soft)';
-  if (mainColors.includes(color)) return `var(--${color}-hover)`;
+  if (MAIN_COLORS.includes(color)) return `var(--${color}-hover)`;
   if (color.startsWith('sdg-')) return `var(--color-${color}-hover)`;
-  if (categoricalColors.includes(color)) return `var(--color-categorical-${color}-hover)`;
+  if (CATEGORICAL_COLORS.includes(color)) return `var(--color-categorical-${color}-hover)`;
   return `var(--accent-${color}-hover, var(--primary-hover))`;
 };
 
@@ -188,7 +188,7 @@ const getActiveDotColor = (color: SliderProps['color']) => {
  *
  * Always set `ariaLabelForHandle`, because the handle has no name for screen readers. With `range`, pass a list with one name for each handle. The numbers go from 0 to 100, unless you set `min` and `max`. Use `defaultValue` if the slider can keep its own state, and `value` with `onChange` if you keep the state yourself. It is built on rc-slider.
  */
-function SliderUI({ classNames, ...sliderProps }: SliderProps) {
+function SliderUI({ classNames, ...sliderProps }: SliderPropsType) {
   const { min = 0, max = 100, disabled, className, color, showHandleValue = false } = sliderProps;
   return (
     <div className={cn('w-full px-4 py-6 [&_.rc-slider-disabled]:bg-transparent!', className)}>

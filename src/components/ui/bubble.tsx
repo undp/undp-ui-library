@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot as SlotPrimitive } from 'radix-ui';
 import type * as React from 'react';
-import type { ColorName } from '@/lib/colors';
+import type { ColorNameType } from '@/lib/colors';
 import { cn } from '@/lib/utils';
 
 /** Puts bubbles under each other, such as more messages of the same person. */
@@ -142,7 +142,7 @@ const bubbleVariants = cva(
           '[--bubble:var(--color-categorical-adult)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-adult-hover)]',
         'older-adult':
           '[--bubble:var(--color-categorical-older-adult)] [--bubble-ink:var(--color-content-reverse)] [--bubble-hover:var(--color-categorical-older-adult-hover)]',
-      } satisfies Record<Exclude<ColorName, 'background'>, string>,
+      } satisfies Record<Exclude<ColorNameType, 'background'>, string>,
       /**
        * How round the corners are.
        * @default 3xl
@@ -201,7 +201,7 @@ function BubbleContent({
   ...props
 }: React.ComponentProps<'div'> & {
   /**
-   * Uses the element inside it instead of a `div`, such as a button for an answer people can choose.
+   * Uses the one element inside it instead of a `div`. Use it with a button for an answer that people can choose, or with a link if the whole message is one link. Don't use it for a message with a link in its text.
    * @default false
    */
   asChild?: boolean;

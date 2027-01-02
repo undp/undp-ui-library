@@ -1,7 +1,6 @@
 /* ------- Style Sheet ------- */
 import '@/index.css';
 
-export { ConfigProvider } from '@/ConfigProvider';
 export { Arrow1, Arrow2, Download, ExternalLink } from '@/components/icons/animated-icons';
 export {
   Accordion,
@@ -42,8 +41,8 @@ export {
 export { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from '@/components/ui/bubble';
 export {
   Button,
-  type ButtonColor,
-  type ButtonProps,
+  type ButtonColorType,
+  type ButtonPropsType,
   buttonVariants,
 } from '@/components/ui/button';
 export { Calendar, CalendarDayButton } from '@/components/ui/calendar-card';
@@ -68,7 +67,7 @@ export {
   PageWideCardTitle,
 } from '@/components/ui/card-page-wide';
 export { Carousel, CarouselItem } from '@/components/ui/carousel';
-export { Checkbox, type CheckboxVariantProps } from '@/components/ui/checkbox';
+export { Checkbox, type CheckboxVariantPropsType } from '@/components/ui/checkbox';
 export { CheckboxGroup, CheckboxGroupItem } from '@/components/ui/checkbox-group';
 export { Container } from '@/components/ui/container';
 export { DatePicker } from '@/components/ui/date-picker';
@@ -204,10 +203,10 @@ export {
   components,
   createFilter,
   DropdownSelect,
-  type MultiValueOption,
-  type OnChangeValue,
+  type MultiValueOptionType,
+  type OnChangeValueType,
   type OptionType,
-  type SingleValueOption,
+  type SingleValueOptionType,
 } from '@/components/ui/select';
 export { Separator } from '@/components/ui/separator';
 export { Sidebar, SidebarItem } from '@/components/ui/sidebar-nav';
@@ -242,7 +241,7 @@ export {
 } from '@/components/ui/table';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export { Textarea } from '@/components/ui/textarea';
-export type { ToastActionElement, ToastProps } from '@/components/ui/toast';
+export type { ToastActionElementType, ToastPropsType } from '@/components/ui/toast';
 export { ToastAction, Toaster } from '@/components/ui/toaster';
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 export {
@@ -268,5 +267,6 @@ export {
   VisualizationWidgetHeaderItem,
 } from '@/components/ui/visualization-widget';
 export { VizCarousel } from '@/components/ui/viz-carousel';
+export { ConfigProvider } from '@/config-provider';
 export { toast, useToast } from '@/hooks/use-toast.ts';
 export { cn } from '@/lib/utils';

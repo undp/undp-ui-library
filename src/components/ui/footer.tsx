@@ -148,7 +148,7 @@ function FooterSocialMediaIconUnit({
   /** White icons for the dark footer. Use `false` on a light background. */
   areIconsWhite?: boolean;
 }) {
-  const defaultSocialMediaLinks = {
+  const DEFAULT_SOCIAL_MEDIA_LINKS = {
     facebook: 'https://www.facebook.com/UNDP',
     'twitter-x': 'https://x.com/UNDP',
     instagram: 'https://www.instagram.com/undp/',
@@ -158,16 +158,16 @@ function FooterSocialMediaIconUnit({
   };
   return (
     <div className='flex flex-wrap items-center gap-x-6 gap-y-4'>
-      {socialMediaLinks.map((el) => (
+      {socialMediaLinks.map((socialMediaLink) => (
         <a
-          key={el.socialMedia}
-          href={el.link || defaultSocialMediaLinks[el.socialMedia]}
+          key={socialMediaLink.socialMedia}
+          href={socialMediaLink.link || DEFAULT_SOCIAL_MEDIA_LINKS[socialMediaLink.socialMedia]}
           target='_blank'
           rel='noopener noreferrer'
         >
           <img
-            alt={`${el.socialMedia} logo`}
-            src={`https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/${el.socialMedia}${areIconsWhite ? '-white' : ''}.svg`}
+            alt={`${socialMediaLink.socialMedia} logo`}
+            src={`https://cdn.jsdelivr.net/npm/@undp/design-system-assets/images/${socialMediaLink.socialMedia}${areIconsWhite ? '-white' : ''}.svg`}
             className='h-5 w-5'
           />
         </a>

@@ -6,12 +6,12 @@ import { Grid, GridItem } from '../grid';
 const NUMBERS = Array.from({ length: 12 }, (_, index) => index + 1);
 const BREAKPOINTS = ['base', 'sm', 'md', 'lg', 'xl', '2xl'];
 
-const cases: [string, ElementType, string, string][] = [
+const CASES: [string, ElementType, string, string][] = [
   ['Grid', Grid, 'noOfCol', 'grid-cols'],
   ['GridItem', GridItem, 'noOfColSpan', 'col-span'],
 ];
 
-test.each(cases)('%s: a number sets the same class at every size', (_name, Part, prop, name) => {
+test.each(CASES)('%s: a number sets the same class at every size', (_name, Part, prop, name) => {
   const { rerender } = render(<Part>Text</Part>);
   const element = screen.getByText('Text');
   for (const number of NUMBERS) {
@@ -22,7 +22,7 @@ test.each(cases)('%s: a number sets the same class at every size', (_name, Part,
   }
 });
 
-test.each(cases)('%s: an object sets a class per breakpoint', (_name, Part, prop, name) => {
+test.each(CASES)('%s: an object sets a class per breakpoint', (_name, Part, prop, name) => {
   const { rerender } = render(<Part>Text</Part>);
   const element = screen.getByText('Text');
   for (const number of NUMBERS) {
@@ -49,12 +49,12 @@ test('gap sets the space between the items, and style can add to it', () => {
   expect([style.gap, style.color]).toEqual(['2rem', 'red']);
 });
 
-const parts: [string, ElementType, string][] = [
+const PARTS: [string, ElementType, string][] = [
   ['Grid', Grid, 'DIV'],
   ['GridItem', GridItem, 'DIV'],
 ];
 
-test.each(parts)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
+test.each(PARTS)('%s: className, ref and other props go to its element', (_name, Part, tag) => {
   const ref = createRef<HTMLElement>();
   render(
     <Part ref={ref} className='my-part' data-test='yes'>
